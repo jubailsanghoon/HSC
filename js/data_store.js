@@ -7,7 +7,12 @@
   const STATE_KEY = 'hsc_last_state_v1';
   const RECORDS_KEY = 'hsc_records_v1';
   const LEGACY_KEY = 'heatStraighteningData';
-  const MAX_RECORDS = 30;
+  const MAX_RECORDS_FREE = 5;
+  const MAX_RECORDS_PRO = 300;
+
+  function getMaxRecords(isPro) {
+    return isPro ? MAX_RECORDS_PRO : MAX_RECORDS_FREE;
+  }
 
   function safeParse(raw, fallback) {
     try {
@@ -34,10 +39,15 @@
     return Array.isArray(list) ? list : [];
   }
 
-  function addRecord(record) {
+  function canAddRecord(isPro) {
+    return getRecords().length < getMaxRecords(isPro);
+  }
+
+  function addRecord(record, isPro) {
     const list = getRecords();
+    const max = getMaxRecords(isPro);
     list.unshift(record);
-    if (list.length > MAX_RECORDS) list.length = MAX_RECORDS;
+    if (list.length > max) list.length = max;
     try {
       localStorage.setItem(RECORDS_KEY, JSON.stringify(list));
     } catch (e) {}
@@ -67,7 +77,7 @@
     if (!rows || rows.length === 0) return false;
 
     const headers = [
-      'savedAt', 'projectName', 'blockNo', 'drawingNo', 'restraintLevel', 'structureType', 'steelGrade', 'weldSide', 'heatingPattern', 'leverArm_mm', 'heatLength_mm', 'toleranceStandard', 'customAllowable_mm', 'veeDepth_mm', 'thickness_mm', 'totalLength_mm',
+      'savedAt', 'projectName', 'blockNo', 'drawingNo', 'restraintLevel', 'structureType', 'steelGrade', 'calcMode', 'weldSide', 'heatingPattern', 'leverArm_mm', 'heatLength_mm', 'toleranceStandard', 'customAllowable_mm', 'veeDepth_mm', 'thickness_mm', 'totalLength_mm',
       'weldPosition_mm', 'initialDistortion_mm', 'restraintFactor',
       'targetTemp_C', 'heatWidth_mm', 'coolingMethod',
       'deltaL_mm', 'deltaVerticalSingle_mm', 'deltaVerticalBoth_mm',
@@ -115,12 +125,12 @@
     URL.revokeObjectURL(url);
   }
 
-  function importJSON(jsonText) {
+  function importJSON(jsonText, isPro) {
     const parsed = safeParse(jsonText, null);
     const incoming = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.records) ? parsed.records : null);
     if (!incoming) return null;
     const validRows = incoming.filter((r) => r && typeof r === 'object' && r.structureType && r.thickness_mm !== undefined);
-    const merged = validRows.concat(getRecords()).slice(0, MAX_RECORDS);
+    const merged = validRows.concat(getRecords()).slice(0, getMaxRecords(isPro));
     try {
       localStorage.setItem(RECORDS_KEY, JSON.stringify(merged));
     } catch (e) {}
@@ -128,6 +138,10 @@
   }
 
   root.HSCDataStore = {
+    MAX_RECORDS_FREE,
+    MAX_RECORDS_PRO,
+    getMaxRecords,
+    canAddRecord,
     saveLastState,
     getLastState,
     getRecords,

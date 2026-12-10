@@ -5,8 +5,21 @@
   'use strict';
 
   const LANG_STORAGE_KEY = 'hsc_lang_v1';
+  const FREE_ALLOWED = {
+    restraintLevel: ['low'],
+    structureType: ['free', 'flange'],
+    weldSide: ['bottom']
+  };
+  const FREE_DEFAULTS = {
+    restraintLevel: 'low',
+    structureType: 'free',
+    weldSide: 'bottom'
+  };
 
   const App = {
+    LICENSE_KEY: 'HI_PRO_LICENSE_V2',
+    LICENSE_API_URL_KEY: 'HI_LICENSE_API_URL_V23',
+    DEFAULT_LICENSE_API_URL: 'https://script.google.com/macros/s/AKfycbz7faV34mKhuxFQzeqz3Bu9mm7he3xda2radbREnxRupJo5kUhGJ64lZZromr4WX2vn/exec',
     state: {
       lang: 'ko',
       theme: 'light',
@@ -15,10 +28,168 @@
     },
     _sketchRafId: null,
     _saveTimer: null,
+    _lastAllowed: { ...FREE_DEFAULTS },
 
     getDict(lang) {
       const l = lang || this.state.lang || 'ko';
       return (typeof I18N !== 'undefined' && (I18N[l] || I18N.en || I18N.ko)) || {};
+    },
+
+    t(key, vars) {
+      const d = this.getDict();
+      let txt = d[key] !== undefined ? String(d[key]) : key;
+      if (vars && typeof vars === 'object') {
+        Object.keys(vars).forEach((k) => {
+          txt = txt.replace(new RegExp(`\\{${k}\\}`, 'g'), String(vars[k]));
+        });
+      }
+      return txt;
+    },
+
+    escapeHtmlAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    },
+
+    closeModal() {
+      if (root.HSCManual && typeof root.HSCManual.close === 'function') {
+        root.HSCManual.close();
+      } else {
+        const modal = document.getElementById('subPageModal');
+        if (modal) modal.classList.add('hidden');
+      }
+    },
+
+    triggerPwaInstallInline() {
+      const el = document.getElementById('pwaInstallInlineGuide');
+      if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    },
+
+    openLicenseModal() {
+      const modal = document.getElementById('subPageModal');
+      const title = document.getElementById('subPageTitle');
+      const body = document.getElementById('subPageBody');
+      if (!modal || !title || !body) return;
+
+      const devCode = typeof this.getDeviceCode === 'function' ? this.getDeviceCode() : 'HSC00';
+      const prevNameEl = document.getElementById('proRegName');
+      const prevCodeEl = document.getElementById('proRegCode');
+      const rawPrevCode = prevCodeEl ? prevCodeEl.value : '';
+      const prevNameVal = prevNameEl ? this.escapeHtmlAttr(prevNameEl.value) : '';
+      const prevCodeVal = (typeof this._isDevProCode === 'function' && this._isDevProCode(rawPrevCode)) ? '' : this.escapeHtmlAttr(rawPrevCode);
+
+      title.textContent = this.t('settings_title');
+      body.innerHTML = `
+        <div style="background:linear-gradient(135deg,#e11d48,#881337); padding:15px; border-radius:10px; color:#fff; font-weight:800; margin-bottom:14px;">
+          <h3 style="margin:0 0 4px 0; font-size:15px;">${this.t('settings_banner_title')}</h3>
+          <p style="font-size:12px; font-weight:normal; margin:0; opacity:0.95;">${this.t('settings_banner_desc')}</p>
+        </div>
+
+        <div style="border:2px solid var(--brand-primary); border-radius:10px; padding:12px 14px; margin-bottom:14px; background:var(--bg-soft);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:2px;">${this.t('settings_dev_id_lbl')}</div>
+              <div id="myDeviceCodeTxt" style="font-family:monospace; font-size:20px; font-weight:900; color:var(--brand-primary); letter-spacing:1.5px;">${devCode}</div>
+            </div>
+            <button type="button" style="background:#111827; color:#fff; border:none; border-radius:8px; padding:9px 13px; font-size:12px; font-weight:800; cursor:pointer;" onclick="HSCApp.copyMyDeviceCode(false)">
+              ${this.t('btn_copy_dev_id')}
+            </button>
+          </div>
+          <p style="margin:8px 0 0 0; font-size:11px; color:var(--text-muted); line-height:1.45;">
+            ${this.t('settings_dev_id_note', { dev: devCode })}
+          </p>
+        </div>
+
+        <div style="background:var(--bg-soft); padding:12px 14px; border-radius:10px; font-size:12px; margin-bottom:14px; line-height:1.55;">
+          <b style="font-size:13px; color:var(--text-primary);">${this.t('settings_compare_title')}</b>
+          <ul style="margin:6px 0 0 0; padding-left:18px; color:var(--text-muted);">
+            <li style="margin-bottom:4px;">${this.t('settings_compare_free')}</li>
+            <li><strong style="color:var(--text-primary);">${this.t('settings_compare_pro')}</strong></li>
+          </ul>
+        </div>
+
+        <div style="background:#e7f5ff; border:1.5px solid #74c0fc; border-radius:12px; padding:13px; margin-bottom:12px; color:#212529;">
+          <div style="font-size:13px; font-weight:900; color:#1864ab; margin-bottom:9px;">📧 ${this.t('step1_title')}</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+            <div>
+              <label style="display:block; font-size:11px; font-weight:800; color:#495057; margin-bottom:3px;">${this.t('step1_my_dev')}</label>
+              <input type="text" id="myDevDisplay" value="${devCode}" readonly style="width:100%; padding:8px; font-family:monospace; font-size:15px; font-weight:900; color:#be123c; background:#f8f9fa; border:1.5px solid #ced4da; border-radius:8px; text-align:center;">
+            </div>
+            <div>
+              <label style="display:block; font-size:11px; font-weight:800; color:#495057; margin-bottom:3px;">${this.t('step1_applicant_name')} <span style="color:#e03131;">*</span></label>
+              <input type="text" id="proRegName" value="${prevNameVal}" placeholder="${this.t('ph_applicant_name')}" style="width:100%; padding:8px; font-size:13px; font-weight:700; border:1.5px solid #adb5bd; border-radius:8px; background:#fff; color:#111827;">
+            </div>
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; font-weight:800; color:#495057; margin-bottom:3px;">${this.t('step1_email_label')} <span style="color:#e03131;">*</span></label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <input type="email" id="emailApplyInput" placeholder="${this.t('ph_email')}" style="flex:1; min-width:170px; padding:9px 11px; font-size:13px; font-weight:700; border:1.5px solid #adb5bd; border-radius:8px; background:#fff; color:#111827;">
+              <button type="button" id="btnApplyEmail" onclick="HSCApp.applyByEmail()" style="background:#1864ab; color:#fff; border:none; border-radius:8px; padding:9px 14px; font-size:12.5px; font-weight:900; cursor:pointer; white-space:nowrap;">${this.t('step1_btn_get')}</button>
+            </div>
+            <div id="emailApplyStatus" style="margin-top:8px; font-size:11.5px; color:#495057; line-height:1.45;">
+              ${this.t('step1_guide')}<br><span style="color:#e03131; font-weight:700;">${this.t('step1_spam_notice')}</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="border:1.5px solid var(--border-light); border-radius:12px; padding:12px; margin-bottom:12px; background:var(--bg-card);">
+          <div style="font-size:13px; font-weight:900; color:var(--text-primary); margin-bottom:8px;">${this.t('step2_title')}</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+            <a href="https://qr.kakaopay.com/FLfFztgIX5dc01361" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; gap:6px; background:#FEE500; color:#191919; text-decoration:none; padding:10px 8px; border-radius:8px; font-size:12.5px; font-weight:900;">${this.t('step2_kakaopay')}</a>
+            <a href="https://buymeacoffee.com/iskorea" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; gap:6px; background:#FFDD00; color:#000000; text-decoration:none; padding:10px 8px; border-radius:8px; font-size:12.5px; font-weight:900;">${this.t('step2_buymeacoffee')}</a>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-soft); padding:7px 11px; border-radius:8px; font-size:11.5px;">
+            <span style="color:var(--text-muted);">${this.t('step2_inquiry')}</span>
+            <a href="https://pf.kakao.com/_hALxeX/chat" target="_blank" rel="noopener" style="color:var(--brand-primary); font-weight:800; text-decoration:underline;">${this.t('step2_kakao_chat')}</a>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-soft); border:1.5px solid var(--border-light); border-radius:12px; padding:13px;">
+          <div style="font-size:13px; font-weight:900; color:var(--text-primary); margin-bottom:4px;">${this.t('step3_title')}</div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">${this.t('step3_desc')}</div>
+          <input type="text" id="proRegCode" style="font-family:monospace; font-weight:900; font-size:14px; letter-spacing:1.2px; text-align:center; color:#065f46; background:#fff; padding:11px; border:1.5px solid #adb5bd; border-radius:8px; width:100%; margin-bottom:10px;" value="${prevCodeVal}" placeholder="HEAT-${devCode}-XXXXX-XXXXX" oninput="this.value = this.value.toUpperCase()">
+          <div style="display:flex; gap:8px;">
+            <button type="button" style="flex:1; background:linear-gradient(135deg,#e11d48,#881337); color:#fff; border:none; padding:12px; border-radius:8px; font-size:14px; font-weight:900; cursor:pointer;" onclick="HSCApp.verifyRedeemCode()">${this.t('btn_activate_pro')}</button>
+            <button type="button" style="background:#111827; color:#fff; border:none; width:90px; padding:12px; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer;" onclick="HSCApp.closeModal()">${this.t('btn_close_x')}</button>
+          </div>
+        </div>
+        <div id="proAuthMessage" style="margin-top:10px; font-size:12.5px; font-weight:800; text-align:center;"></div>
+        <div id="currentLicenseHolder" style="margin-top:8px; font-size:12px; text-align:center; color:var(--text-muted);"></div>
+      `;
+      modal.classList.remove('hidden');
+      if (typeof this.renderLicenseBoxInSettings === 'function') {
+        this.renderLicenseBoxInSettings();
+      }
+    },
+
+    applyProRestrictions() {
+      const isPro = Boolean(this.isPro);
+      ['restraintLevel', 'structureType', 'weldSide'].forEach((id) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const allowed = FREE_ALLOWED[id] || [];
+        Array.from(sel.options).forEach((opt) => {
+          if (!opt.dataset.origLabel) {
+            opt.dataset.origLabel = opt.textContent;
+          }
+          const orig = opt.dataset.origLabel;
+          const locked = !isPro && !allowed.includes(opt.value);
+          opt.textContent = locked ? `🔒 ${orig} (PRO)` : orig;
+        });
+        if (!isPro && !allowed.includes(sel.value)) {
+          sel.value = FREE_DEFAULTS[id];
+        }
+        if (allowed.includes(sel.value) || isPro) {
+          this._lastAllowed[id] = sel.value;
+        }
+      });
+    },
+
+    onProStatusChanged() {
+      this.applyProRestrictions();
+      this.togglePatternInputs();
+      this.updateRestraintIfNeeded(false);
+      this.updateAll();
+      this.renderRecords();
     },
 
     init() {
@@ -43,7 +214,7 @@
       if (typeof HeaderKit !== 'undefined') {
         HeaderKit.init({
           version: 'v1.1',
-          isPro: true,
+          isPro: Boolean(this.isPro),
           defaultLang: this.state.lang,
           onThemeChange: (theme) => {
             this.state.theme = theme;
@@ -62,8 +233,7 @@
             this.renderRecords();
           },
           onLicenseClick: () => {
-            const d = this.getDict();
-            alert(d.proBadgeTitle || 'HSC Pro v1.1');
+            this.openLicenseModal();
           },
           onHelpClick: () => {
             if (root.HSCManual) root.HSCManual.open(this.getDict());
@@ -75,6 +245,8 @@
       const finalizeInit = () => {
         this.applyI18n();
         this.bindEvents();
+        if (typeof this.checkProStatus === 'function') this.checkProStatus();
+        if (typeof this.syncRemoteLicenseStatus === 'function') this.syncRemoteLicenseStatus();
         const centerChk = document.getElementById('chkWeldCenter');
       const lenEl = document.getElementById('totalLength');
       const weldEl = document.getElementById('weldPosition');
@@ -83,6 +255,7 @@
         const D = parseFloat(weldEl.value) || 0;
         centerChk.checked = Math.abs(D - L / 2) < 0.01;
       }
+      this.applyProRestrictions();
       this.togglePatternInputs();
       this.toggleTrailingInputs();
         this.updateRestraintIfNeeded(false);
@@ -149,12 +322,24 @@
       const thickEl = document.getElementById('thickness');
       if (levelEl) {
         levelEl.addEventListener('change', () => {
+          if (!this.isPro && !FREE_ALLOWED.restraintLevel.includes(levelEl.value)) {
+            levelEl.value = this._lastAllowed.restraintLevel || FREE_DEFAULTS.restraintLevel;
+            this.openLicenseModal();
+            return;
+          }
+          this._lastAllowed.restraintLevel = levelEl.value;
           this.updateRestraintIfNeeded(true);
           this.updateAll();
         });
       }
       if (structEl) {
         structEl.addEventListener('change', () => {
+          if (!this.isPro && !FREE_ALLOWED.structureType.includes(structEl.value)) {
+            structEl.value = this._lastAllowed.structureType || FREE_DEFAULTS.structureType;
+            this.openLicenseModal();
+            return;
+          }
+          this._lastAllowed.structureType = structEl.value;
           this.togglePatternInputs();
           this.updateRestraintIfNeeded(true);
           this.updateAll();
@@ -174,6 +359,11 @@
           this.togglePatternInputs();
           this.updateAll();
         });
+      }
+
+      const calcModeEl = document.getElementById('calcMode');
+      if (calcModeEl) {
+        calcModeEl.addEventListener('change', () => this.updateAll());
       }
 
       const steelEl = document.getElementById('steelGrade');
@@ -208,7 +398,15 @@
 
       const weldSideEl = document.getElementById('weldSide');
       if (weldSideEl) {
-        weldSideEl.addEventListener('change', () => this.updateAll());
+        weldSideEl.addEventListener('change', () => {
+          if (!this.isPro && !FREE_ALLOWED.weldSide.includes(weldSideEl.value)) {
+            weldSideEl.value = this._lastAllowed.weldSide || FREE_DEFAULTS.weldSide;
+            this.openLicenseModal();
+            return;
+          }
+          this._lastAllowed.weldSide = weldSideEl.value;
+          this.updateAll();
+        });
       }
 
       const bindBtn = (id, fn) => {
@@ -278,6 +476,7 @@
 
       window.addEventListener('resize', () => {
         this.syncRestraintOptionLabels();
+        this.applyProRestrictions();
         if (this.state.lastResult) this.scheduleSketchRender(this.state.lastResult);
       });
 
@@ -369,6 +568,7 @@
         currentDistortion: val('currentDistortion', '10.0'),
         weldSide: val('weldSide', 'top'),
         steelGrade: val('steelGrade', 'carbon'),
+        calcMode: val('calcMode', 'conservative'),
         heatingPattern: val('heatingPattern', 'line'),
         leverArm: val('leverArm', ''),
         heatLengthMm: String(heatLenRaw).trim() === '' ? undefined : heatLenRaw,
@@ -388,7 +588,7 @@
       if (!data) return;
       const fields = [
         'projectName', 'blockNo', 'drawingNo',
-        'restraintLevel', 'structureType', 'steelGrade', 'thickness', 'totalLength', 'weldPosition',
+        'restraintLevel', 'structureType', 'steelGrade', 'calcMode', 'thickness', 'totalLength', 'weldPosition',
         'currentDistortion', 'weldSide', 'heatingPattern', 'veeDepth', 'toleranceStandard',
         'restraintFactor', 'targetTemp', 'heatWidth', 'coolingMethod', 'travelSpeed', 'delayTime'
       ];
@@ -418,6 +618,7 @@
         const D = parseFloat(weldEl.value) || 0;
         centerChk.checked = Math.abs(D - L / 2) < 0.01;
       }
+      this.applyProRestrictions();
       this.togglePatternInputs();
       this.toggleTrailingInputs();
     },
@@ -474,7 +675,12 @@
       }
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (d[key] !== undefined) el.textContent = d[key];
+        if (d[key] !== undefined) {
+          el.textContent = d[key];
+          if (el.tagName === 'OPTION') {
+            el.dataset.origLabel = d[key];
+          }
+        }
       });
       document.querySelectorAll('[data-i18n-html]').forEach((el) => {
         const key = el.getAttribute('data-i18n-html');
@@ -489,6 +695,7 @@
         if (d[key] !== undefined) el.setAttribute('placeholder', d[key]);
       });
       this.syncRestraintOptionLabels();
+      this.applyProRestrictions();
       this.syncCompanyBrandUI();
     },
 
@@ -524,7 +731,9 @@
       };
       Array.from(sel.options).forEach((opt) => {
         if (shortMap[opt.value]) {
-          opt.textContent = isNarrow ? shortMap[opt.value] : fullMap[opt.value];
+          const baseTxt = isNarrow ? shortMap[opt.value] : fullMap[opt.value];
+          opt.dataset.origLabel = baseTxt;
+          opt.textContent = baseTxt;
         }
       });
     },
@@ -589,7 +798,8 @@
         C_CLAMPED: 'warnCClamped',
         D_CLAMPED: 'warnDClamped',
         ROTATION_EXCEED: 'warnRotationExceed',
-        ALLOWABLE_PROVISIONAL: 'warnAllowableProvisional'
+        ALLOWABLE_PROVISIONAL: 'warnAllowableProvisional',
+        CALC_MODE_EMPIRICAL: 'warnCalcModeEmpirical'
       };
       const items = (res.warnings || []).filter((w) => map[w.code]);
       if (items.length === 0) {
@@ -853,6 +1063,7 @@
         restraintLevel: res.restraintLevel,
         structureType: params.structureType,
         steelGrade: res.steelGrade,
+        calcMode: res.calcMode || 'conservative',
         weldSide: res.weldSide,
         heatingPattern: res.heatingPattern,
         leverArm_mm: res.leverArm,
@@ -880,9 +1091,14 @@
     saveCurrentRecord() {
       if (typeof HSCDataStore === 'undefined') return;
       if (!this.state.lastResult || !this.state.lastResult.valid) return;
+      if (!HSCDataStore.canAddRecord(this.isPro)) {
+        alert(this.t('alertFreeSaveLimit', { max: HSCDataStore.getMaxRecords(false) }));
+        this.openLicenseModal();
+        return;
+      }
       const snap = this.buildRecordSnapshot();
       HSCDataStore.saveLastState(snap.rawParams);
-      this.state.records = HSCDataStore.addRecord(snap);
+      this.state.records = HSCDataStore.addRecord(snap, this.isPro);
       this.renderRecords();
       alert(this.getDict().alertSave || 'Saved');
     },
@@ -918,7 +1134,7 @@
       if (typeof HSCDataStore === 'undefined' || !file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        const merged = HSCDataStore.importJSON(String(reader.result || ''));
+        const merged = HSCDataStore.importJSON(String(reader.result || ''), this.isPro);
         if (!merged) {
           alert(this.getDict().alertImportErr || 'Invalid JSON file');
           return;
@@ -954,7 +1170,8 @@
           this.state.records = HSCDataStore.deleteRecord(i);
           this.renderRecords();
         },
-        q
+        q,
+        typeof HSCDataStore !== 'undefined' ? HSCDataStore.getMaxRecords(this.isPro) : 5
       );
     },
 
@@ -964,6 +1181,10 @@
     }
   };
 
+  if (root.__HSC_MODULES__ && root.__HSC_MODULES__.authLicense) {
+    root.__HSC_MODULES__.authLicense.apply(App);
+  }
   root.HSCApp = App;
+  root.MainController = App;
   document.addEventListener('DOMContentLoaded', () => App.init());
 })(typeof window !== 'undefined' ? window : globalThis);

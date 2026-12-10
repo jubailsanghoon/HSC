@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hsc-pro-v1.1.10';
+const CACHE_NAME = 'hsc-pro-v1.1.16';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -49,6 +49,7 @@ const CORE_ASSETS = [
   './js/data_store.js',
   './js/records_ui.js',
   './js/help_manual.js',
+  './js/auth_license.js',
   './js/main.js'
 ];
 

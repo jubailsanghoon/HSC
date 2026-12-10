@@ -19,7 +19,7 @@
   <link rel="manifest" href="manifest.json" />
 
   <link rel="stylesheet" href="shared-header-kit/header-kit.css?v=20261203" />
-  <link rel="stylesheet" href="css/style.css?v=1.1.0" />
+  <link rel="stylesheet" href="css/style.css?v=1.3.2" />
 
   <script>
     (function () {
@@ -55,7 +55,7 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="proBadge" class="hdr-btn hdr-btn-pro pro-badge-compact is-pro" title="HSC Pro v1.1" data-i18n-title="proBadgeTitle">Pro</button>
+        <button type="button" id="proBadge" class="hdr-btn hdr-btn-pro pro-badge-compact is-free" title="HSC Free / Pro v1.1" data-i18n-title="proBadgeTitle">Free</button>
         <div id="netStatusBadge" class="hdr-btn hdr-btn-net net-badge-compact online" title="Offline Ready" data-i18n-title="offlineSupported">
           <svg class="wifi-svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
             <path d="M12 18.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm-4.3-3.2a6.1 6.1 0 0 1 8.6 0 .9.9 0 0 0 1.3-1.3 7.9 7.9 0 0 0-11.2 0 .9.9 0 0 0 1.3 1.3zm-2.9-2.9a10.2 10.2 0 0 1 14.4 0 .9.9 0 0 0 1.3-1.3 12 12 0 0 0-17 0 .9.9 0 0 0 1.3 1.3zm-2.9-2.9a14.3 14.3 0 0 1 20.2 0 .9.9 0 0 0 1.3-1.3 16.1 16.1 0 0 0-22.8 0 .9.9 0 0 0 1.3 1.3z"/>
@@ -237,8 +237,8 @@
           <div class="form-field" style="margin-top: 12px;">
             <label for="weldSide" data-i18n="lblWeldSide">용접부 위치 면 (변형 방향)</label>
             <select id="weldSide" class="form-select">
-              <option value="top" data-i18n="optWeldTop" selected>상면 용접 (Top / Stiffener 측 → 중앙 하향 처짐)</option>
-              <option value="bottom" data-i18n="optWeldBottom">하면 용접 (Bottom / 반대측 → 중앙 상향 솟음)</option>
+              <option value="top" data-i18n="optWeldTop">상면 용접 (Top / Stiffener 측 → 중앙 하향 처짐)</option>
+              <option value="bottom" data-i18n="optWeldBottom" selected>하면 용접 (Bottom / 반대측 → 중앙 상향 솟음)</option>
             </select>
           </div>
 
@@ -282,6 +282,14 @@
           <div class="card-header-row">
             <h2 class="card-title">🔥 <span data-i18n="secHeatTitle">가열 및 냉각 조건</span></h2>
             <span class="card-badge" data-i18n="secHeatBadge">AWS D1.1 · DNV</span>
+          </div>
+          <div class="form-field" style="margin-bottom: 12px;">
+            <label for="calcMode" data-i18n="lblCalcMode">계산 로직 단계 (보정 기준)</label>
+            <select id="calcMode" class="form-select">
+              <option value="conservative" data-i18n="optCalcConservative" selected>1단계: 보수적 (규격 안전 기준 · 기본)</option>
+              <option value="standard" data-i18n="optCalcStandard">2단계: 표준 (일반 현장 경험치)</option>
+              <option value="aggressive" data-i18n="optCalcAggressive">3단계: 적극적 (숙련 · 집중 가열)</option>
+            </select>
           </div>
           <div class="form-grid-equal" style="margin-bottom: 12px;">
             <div class="form-field">
@@ -589,7 +597,8 @@
   <script src="js/data_store.js?v=1.1.0"></script>
   <script src="js/records_ui.js?v=1.1.0"></script>
   <script src="js/help_manual.js?v=1.1.0"></script>
-  <script src="js/main.js?v=1.1.0"></script>
+  <script src="js/auth_license.js?v=1.1.0"></script>
+  <script src="js/main.js?v=1.2.0"></script>
 
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

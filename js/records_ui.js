@@ -29,7 +29,7 @@
     return map[type] || type;
   }
 
-  function renderRecords(records, dict, onLoadRecord, onDeleteRecord, searchQuery) {
+  function renderRecords(records, dict, onLoadRecord, onDeleteRecord, searchQuery, maxLimit) {
     const tbody = document.getElementById('recordsTbody');
     const countBadge = document.getElementById('recordsCountBadge');
     if (!tbody) return;
@@ -47,7 +47,10 @@
       return hay.includes(q);
     });
 
-    if (countBadge) countBadge.textContent = q ? `${indexed.length}/${list.length}` : String(list.length);
+    if (countBadge) {
+      const lim = maxLimit ? `/${maxLimit}` : '';
+      countBadge.textContent = q ? `${indexed.length}/${list.length}${lim}` : `${list.length}${lim}`;
+    }
 
     if (indexed.length === 0) {
       tbody.innerHTML = `<tr><td colspan="9" class="empty-records">${escapeHtml(d.noSaved || '')}</td></tr>`;

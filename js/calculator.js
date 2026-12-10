@@ -51,6 +51,13 @@
   // [FIX-09] 점 가열 경험 상수 (출처 미확인 · 명명만 분리)
   const SPOT = { efficiency: 0.85, angleFactor: 0.65, pitchFactor: 2.5, minPitch: 25 };
 
+  // 3단계 계산 로직 프리셋 (보수적 기본값은 v1.1 규격 안전 기준과 동일)
+  const CALC_MODES = {
+    conservative: { eff: 1.00, cool: { air: 1.00, water: 1.00, trailingWater: 1.00 } },
+    standard:     { eff: 1.15, cool: { air: 1.00, water: 1.15, trailingWater: 1.25 } },
+    aggressive:   { eff: 1.35, cool: { air: 1.00, water: 1.20, trailingWater: 1.35 } }
+  };
+
   function clamp(val, min, max) {
     return Math.min(max, Math.max(min, val));
   }
@@ -195,11 +202,12 @@
   }
 
   /**
-   * [FIX-02] 냉각 계수: 근거 없는 1.15/1.30 가산 제거 → 항상 1.0
-   * (시그니처 유지: 호출부 호환. 근거 문헌 확보 시 이 함수만 교체)
+   * [FIX-02] 냉각 계수: 기본(보수적) 모드는 항상 1.0. 현장 모드(standard/aggressive)에서는 단계별 배수 적용
    */
-  function getCoolingMultiplier(/* coolingMethod, travelSpeed, delayTime */) {
-    return 1.0;
+  function getCoolingMultiplier(coolingMethod, travelSpeed, delayTime, calcMode) {
+    const mode = CALC_MODES[calcMode] ? calcMode : 'conservative';
+    const coolMap = CALC_MODES[mode].cool;
+    return coolMap[coolingMethod] !== undefined ? coolMap[coolingMethod] : 1.0;
   }
 
   /**
@@ -326,6 +334,8 @@
     if (c !== cRaw) warn('C_CLAMPED');
 
     const coolMethod = params.coolingMethod || 'air';
+    const calcMode = CALC_MODES[params.calcMode] ? params.calcMode : 'conservative';
+    const modeSpec = CALC_MODES[calcMode];
     const restraintLevel = ['low', 'medium', 'high'].includes(params.restraintLevel) ? params.restraintLevel : 'low';
     const weldSide = params.weldSide === 'bottom' ? 'bottom' : 'top';
     const steelGrade = STEEL_GRADES[params.steelGrade] ? params.steelGrade : 'carbon';
@@ -338,15 +348,16 @@
     const isTempSafe = T_target <= maxTempLimit;
     const isBlueHeatRange = T_target >= 290 && T_target <= 380;
     const deltaT = Math.max(0, T_target - AMBIENT_TEMP);
-    const coolMult = getCoolingMultiplier(coolMethod, travelSpeed, delayTime);
+    const coolMult = getCoolingMultiplier(coolMethod, travelSpeed, delayTime, calcMode);
 
     if (!isTempSafe) warn('TEMP_OVER_LIMIT');
     if (isBlueHeatRange) warn('BLUE_HEAT_RANGE');
     if (coolMethod === 'trailingWater') warn('TRAILING_WATER_315');
     else if (coolMethod === 'water') warn('WATER_COOL_315', 'info');
+    if (calcMode !== 'conservative') warn('CALC_MODE_EMPIRICAL', 'info');
 
     // 1) 기본 선형 수축량
-    const deltaLBase = Math.max(0, c * alpha * deltaT * W_heat * coolMult);
+    const deltaLBase = Math.max(0, c * alpha * deltaT * W_heat * coolMult * modeSpec.eff);
     const deltaL = heatingPattern === 'spot' ? deltaLBase * SPOT.efficiency : deltaLBase;
 
     // 2) 패턴별 각변형률 (θ, rad)
@@ -421,7 +432,7 @@
       distortionIsProvisional: allowDetail.isProvisional === true,
       distortionFormulaExpr: allowDetail.formulaExpr,
       distortionMargin, isDistortionPass,
-      t, T_target, W_heat, c, coolMethod, structureType, restraintLevel,
+      t, T_target, W_heat, c, coolMethod, calcMode, structureType, restraintLevel,
       weldSide, steelGrade, heatingPattern,
       veeDepth, veeAngleDeg, spotPitchMm,
       leverArm,
@@ -457,6 +468,7 @@
     BEAM_TYPES,
     INPUT_MIN,
     MAX_CYCLES_WARN,
+    CALC_MODES,
     getRecommendedRestraint,
     getAllowableDistortion,
     getAllowableDetail,

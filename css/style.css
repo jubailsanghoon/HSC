@@ -78,6 +78,26 @@ body {
   background: linear-gradient(90deg, #881337 0%, #e11d48 50%, #fb7185 100%);
 }
 
+/* 상부 헤더 액션 아이콘 외곽 1px 테두리 (라이트: #334155 / 다크: 반투명 화이트) */
+.header-actions .hdr-btn {
+  border: 1px solid #334155 !important;
+}
+
+html.dark .header-actions .hdr-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Pro 배지: 앱 아이콘(딥 루비) 배경색과 통일 */
+#proBadge.hdr-btn-pro.is-pro {
+  background: linear-gradient(180deg, #e11d48 0%, #881337 100%);
+  border: 1px solid #334155 !important;
+  color: #ffffff;
+}
+
+html.dark #proBadge.hdr-btn-pro.is-pro {
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
 /* 메인 컨테이너 */
 .main-container {
   max-width: 1240px;

@@ -220,6 +220,16 @@ assert.strictEqual(calc.getAllowableDistortion('panel', 900, undefined, 'en1090_
 assert.strictEqual(calc.getAllowableDistortion('panel', 900, undefined, 'aws_d11'), 6.0);
 assert.strictEqual(calc.getAllowableDistortion('panel', 800, undefined, 'iacs_47'), 4.0);
 
+// 6-f. 3단계 계산 로직 (보수적 / 표준 / 적극적)
+const mCon = run({ calcMode: 'conservative', coolingMethod: 'water' });
+const mStd = run({ calcMode: 'standard', coolingMethod: 'water' });
+const mAgg = run({ calcMode: 'aggressive', coolingMethod: 'water' });
+assert.ok(!has(mCon, 'CALC_MODE_EMPIRICAL'));
+assert.ok(has(mStd, 'CALC_MODE_EMPIRICAL'));
+assert.ok(has(mAgg, 'CALC_MODE_EMPIRICAL'));
+assert.ok(mAgg.deltaVertical > mStd.deltaVertical && mStd.deltaVertical > mCon.deltaVertical);
+assert.ok(mAgg.recCycles <= mStd.recCycles && mStd.recCycles <= mCon.recCycles);
+
 const resLastW = run({}); // D=1000: 1회 3.48mm, 3회 후 잔류 -0.44mm → 3회차 잔류 0 목표 가열폭 역산
 assert.ok(resLastW.lastPassWidthMm > 0 && resLastW.lastPassWidthMm < 50);
 
