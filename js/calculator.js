@@ -54,8 +54,8 @@
   // 3단계 계산 로직 프리셋 (보수적 기본값은 v1.1 규격 안전 기준과 동일)
   const CALC_MODES = {
     conservative: { eff: 1.00, cool: { air: 1.00, water: 1.00, trailingWater: 1.00 } },
-    standard:     { eff: 1.15, cool: { air: 1.00, water: 1.15, trailingWater: 1.25 } },
-    aggressive:   { eff: 1.35, cool: { air: 1.00, water: 1.20, trailingWater: 1.35 } }
+    standard:     { eff: 1.60, cool: { air: 1.00, water: 1.15, trailingWater: 1.30 } },
+    aggressive:   { eff: 2.20, cool: { air: 1.00, water: 1.20, trailingWater: 1.40 } }
   };
 
   function clamp(val, min, max) {

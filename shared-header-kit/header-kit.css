@@ -495,3 +495,12 @@ html.dark {
   text-indent: -1.4em;
   line-height: 1.6;
 }
+/* 전체 앱 공통: 상부 헤더 아이콘 외곽 1px 테두리 (라이트: #334155 / 다크: 반투명 화이트) */
+.header-actions .hdr-btn {
+    border: 1px solid #334155 !important;
+}
+html.dark .header-actions .hdr-btn,
+html[data-theme="dark"] .header-actions .hdr-btn,
+body.dark .header-actions .hdr-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
