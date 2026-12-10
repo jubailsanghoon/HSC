@@ -1,0 +1,30 @@
+{
+  "name": "Heat Straightening Calculator (HSC)",
+  "short_name": "HSC Assist",
+  "description": "Heat Straightening Calculator v1.1 (Offline-Ready)",
+  "start_url": "./index.html?pwa=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#be123c",
+  "icons": [
+    {
+      "src": "icons/hsc-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/hsc-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/hsc-logo.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

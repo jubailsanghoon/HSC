@@ -1,0 +1,26 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hscFavGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#881337" />
+    </linearGradient>
+    <filter id="hscFavEmboss" x="-30%" y="-30%" width="160%" height="165%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="blur" />
+      <feSpecularLighting in="blur" surfaceScale="5.0" specularConstant="1.15" specularExponent="22" lighting-color="#ffffff" result="specOut">
+        <fePointLight x="-55" y="-55" z="120" />
+      </feSpecularLighting>
+      <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specMask" />
+      <feComposite in="SourceGraphic" in2="specMask" operator="arithmetic" k1="0" k2="0.82" k3="0.58" k4="0" result="bevel" />
+      <feDropShadow in="bevel" dx="1.8" dy="3.2" stdDeviation="2.0" flood-color="#4c0519" flood-opacity="0.82" />
+    </filter>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="url(#hscFavGrad)" />
+  <g filter="url(#hscFavEmboss)">
+    <path d="M35 21 Q30.5 27.5 35 34" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" />
+    <path d="M50 17 Q45.5 25.5 50 34" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" />
+    <path d="M65 21 Q60.5 27.5 65 34" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" />
+    <line x1="50" y1="42" x2="50" y2="62" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" />
+    <polyline points="39,53 50,64 61,53" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="17" y1="77" x2="83" y2="77" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" />
+  </g>
+</svg>

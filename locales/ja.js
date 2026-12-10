@@ -1,0 +1,256 @@
+/* HSC Locale: ja */
+(function (root) {
+  root.__HSC_LOCALES__ = root.__HSC_LOCALES__ || {};
+  root.__HSC_LOCALES__['ja'] = {
+    appTitleFull: "加熱矯正計算機 (Heat Straightening Calculator)",
+    appTitleShort: "加熱矯正計算機",
+    manualAndHelp: "作業マニュアル・技術ガイド",
+    closeModal: "✕ 閉じる",
+    darkModeToggle: "テーマ切替",
+    offlineSupported: "オフライン対応",
+    proBadgeTitle: "HSC Pro v1.1",
+
+    secProjectTitle: "プロジェクト・部材情報",
+    secProjectBadge: "A4 報告書連動",
+    lblProject: "プロジェクト",
+    lblBlockNo: "ブロック / 部材",
+    lblDrawingNo: "図面番号",
+
+    colorBlack: "黒熱 · 低温 (< 290°C)",
+    colorBlue: "青熱脆性域 (290~380°C · 加工禁止)",
+    colorFaintRed: "暗黒赤色 · 予熱 (380~520°C)",
+    colorDarkRed: "暗赤色 · 適正矯正 (520~600°C)",
+    colorDullRed: "濃暗赤色 · 上限付近 (600~650°C)",
+    colorOverheat: "明赤色 · 過熱危険 (> 650°C)",
+    lblTorchTip: "🔥 推奨トーチ火口",
+    lblLineSpeed: "🚀 線状加熱 推奨速度",
+    lblWorkTime: "⏱️ 予想所要時間",
+    unitMin: "分",
+    lblTotal: "合計",
+    lblHeatCool: "加熱+冷却",
+
+    secStructTitle: "構造形式および板厚",
+    secStructBadge: "拘束度自動推奨",
+    lblRestraintLevel: "拘束度レベル (経験的補正 · 社内基準)",
+    optRestraintLow: "Low Restraint (低拘束 · 自由な移動が可能 · ×1.00)",
+    optRestraintMedium: "Medium Restraint (中拘束 · 構造物取付で移動制限 · ×1.20)",
+    optRestraintHigh: "High Restraint (高拘束 · ほぼ完全拘束/厚板補修 · ×1.45)",
+    lblStructType: "構造形式",
+    lblThickness: "板厚 (t)",
+    lblThickFlange: "フランジ厚 (tf)",
+    optFree: "自由端鋼板 (Edge / Free plate)",
+    optPanel: "補強パネル (Deck / Bulkhead)",
+    optTjoint: "T継手 (片面矯正専用)",
+    optFlange: "フランジ折れ矯正 (T-Bar · H形鋼)",
+    optTbar: "Tバー (ビルトアップロンジ)",
+    optHbeam: "H形鋼 / I形鋼 (H-Beam)",
+    optTubular: "円筒閉鎖断面 (Monopile)",
+    optBox: "ボックスガーダー (閉鎖断面)",
+    optClamped: "強制拘束状態 (Strongback)",
+
+    secDimTitle: "部材寸法および初期たわみ",
+    secDimBadge: "単位: mm",
+    lblDimL: "全長 (L)",
+    lblDimLFlange: "フランジ幅 (Bf)",
+    lblDimLPanel: "補強材間隔 (s)",
+    lblDimD: "溶接位置 (D)",
+    lblWeldCenter: "中央",
+    lblDimInit: "初期たわみ (δ₀)",
+    lblWeldSide: "溶接位置面 (変形方向)",
+    optWeldTop: "上面溶接 (Top / 補強材側 → 中央下向き)",
+    optWeldBottom: "下面溶接 (Bottom / 反対側 → 中央上向き)",
+    lblLeverArm: "中立軸〜加熱面距離 e (mm)",
+    hintLeverArm: "梁・閉鎖断面は必須です。矯正量 ∝ 1/e",
+    lblHeatLength: "線状加熱長さ (mm, 任意)",
+    lblCustomAllowable: "許容変形限度 (mm, 任意)",
+    lblToleranceStd: "許容変形規格基準",
+    optTolProvisional: "社内暫定基準 (max 3.0, L/1000)",
+    optTolEnC2: "EN 1090-2 Class 2 (精密 · L/1000 · Bf/150)",
+    optTolEnC1: "EN 1090-2 Class 1 (一般 · L/1000 · Bf/100)",
+    optTolAws: "AWS D1.1 Cl. 7.22 / 5.22 (直進度 · s/150)",
+    optTolIacs: "IACS Rec. 47 (造船 · 補強板 4 mm)",
+    optTolCustom: "直接入力 (Project / Spec)",
+    placeholderBeamH: "断面高さ H (mm)",
+    btnApplyHalfH: "H/2 適用",
+    errInvalid: "正しい値を入力してください",
+    errMin: "{min} 以上である必要があります",
+
+    secHeatTitle: "加熱および冷却条件",
+    secHeatBadge: "AWS D1.1 · DNV",
+    lblSteelGrade: "鋼種 (許容温度基準)",
+    optSteelCarbon: "一般炭素鋼 (≤ 650°C · AWS D1.1)",
+    optSteelTmcp: "TMCP 造船・海洋鋼 (≤ 600°C · DNV)",
+    optSteelQt: "Q&T 高張力鋼 (≤ 590°C · AWS D1.1)",
+    lblHeatPattern: "加熱パターン (Heating Pattern)",
+    optHeatLine: "線状加熱 (Line Heating · 角変形)",
+    optHeatVee: "くさび加熱 (Vee Heating · 曲げ/形鋼)",
+    optHeatSpot: "点加熱 (Spot Heating · 局部凹凸)",
+    lblVeeDepth: "くさび深さ (d_vee)",
+    lblRestraint: "拘束係数 (c)",
+    lblTemp: "目標温度 (°C)",
+    lblWidth: "加熱幅 (W, mm)",
+    lblWidthVee: "くさび底幅 (W, mm)",
+    lblWidthSpot: "スポット径 (ØW, mm)",
+    lblCooling: "冷却方式",
+    optAir: "空冷 (Normal Air Cooling)",
+    optWater: "水冷 (315°C 未満で散水)",
+    optTrailing: "追従水冷 (Trailing Water)",
+    lblSpeed: "移動速度 (mm/min)",
+    lblDelay: "冷却遅延 (分)",
+    hintTrailingNoMult: "※ 参考記録用：v1.1 保守計算では冷却係数を 1.0 に固定しています。",
+
+    secSketchTitle: "矯正挙動の視覚化スケッチ",
+    secSketchBadge: "リアルタイム図面",
+    secResultTitle: "リアルタイム予測結果",
+    secResultBadge: "熱弾塑性解析",
+
+    safeTemp: "✔️ 温度規格適合 (AWS 基準 ≤ 650°C)",
+    warnTemp: "⚠️ [警告] 最高許容温度(650°C)超過！脆化の危険があります。",
+    warnTempOverLimit: "目標温度が鋼種上限 ({limit}°C) を超えています",
+    warnBlueHeat: "青熱脆性域であり加熱効果が低い範囲です。目標温度を再検討してください",
+    warnTrailingWater315: "追従水冷は 315°C 未満水冷原則と矛盾する可能性があります。適用基準を確認してください",
+    warnWaterCool315: "鋼材が 315°C 未満に冷却されてから散水してください",
+    warnOverCorrection: "予測残存たわみが ±許容値帯域を超えています（過矯正）",
+    warnStepTooCoarse: "1回矯正量が許容値の 2 倍を超えています。加熱幅・温度・拘束度を調整してください",
+    warnCyclesExceed: "推奨加熱回数が過大です。矯正方法を再検討してください",
+    warnNoEffect: "現在の入力では矯正効果がありません（拘束度・加熱幅を確認）",
+    warnCClamped: "拘束係数が 0〜1 の範囲に制限されました",
+    warnDClamped: "溶接位置が 0〜L の範囲に制限されました",
+    warnRotationExceed: "1回回転角が許容限度を超えています",
+    warnAllowableProvisional: "許容変形限度は暫定（社内）基準です。適用規格と照合してください",
+    noteColorGuide: "参考用：温度確認はサーモチョークまたは赤外線温度計で行ってください",
+    distPassFmt: "✔️ 合格 (初期たわみ {init} mm ≤ 許容 {allow} mm) — 加熱矯正不要",
+    distFailFmt: "⚠️ 不合格 (初期たわみ {init} mm > 許容 {allow} mm) — 加熱矯正必要",
+    distPassBasisFmt: "根拠: {std} 許容値 {expr} = {allow} mm (余裕 +{margin} mm)",
+    distFailBasisFmt: "根拠: {std} 許容値 {expr} = {allow} mm (超過 {margin} mm)",
+    resShrink: "線収縮量 (ΔL)",
+    resSingle: "片面加熱 垂直矯正量 (Δδ)",
+    resSingleVee: "1回くさび直線度矯正量 (Δδ)",
+    resSingleSpot: "1スポット平面度矯正量 (Δδ)",
+    resBoth: "両側Toe加熱 垂直矯正量 (Δδ)",
+    cycleRec: "推奨加熱回数",
+    cycleUnit: "回",
+    remain: "完了後の予測残存たわみ",
+    lblLastPassW: "最終パス推奨加熱幅 (残留0目標)",
+    warnOver: "🔥 [注意] 逆反り(過矯正)が予測されます。<br>加熱幅(W)を狭めるか片面加熱で微調整してください。",
+    noteTjoint: "※ T継手は構造上、反対側の片面加熱のみ適用されます。",
+    noteFlange: "※ フランジ折れ矯正はウェブ反対側のフランジ外面中央への片面線状加熱のみ適用されます。",
+    noteVeeSpot: "※ くさび加熱・点加熱は1パス基準の矯正量(Δδ)として算出されます。",
+    veeInfoFmt: "※ くさび加熱(直線度矯正): 深さ {depth} mm · 頂角 {deg}° (推奨 15°~60°)",
+    spotInfoFmt: "※ 点加熱(平面度矯正): 直径 Ø{dia} mm · 推奨千鳥ピッチ ≈ {pitch} mm",
+
+    cvsWeld: "溶接部",
+    cvsDist: "位置",
+    cvsLen: "長さ",
+    cvsInit: "初期",
+    cvsRemain: "残存",
+    cvsFlangeWidth: "フランジ幅 (Bf)",
+    cvsHeatLine: "線状加熱 (Line Heating)",
+    cvsVeeZone: "V加熱",
+    cvsTopView: "平面図 (スポット配列)",
+    cvsSideView: "断面図 (平面度回復)",
+    cvsSpotPitch: "ピッチ",
+
+    btnSaveRecord: "💾 結果を保存",
+    btnLoadLast: "📂 前回値を読込",
+    btnPrintA4: "🖨️ A4 作業指示書印刷",
+    btnExportCSV: "📊 CSV 出力",
+    btnExportJSON: "📤 JSON バックアップ",
+    btnImportJSON: "📥 JSON 復元",
+    btnClearAll: "🗑 全削除",
+
+    recordsTitle: "保存された計算履歴",
+    colTime: "保存日時",
+    colProject: "プロジェクト / 部材",
+    colStruct: "構造",
+    colThick: "板厚(t)",
+    colTemp: "温度(°C)",
+    colWidth: "加熱幅(W)",
+    colDeltaL: "収縮量(ΔL)",
+    colCycles: "推奨回数",
+    colAction: "管理",
+    btnApply: "読込",
+    btnDelete: "削除",
+    noSaved: "保存された計算履歴はありません。",
+
+    alertSave: "計算結果を保存しました。",
+    alertLoad: "前回保存したデータを読み込みました。",
+    alertNoData: "保存されたデータがありません。",
+    confirmClearAll: "保存された履歴をすべて削除しますか？",
+    alertImportOk: "バックアップデータを復元しました。",
+    alertImportErr: "無効な JSON バックアップファイルです。",
+    placeholderTargetCorr: "目標1回矯正量 (mm)",
+    btnSolveWidth: "W 逆算適用",
+    alertSolveWidthErr: "現在の条件では加熱幅を逆算できません。入力値を確認してください。",
+    placeholderSearchRec: "プロジェクト / ブロック / 構造を検索...",
+    printQcTitle: "5. 作業前後 QC 点検",
+    printQcTemp: "温度計測 (チョーク / IR)",
+    printQcCool: "315°C 未満冷却後散水",
+    printQcNdt: "矯正後 VT · MT/PT 検査",
+
+    printTitle: "加熱矯正作業計算書",
+    printSubtitle: "Heat Straightening Work Sheet (暫定基準)",
+    signOperator: "矯正作業者",
+    signPrepared: "作成",
+    signReviewed: "照査",
+    signApproved: "承認",
+    printDate: "出力日時",
+    printSpecs: "1. 対象部材および加熱条件",
+    printResults: "2. 力学計算および矯正予測結果",
+    printSketch: "3. 矯正挙動概略図",
+    printNotes: "4. 現場安全基準 (AWS D1.1 / DNV)",
+    printNoteBody: "• 炭素鋼 ≤ 650°C (1200°F)、TMCP ≤ 600°C、Q&T ≤ 590°C を厳守してください。<br>• 水ミスト・濡れ布・強制送風は鋼材温度 315°C (600°F) 未満に冷却後のみ許容されます。追従水冷は適用基準を事前確認してください。<br>• 許容変形限度は暫定（社内）基準です。承認済み手順書に従い、冷却後の VT/MT/PT 検査を推奨します。",
+
+    theorySummary: "📐 理論的根拠 · 計算ロジックおよび暫定基準ガイド",
+    theoryTitle: "加熱矯正(Heat Straightening)の力学原理と計算ロジック",
+    theoryHtml: `
+      <p>加熱矯正は熱弾塑性アプセット理論に基づきます。局所加熱時に周囲の低温部が熱膨張を拘束して<b>圧縮塑性変形</b>を生じ、<br>冷却過程で永久的な<b>残留収縮(Residual Shrinkage)</b>が形成されます。</p>
+      <ul>
+        <li><b>1. 線収縮量 (ΔL)</b>: <code>ΔL = c × α × ΔT × W</code><br>
+        • <code>c</code> (拘束係数, 0~1): 構造形式・板厚線形補間(10~15mm, 30~35mm)および社内経験拘束度レベル(×1.00 / 1.20 / 1.45)より推奨。<br>
+        • <code>α = 1.2 × 10⁻⁵ /°C</code>、<code>ΔT = T_target - 20°C</code>、<code>W</code>: 加熱幅(mm)（点加熱は経験定数 0.85/0.65 適用）。</li>
+        <li><b>2. 角変形および垂直矯正量 (Δδ)</b>: <code>θ = ΔL / e</code>、<code>Δδ = θ × [D(L - D) / L]</code><br>
+        • 板材は <code>e = t</code>、梁・閉鎖断面(<code>T-Bar · H-Beam · Box · Tubular</code>)は中立軸距離 <code>e ≥ t</code> が必須、くさび加熱は <code>θ = ΔL / d_vee</code> を使用します。</li>
+        <li><b>3. 冷却原則</b>: 根拠未確認の冷却加算係数は適用せず（保守的 1.0 固定）、水冷は <b>315°C (600°F) 未満</b>のみ許容します。追従水冷は適用基準を事前確認してください。</li>
+        <li><b>4. 暫定許容値と温度管理</b>: 許容変形限度は暫定（社内）基準です。色見本・青熱案内は参考用とし、サーモチョーク・赤外線温度計で確認してください。</li>
+      </ul>
+    `,
+
+    manualHtml: `
+      <h4>📌 1. 安全および温度・冷却要件</h4>
+      <ul>
+        <li><b>最高目標温度:</b> 炭素鋼 ≤ <b>650°C</b>、TMCP ≤ <b>600°C</b>、Q&amp;T ≤ <b>590°C</b>（適用規格・版ごとの条項を確認）。</li>
+        <li><b>加速冷却の制限 (315°C / 600°F):</b> 水ミスト・濡れ布・強制送風は鋼材が <b>315°C (600°F) 未満</b>に冷却された後のみ使用できます。</li>
+        <li><b>手順および検査:</b> 承認済み手順書を遵守し、サーモチョーク・赤外線温度計で温度を確認し、矯正後は VT・MT/PT 検査を推奨します。</li>
+      </ul>
+      <h4>📌 2. 計算公式</h4>
+      <ul>
+        <li><b>線収縮量 (ΔL):</b> <code>ΔL = c × α × ΔT × W</code>（c は 0~1 に制限、拘束度倍数は社内経験値）</li>
+        <li><b>垂直矯正量 (Δδ):</b> <code>Δδ = (ΔL / e) × [D(L-D) / L]</code>（板材 <code>e = t</code>、梁・閉鎖断面 <code>e = leverArm</code>、くさび <code>d_vee</code>）</li>
+        <li><b>過矯正判定:</b> 予測残存たわみが <code>±許容値</code> 帯域を外れた場合に警告します。</li>
+      </ul>
+      <h4>📌 3. 水冷・追従水冷の注意点</h4>
+      <ul>
+        <li><b>水冷:</b> <b>315°C (600°F) 未満</b>に冷却後のみ適用し、計算では追加収縮倍率を掛けません（保守的 1.0）。</li>
+        <li><b>追従水冷:</b> 315°C 未満水冷原則と矛盾する可能性があるため、適用規格および施工承認を事前確認してください。</li>
+      </ul>
+      <h4>📌 4. Tバー・H形鋼フランジ折れ矯正</h4>
+      <ul>
+        <li><b>矯正方法:</b> ウェブ反対側の<b>フランジ外面中心線</b>に沿って長手方向に片面線状加熱します。</li>
+        <li><b>入力方法:</b> <b>フランジ折れ矯正</b>を選択し、<code>L = フランジ幅(Bf)</code>、<code>D = Bf / 2</code>、<code>t = フランジ厚(tf)</code> を入力してください。</li>
+      </ul>
+      <h4>📌 5. 参考文献・規格 (References)</h4>
+      <ul>
+        <li><b>AWS D1.1 / D1.1M:</b> Structural Welding Code — Steel（適用版ごとの条項を確認）</li>
+        <li><b>Stewart, J. P.:</b> <i>Flame Straightening Technology</i>, LaSalle, QUE, 1981</li>
+        <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
+        <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> 鋼構造物製作公差および熱間加工基準</li>
+      </ul>
+      <h4>📌 6. バージョン履歴</h4>
+      <ul>
+        <li><b>v1.1:</b> 梁・閉鎖断面のレバーアーム e 入力必須化、厳格な入力検証・警告表示、保守的冷却係数(1.0)、±許容値過矯正判定を導入。</li>
+        <li><b>v1.0:</b> ISKorea 標準 UI 適用、14言語対応、オフライン PWA および A4 印刷機能追加。</li>
+      </ul>
+    `
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,257 @@
+/* HSC Locale: ko */
+(function (root) {
+  root.__HSC_LOCALES__ = root.__HSC_LOCALES__ || {};
+  root.__HSC_LOCALES__['ko'] = {
+    appTitleFull: "가열 교정 계산기 (Heat Straightening Calculator)",
+    appTitleShort: "가열 교정 계산기",
+    manualAndHelp: "작업 매뉴얼 및 기술 안내",
+    closeModal: "✕ 닫기",
+    darkModeToggle: "주/야간 테마 변경",
+    offlineSupported: "오프라인 실행 지원",
+    proBadgeTitle: "HSC Pro v1.1",
+
+    secProjectTitle: "프로젝트 및 부재 정보",
+    secProjectBadge: "A4 보고서 연동",
+    lblProject: "프로젝트",
+    lblBlockNo: "블록 / 부재",
+    lblDrawingNo: "도면 번호",
+
+    colorBlack: "흑열 · 저온 (< 290°C)",
+    colorBlue: "청열 취성 구간 (290~380°C · 가공 금지)",
+    colorFaintRed: "암흑적색 · 예비 가열 (380~520°C)",
+    colorDarkRed: "암적색 · 적정 교정 온도 (520~600°C)",
+    colorDullRed: "진암적색 · 상한 근접 (600~650°C)",
+    colorOverheat: "명적색/주황 · 과열 위험 (> 650°C)",
+    lblTorchTip: "🔥 권장 토치 화구",
+    lblLineSpeed: "🚀 선상 가열 권장 속도",
+    lblWorkTime: "⏱️ 예상 소요 시간",
+    unitMin: "분",
+    lblTotal: "총",
+    lblHeatCool: "가열+냉각",
+
+    secStructTitle: "구조물 형상 및 판 두께",
+    secStructBadge: "구속도 자동 추천",
+    lblRestraintLevel: "구속도 등급 (경험적 보정 · 사내 기준)",
+    optRestraintLow: "Low Restraint (저구속 · 부재 이동 자유로움 · ×1.00)",
+    optRestraintMedium: "Medium Restraint (중구속 · 구조물 부착으로 이동 제한 · ×1.20)",
+    optRestraintHigh: "High Restraint (고구속 · 거의 완전 구속/후판·보수 · ×1.45)",
+    lblStructType: "구조물 형상",
+    lblThickness: "판 두께 (t)",
+    lblThickFlange: "플랜지 두께 (tf)",
+    optFree: "자유단 철판 (Edge / Free plate)",
+    optPanel: "보강재 부착 패널 (Deck / Bulkhead)",
+    optTjoint: "T-joint (1면 교정 전용)",
+    optFlange: "플랜지 꺾임 교정 (T-Bar · H-Beam Flange)",
+    optTbar: "T-Bar (빌트업 론지 / T형강)",
+    optHbeam: "H-Beam / I-Beam (형강)",
+    optTubular: "원통형 폐쇄 단면 (Monopile)",
+    optBox: "Box Girder (폐쇄 박스 단면)",
+    optClamped: "강제 구속 상태 (Strongback 적용)",
+
+    secDimTitle: "부재 치수 및 초기 변형",
+    secDimBadge: "mm 기준",
+    lblDimL: "전체 길이 (L)",
+    lblDimLFlange: "플랜지 폭 (Bf)",
+    lblDimLPanel: "보강재 간격 (s)",
+    lblDimD: "용접부 위치 (D)",
+    lblWeldCenter: "중앙",
+    lblDimInit: "초기 처짐 (δ₀)",
+    lblWeldSide: "용접부 위치 면 (변형 방향)",
+    optWeldTop: "상면 용접 (Top / Stiffener 측 → 중앙 하향 처짐)",
+    optWeldBottom: "하면 용접 (Bottom / 반대측 → 중앙 상향 솟음)",
+    lblLeverArm: "중립축~가열면 거리 e (mm)",
+    hintLeverArm: "보·폐쇄단면은 필수입니다. 교정량 ∝ 1/e",
+    lblHeatLength: "선상 가열 길이 (mm, 선택)",
+    lblCustomAllowable: "허용 변형 한계 (mm, 선택)",
+    lblToleranceStd: "허용 변형 규격 기준",
+    optTolProvisional: "사내 잠정 기준 (max 3.0, L/1000)",
+    optTolEnC2: "EN 1090-2 Class 2 (정밀 · L/1000 · Bf/150)",
+    optTolEnC1: "EN 1090-2 Class 1 (일반 · L/1000 · Bf/100)",
+    optTolAws: "AWS D1.1 Cl. 7.22 / 5.22 (보 직진도 · s/150)",
+    optTolIacs: "IACS Rec. 47 (조선 · 보강판 4 mm)",
+    optTolCustom: "직접 입력 (Project / Spec)",
+    placeholderBeamH: "단면 높이 H (mm)",
+    btnApplyHalfH: "H/2 적용",
+    errInvalid: "올바른 값을 입력하세요",
+    errMin: "{min} 이상이어야 합니다",
+
+    secHeatTitle: "가열 및 냉각 조건",
+    secHeatBadge: "AWS D1.1 · DNV",
+    lblSteelGrade: "강종 (허용 온도 기준)",
+    optSteelCarbon: "일반 탄소강 (≤ 650°C · AWS D1.1)",
+    optSteelTmcp: "TMCP 조선·해양강 (≤ 600°C · DNV)",
+    optSteelQt: "Q&T 고장력강 (≤ 590°C · AWS D1.1)",
+    lblHeatPattern: "가열 패턴 (Heating Pattern)",
+    optHeatLine: "선상 가열 (Line Heating · 각변형)",
+    optHeatVee: "쐐기형 가열 (Vee Heating · 굽힘/형강)",
+    optHeatSpot: "점 가열 (Spot Heating · 국부 요철)",
+    lblVeeDepth: "쐐기 깊이 (d_vee)",
+    lblRestraint: "구속도 계수 (c)",
+    lblTemp: "목표 온도 (°C)",
+    lblWidth: "가열 폭 (W, mm)",
+    lblWidthVee: "쐐기 밑변 폭 (W, mm)",
+    lblWidthSpot: "스폿 직경 (ØW, mm)",
+    lblCooling: "냉각 방식",
+    optAir: "공랭 (Normal Air Cooling)",
+    optWater: "수랭 (강재 315°C 미만 냉각 후 분사)",
+    optTrailing: "직후행 수랭 (Trailing Water)",
+    lblSpeed: "이동 속도 (mm/min)",
+    lblDelay: "냉각 지연 (분)",
+    hintTrailingNoMult: "※ 참고 기록용: v1.1 보수적 계산에서는 수축 배수 1.0으로 고정됩니다.",
+
+    secSketchTitle: "교정 거동 시각화 스케치",
+    secSketchBadge: "실시간 도면",
+    secResultTitle: "실시간 예측 결과",
+    secResultBadge: "열탄소성 해석",
+
+    safeTemp: "✔️ 온도 규격 만족 (AWS D1.1 기준 ≤ 650°C)",
+    warnTemp: "⚠️ [경고] 최대 허용 온도(650°C) 초과! 취성 및 조직 손상 위험",
+    warnTempOverLimit: "목표 온도가 강종 상한({limit}°C)을 초과했습니다",
+    warnBlueHeat: "청열 취성 구간이면서 가열 효과가 낮습니다. 목표 온도를 재검토하세요",
+    warnTrailingWater315: "직후행 수랭은 315°C 미만 수랭 원칙과 충돌할 수 있습니다. 적용 기준을 확인하세요",
+    warnWaterCool315: "강재 315°C 미만으로 냉각된 뒤 물을 적용하세요",
+    warnOverCorrection: "예상 잔류 처짐이 ±허용치 대역을 벗어납니다(과교정)",
+    warnStepTooCoarse: "1회 교정량이 허용치의 2배를 넘습니다. 가열 폭·온도·구속도를 조정하세요",
+    warnCyclesExceed: "권장 가열 횟수가 과다합니다. 교정 방식을 재검토하세요",
+    warnNoEffect: "현재 입력으로는 교정 효과가 없습니다(구속도·가열 폭 확인)",
+    warnCClamped: "구속도 계수가 0~1 범위로 제한되었습니다",
+    warnDClamped: "용접부 위치가 0~L 범위로 제한되었습니다",
+    warnRotationExceed: "1회 회전각이 허용 한도를 초과합니다",
+    warnAllowableProvisional: "허용 변형 한계는 잠정(사내) 기준입니다. 적용 규격과 대조하세요",
+    noteColorGuide: "참고용: 온도 확인은 온도 지시 크레용·적외선 온도계로 수행하세요",
+    distPassFmt: "✔️ 규격 합격 (초기 변형 {init} mm ≤ 허용 {allow} mm) — 가열 교정 불필요",
+    distFailFmt: "⚠️ 규격 초과 (초기 변형 {init} mm > 허용 {allow} mm) — 가열 교정 필요",
+    distPassBasisFmt: "근거: {std} 기준 허용치 {expr} = {allow} mm (여유치 +{margin} mm 확보)",
+    distFailBasisFmt: "근거: {std} 기준 허용치 {expr} = {allow} mm (초과량 {margin} mm)",
+    resShrink: "선형 수축량 (ΔL)",
+    resSingle: "1단면 가열 수직 교정량 (Δδ)",
+    resSingleVee: "1회 쐐기 직선도 교정량 (Δδ)",
+    resSingleSpot: "1스폿 평탄도 교정량 (Δδ)",
+    resBoth: "Toe 양쪽 가열 수직 교정량 (Δδ)",
+    cycleRec: "권장 가열 횟수",
+    cycleUnit: "회",
+    remain: "완료 후 예상 잔류 처짐",
+    lblLastPassW: "마지막 회차 권장 가열폭 (잔류 0 목표)",
+    warnOver: "🔥 [주의] 역변형(과교정) 발생이 예상됩니다.<br>가열 폭(W)을 줄이거나 1면 가열로 미세 조정하십시오.",
+    noteTjoint: "※ T-joint 구조는 반대편 1면 가열만 적용됩니다.",
+    noteFlange: "※ 플랜지 꺾임 교정은 웨브 반대쪽 플랜지 외면 중앙 1면 직선 가열만 적용됩니다.",
+    noteVeeSpot: "※ 쐐기형·점 가열은 1패스(1회 가열) 기준 교정량(Δδ)으로 산출됩니다.",
+    veeInfoFmt: "※ 쐐기형 가열(직선도 교정): 쐐기 깊이 {depth} mm · 정점각 {deg}° (권장 15°~60°) 기준 1회 교정량",
+    spotInfoFmt: "※ 점 가열(평탄도 교정): 스폿 직경 Ø{dia} mm · 권장 지그재그 피치 ≈ {pitch} mm 기준 1스폿당 교정량",
+
+    cvsWeld: "용접부",
+    cvsDist: "거리",
+    cvsLen: "길이",
+    cvsInit: "초기",
+    cvsRemain: "잔류",
+    cvsFlangeWidth: "플랜지 폭 (Bf)",
+    cvsHeatLine: "직선 가열 (Line Heating)",
+    cvsVeeZone: "V-가열",
+    cvsTopView: "평면도 (스폿 배열)",
+    cvsSideView: "단면도 (평탄도 회복)",
+    cvsSpotPitch: "피치",
+
+    btnSaveRecord: "💾 계산 결과 저장",
+    btnLoadLast: "📂 최근 값 불러오기",
+    btnPrintA4: "🖨️ A4 작업지시서 인쇄",
+    btnExportCSV: "📊 CSV 내보내기",
+    btnExportJSON: "📤 JSON 백업",
+    btnImportJSON: "📥 JSON 복원",
+    btnClearAll: "🗑 전체 삭제",
+
+    recordsTitle: "저장된 가열 교정 이력",
+    colTime: "저장 시간",
+    colProject: "프로젝트 / 부재",
+    colStruct: "구조물",
+    colThick: "두께(t)",
+    colTemp: "온도(°C)",
+    colWidth: "가열폭(W)",
+    colDeltaL: "수축량(ΔL)",
+    colCycles: "권장 횟수",
+    colAction: "관리",
+    btnApply: "불러오기",
+    btnDelete: "삭제",
+    noSaved: "저장된 계산 이력이 없습니다.",
+
+    alertSave: "계산 결과가 저장되었습니다.",
+    alertLoad: "최근 저장된 데이터를 불러왔습니다.",
+    alertNoData: "저장된 데이터가 없습니다.",
+    confirmClearAll: "저장된 모든 이력을 삭제하시겠습니까?",
+    alertImportOk: "백업 데이터를 복원했습니다.",
+    alertImportErr: "올바른 JSON 백업 파일이 아닙니다.",
+    placeholderTargetCorr: "목표 1회 교정량 (mm)",
+    btnSolveWidth: "W 역산 적용",
+    alertSolveWidthErr: "현재 조건에서 가열폭을 역산할 수 없습니다. 입력값을 확인하세요.",
+    placeholderSearchRec: "프로젝트 / 블록 / 구조물 검색...",
+    printQcTitle: "5. 작업 전/후 QC 점검",
+    printQcTemp: "온도 계측 (크레용 / IR)",
+    printQcCool: "315°C 미만 냉각 후 수랭",
+    printQcNdt: "교정 후 VT · MT/PT 점검",
+
+    printTitle: "가열 교정 작업 계산서",
+    printSubtitle: "Heat Straightening Work Sheet (잠정 기준)",
+    signOperator: "교정작업자",
+    signPrepared: "작성자",
+    signReviewed: "검토",
+    signApproved: "승인",
+    printDate: "출력 일시",
+    printSpecs: "1. 대상 부재 및 가열 조건",
+    printResults: "2. 역학 계산 및 교정 예측 결과",
+    printSketch: "3. 교정 거동 개략도",
+    printNotes: "4. 현장 작업 안전 수칙 (AWS D1.1 / DNV 기준)",
+    printNoteBody: "• 탄소강 최대 가열 온도는 650°C(1200°F), TMCP 600°C, Q&T 590°C를 초과할 수 없습니다.<br>• 물 분무·젖은 헝겊·강제 송풍 등 가속 냉각은 강재 315°C(600°F) 미만 냉각 후에만 허용되며, 직후행 수랭은 적용 기준을 사전 확인하십시오.<br>• 허용 변형 한계는 잠정(사내) 기준입니다. 승인된 절차서를 준수하고 교정 후 육안·MT/PT 점검을 권장합니다.",
+
+    theorySummary: "📐 이론적 근거 · 역학 계산 로직 및 잠정 기준 안내",
+    theoryTitle: "가열 교정(Heat Straightening) 역학 원리 및 계산 로직",
+    theoryHtml: `
+      <p>가열 교정은 국부 영역을 가열할 때 주변의 차가운 강재가 열팽창을 구속하여 <b>고온 압축 소성 변형(Upsetting)</b>이 발생하고,<br>냉각 과정에서 영구적인 <b>잔류 수축(Residual Shrinkage)</b>이 형성되는 열탄소성 원리를 이용합니다.</p>
+      <ul>
+        <li><b>1. 선형 수축량 (ΔL)</b>: <code>ΔL = c × α × ΔT × W</code><br>
+        • <code>c</code> (구속도 계수, 0~1): 구조물 형상·두께 선형 보간(10~15mm, 30~35mm) 및 경험적 사내 구속도 등급(×1.00 / 1.20 / 1.45)을 반영합니다.<br>
+        • <code>α</code>: 탄소강 평균 선팽창계수 <code>1.2 × 10⁻⁵ /°C</code>, <code>ΔT = T_target - 20°C</code>, <code>W</code>: 가열 폭(mm). (점 가열은 경험 상수 0.85/0.65 적용)</li>
+        <li><b>2. 각변형 및 수직 교정량 (Δδ)</b>: <code>θ = ΔL / e</code>, <code>Δδ = θ × [D(L - D) / L]</code><br>
+        • 판 형상은 <code>e = t</code>, 보·폐쇄단면(<code>T-Bar · H-Beam · Box · Tubular</code>)은 중립축~가열면 거리 <code>e ≥ t</code> 입력이 필수이며, 쐐기형 가열(Vee)은 <code>θ = ΔL / d_vee</code>를 사용합니다.</li>
+        <li><b>3. 냉각 원칙</b>: 근거 미확인 냉각 가산 배수를 적용하지 않으며(보수적 1.0 고정), 물 분무·젖은 헝겊·강제 송풍은 <b>315°C(600°F) 미만</b> 냉각 후에만 적용합니다. 직후행 수랭은 적용 기준과의 정합성을 사전 확인하십시오.</li>
+        <li><b>4. 허용 변형 한계 및 온도 확인</b>: 허용 변형 한계는 잠정(사내) 기준이므로 적용 규격 표와 대조하십시오. 가열 색상·청열 구간 안내는 참고용이며 온도 지시 크레용·적외선 온도계로 측정하십시오.</li>
+        <li><b>5. T-Bar · H-Beam 플랜지 꺾임(Flange Cupping)</b>: 웨브 반대쪽 <b>플랜지 외면 중앙선</b>을 따라 1면 직선 가열하며, <code>L = Bf</code>, <code>D = Bf / 2</code>, <code>t = tf</code>를 입력합니다.</li>
+      </ul>
+    `,
+
+    manualHtml: `
+      <h4>📌 1. 안전 및 온도·냉각 요구사항</h4>
+      <ul>
+        <li><b>최대 목표 온도 제한:</b> 강재 성분·템퍼링 이력에 따라 탄소강 <b>650°C(1200°F)</b>, TMCP <b>600°C</b>, Q&T <b>590°C</b> 이하로 제한합니다 (적용 규격·판본별 조항 확인).</li>
+        <li><b>가속 냉각 제한 (315°C / 600°F):</b> 물 분무·젖은 헝겊·강제 송풍 등 가속 냉각은 강재가 <b>315°C 미만</b>으로 자연 냉각된 후에만 허용됩니다.</li>
+        <li><b>절차서 및 사후 검사(NDT):</b> 승인된 가열 절차서를 준수하고 온도 지시 크레용·적외선 온도계로 온도를 확인하며, 교정 후 육안(VT) 및 MT/PT 점검을 권장합니다.</li>
+      </ul>
+      <h4>📌 2. 역학 계산 공식</h4>
+      <ul>
+        <li><b>선형 수축량 (ΔL):</b> <code>ΔL = c × α × ΔT × W</code> (c는 0~1 범위 제한, 구속도 등급 배수는 경험적 사내 기준)</li>
+        <li><b>수직 교정량 (Δδ):</b> <code>Δδ = (ΔL / e) × [D(L-D) / L]</code> (판 형상 <code>e = t</code>, 보·폐쇄단면 <code>e = leverArm</code>, 쐐기 가열 <code>d_vee</code>)</li>
+        <li><b>과교정 판정:</b> 예상 잔류 처짐이 <code>±허용치</code> 대역을 벗어날 때 경고합니다.</li>
+      </ul>
+      <h4>📌 3. 수랭 및 직후행 수랭 유의사항</h4>
+      <ul>
+        <li><b>수랭 (Water Cooling):</b> 강재 <b>315°C(600°F) 미만</b> 냉각 후 적용하며, 계산에서는 추가 수축 배수를 두지 않습니다(보수적 1.0).</li>
+        <li><b>직후행 수랭 (Trailing Water):</b> 315°C 미만 수랭 원칙과 충돌할 수 있으므로, 적용 기준(AWS·선급 등) 및 절차 승인을 사전 확인하십시오.</li>
+      </ul>
+      <h4>📌 4. T-Bar · H-Beam 플랜지 꺾임 교정</h4>
+      <ul>
+        <li><b>교정 방법:</b> 웨브 반대쪽 <b>플랜지 외면 중앙선</b>을 따라 길이 방향으로 1면 직선 가열(Line Heating)합니다.</li>
+        <li><b>계산 입력법:</b> <b>'플랜지 꺾임 교정'</b> 선택 후 전체 길이(L)에 <code>플랜지 폭(Bf)</code>, 용접부 위치(D)에 <code>Bf / 2</code>, 판 두께(t)에 <code>플랜지 두께(tf)</code>를 입력하십시오.</li>
+      </ul>
+      <h4>📌 5. 참고 규격 및 문헌 (References)</h4>
+      <ul>
+        <li><b>AWS D1.1 / D1.1M:</b> Structural Welding Code — Steel (적용 판본별 해당 조항 확인)</li>
+        <li><b>Stewart, J. P.:</b> <i>Flame Straightening Technology</i>, LaSalle, QUE, 1981</li>
+        <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
+        <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> 강구조물 제작 공차 및 열간가공 기준</li>
+      </ul>
+      <h4>📌 6. 버전 히스토리</h4>
+      <ul>
+        <li><b>v1.1:</b> 보·폐쇄단면 레버암(e) 입력 필수화, 입력 검증 및 경고 시스템 도입, 보수적 냉각 계수(1.0) 적용, ±허용치 기준 과교정 판정 개선.</li>
+        <li><b>v1.0:</b> ISKorea 표준 UI 적용, 14개국 다국어 지원, 오프라인 PWA 및 A4 작업지시서 인쇄 기능 추가.</li>
+      </ul>
+    `
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
