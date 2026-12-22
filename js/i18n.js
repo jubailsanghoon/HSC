@@ -23,7 +23,7 @@ const I18N = {};
       }
       _loadingLocales[l] = new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'locales/' + l + '.js?v=1.2.19';
+        s.src = 'locales/' + l + '.js?v=1.2.20';
         s.async = true;
         s.onload = () => {
           if (map[l]) I18N[l] = map[l];

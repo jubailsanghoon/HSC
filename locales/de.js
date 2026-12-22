@@ -99,7 +99,7 @@
     noteVeeSpot: "※ Keil- und Punkt-Wärmen zeigen die Korrektur pro Durchgang (Δδ).",
     cvsWeld: "Naht", cvsDist: "Abst.", cvsLen: "Länge", cvsInit: "Anf.", cvsRemain: "Rest",
     cvsFlangeWidth: "Flanschbreite (Bf)", cvsHeatLine: "Wärmestrich",
-    btnSaveRecord: "💾 Speichern", btnLoadLast: "📂 Letzte laden", btnPrintA4: "🖨️ A4 Drucken",
+    btnSaveRecord: "💾 Speichern", btnLoadLast: "📂 Letzte laden", btnPrintA4: "🖨️ Drucken",
     btnExportCSV: "📊 CSV Export", btnExportJSON: "📤 JSON-Backup", btnImportJSON: "📥 JSON-Wiederherstellung", btnClearAll: "🗑 Alle löschen",
     recordsTitle: "Gespeicherter Berechnungsverlauf",
     colTime: "Zeit", colProject: "Projekt / Teil", colStruct: "Struktur", colThick: "Dicke(t)", colTemp: "Temp(°C)",

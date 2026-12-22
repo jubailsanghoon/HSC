@@ -99,7 +99,7 @@
     noteVeeSpot: "※ การให้ความร้อนแบบ Vee และ Spot แสดงผลต่อ 1 รอบ (Δδ)",
     cvsWeld: "แนวเชื่อม", cvsDist: "ระยะ", cvsLen: "ยาว", cvsInit: "เริ่มต้น", cvsRemain: "คงเหลือ",
     cvsFlangeWidth: "กว้างปีก (Bf)", cvsHeatLine: "ให้ความร้อนแนวตรง",
-    btnSaveRecord: "💾 บันทึกผล", btnLoadLast: "📂 โหลดล่าสุด", btnPrintA4: "🖨️ พิมพ์ A4",
+    btnSaveRecord: "💾 บันทึกผล", btnLoadLast: "📂 โหลดล่าสุด", btnPrintA4: "🖨️ พิมพ์ใบงาน",
     btnExportCSV: "📊 ส่งออก CSV", btnExportJSON: "📤 สำรอง JSON", btnImportJSON: "📥 กู้คืน JSON", btnClearAll: "🗑 ลบทั้งหมด",
     recordsTitle: "ประวัติการคำนวณที่บันทึกไว้",
     colTime: "เวลา", colProject: "โครงการ / ชิ้นงาน", colStruct: "โครงสร้าง", colThick: "หนา(t)", colTemp: "อุณหภูมิ(°C)",

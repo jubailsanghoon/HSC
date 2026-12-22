@@ -99,7 +99,7 @@
     noteVeeSpot: "※ Aquecimento em V e por pontos exibe correção de 1 passe (Δδ).",
     cvsWeld: "Solda", cvsDist: "Dist", cvsLen: "Comp", cvsInit: "Inic.", cvsRemain: "Rest.",
     cvsFlangeWidth: "Largura da Aba (Bf)", cvsHeatLine: "Aquecimento Linear",
-    btnSaveRecord: "💾 Salvar", btnLoadLast: "📂 Carregar Último", btnPrintA4: "🖨️ Imprimir A4",
+    btnSaveRecord: "💾 Salvar", btnLoadLast: "📂 Carregar Último", btnPrintA4: "🖨️ Imprimir",
     btnExportCSV: "📊 Exportar CSV", btnExportJSON: "📤 Backup JSON", btnImportJSON: "📥 Restaurar JSON", btnClearAll: "🗑 Limpar Tudo",
     recordsTitle: "Histórico de Cálculos Salvos",
     colTime: "Data", colProject: "Projeto / Peça", colStruct: "Estrutura", colThick: "Espess.(t)", colTemp: "Temp(°C)",

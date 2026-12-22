@@ -99,7 +99,7 @@
     noteVeeSpot: "※ Vee ও Spot হিটিং ১-পাস সংশোধন (Δδ) দেখায়।",
     cvsWeld: "ওয়েল্ড", cvsDist: "দূরত্ব", cvsLen: "দৈর্ঘ্য", cvsInit: "শুরু", cvsRemain: "বাকি",
     cvsFlangeWidth: "ফ্ল্যাঞ্জ প্রস্থ (Bf)", cvsHeatLine: "লাইন হিটিং",
-    btnSaveRecord: "💾 সংরক্ষণ", btnLoadLast: "📂 শেষটি লোড", btnPrintA4: "🖨️ A4 প্রিন্ট",
+    btnSaveRecord: "💾 সংরক্ষণ", btnLoadLast: "📂 শেষটি লোড", btnPrintA4: "🖨️ প্রিন্ট করুন",
     btnExportCSV: "📊 CSV রপ্তানি", btnExportJSON: "📤 JSON ব্যাকআপ", btnImportJSON: "📥 JSON পুনরুদ্ধার", btnClearAll: "🗑 সব মুছুন",
     recordsTitle: "সংরক্ষিত গণনার ইতিহাস",
     colTime: "সময়", colProject: "প্রকল্প / অংশ", colStruct: "কাঠামো", colThick: "পুরুত্ব(t)", colTemp: "তাপ(°C)",

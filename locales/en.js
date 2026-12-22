@@ -168,7 +168,7 @@
     alertShareUrlCopied: "✅ Share link copied to clipboard.",
     proSampleQrShareTitle: "🔒 Live QR Code Sharing (PRO Only)",
     proSampleQrShareDesc: "Sharing your live inputs via QR code, link, or PNG image before printing is a PRO-only feature.<br>Above is a sample preview.",
-    btnPrintA4: "🖨️ Print A4 Sheet",
+    btnPrintA4: "🖨️ Print Work Sheet",
     btnExportCSV: "📊 Export CSV",
     btnExportJSON: "📤 JSON Backup",
     btnImportJSON: "📥 JSON Restore",

@@ -99,7 +99,7 @@
     noteVeeSpot: "※ Vee और Spot हीटिंग 1-पास सुधार (Δδ) दिखाते हैं।",
     cvsWeld: "वेल्ड", cvsDist: "दूरी", cvsLen: "लंबाई", cvsInit: "प्रारंभिक", cvsRemain: "शेष",
     cvsFlangeWidth: "फ्लैंज चौड़ाई (Bf)", cvsHeatLine: "लाइन हीटिंग",
-    btnSaveRecord: "💾 सहेजें", btnLoadLast: "📂 अंतिम लोड करें", btnPrintA4: "🖨️ A4 प्रिंट",
+    btnSaveRecord: "💾 सहेजें", btnLoadLast: "📂 अंतिम लोड करें", btnPrintA4: "🖨️ प्रिंट करें",
     btnExportCSV: "📊 CSV निर्यात", btnExportJSON: "📤 JSON बैकअप", btnImportJSON: "📥 JSON पुनर्स्थापित", btnClearAll: "🗑 सभी हटाएं",
     recordsTitle: "सहेजा गया गणना इतिहास",
     colTime: "समय", colProject: "परियोजना / भाग", colStruct: "संरचना", colThick: "मोटाई(t)", colTemp: "तापमान(°C)",

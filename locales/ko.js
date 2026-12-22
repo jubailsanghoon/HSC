@@ -168,7 +168,7 @@
     alertShareUrlCopied: "✅ 공유 링크가 복사되었습니다.",
     proSampleQrShareTitle: "🔒 QR 코드 실시간 공유 (PRO 전용)",
     proSampleQrShareDesc: "인쇄 전 현재 입력 조건을 QR 코드·링크·이미지로 바로 공유하는 기능은 PRO 전용입니다.<br>위 화면은 샘플 미리보기입니다.",
-    btnPrintA4: "🖨️ A4 작업지시서 인쇄",
+    btnPrintA4: "🖨️ 작업지시서 인쇄",
     btnExportCSV: "📊 CSV 내보내기",
     btnExportJSON: "📤 JSON 백업",
     btnImportJSON: "📥 JSON 복원",

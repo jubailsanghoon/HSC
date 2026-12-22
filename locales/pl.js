@@ -99,7 +99,7 @@
     noteVeeSpot: "※ Grzanie klinowe i punktowe podaje korekcję dla 1 przejścia (Δδ).",
     cvsWeld: "Spoina", cvsDist: "Odl.", cvsLen: "Dł.", cvsInit: "Pocz.", cvsRemain: "Poz.",
     cvsFlangeWidth: "Szer. pasa (Bf)", cvsHeatLine: "Grzanie liniowe",
-    btnSaveRecord: "💾 Zapisz", btnLoadLast: "📂 Wczytaj ostatnie", btnPrintA4: "🖨️ Drukuj A4",
+    btnSaveRecord: "💾 Zapisz", btnLoadLast: "📂 Wczytaj ostatnie", btnPrintA4: "🖨️ Drukuj",
     btnExportCSV: "📊 Eksport CSV", btnExportJSON: "📤 Kopia JSON", btnImportJSON: "📥 Przywróć JSON", btnClearAll: "🗑 Wyczyść",
     recordsTitle: "Zapisana historia obliczeń",
     colTime: "Czas", colProject: "Projekt / Element", colStruct: "Konstrukcja", colThick: "Grub.(t)", colTemp: "Temp(°C)",

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hsc-pro-v1.2.4';
+const CACHE_NAME = 'hsc-pro-v1.2.5';
 const CORE_ASSETS = [
   './',
   './index.html',

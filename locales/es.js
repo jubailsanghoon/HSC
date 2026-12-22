@@ -168,7 +168,7 @@
     alertShareUrlCopied: "✅ Enlace de uso compartido copiado.",
     proSampleQrShareTitle: "🔒 Compartir QR en Vivo (Solo PRO)",
     proSampleQrShareDesc: "Compartir sus entradas actuales mediante código QR, enlace o imagen PNG antes de imprimir es exclusivo PRO.<br>Arriba se muestra una vista previa.",
-    btnPrintA4: "🖨️ Imprimir A4",
+    btnPrintA4: "🖨️ Imprimir Hoja",
     btnExportCSV: "📊 Exportar CSV",
     btnExportJSON: "📤 Respaldo JSON",
     btnImportJSON: "📥 Restaurar JSON",

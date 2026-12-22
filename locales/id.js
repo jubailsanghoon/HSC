@@ -100,7 +100,7 @@
     noteVeeSpot: "※ Pemanasan Vee dan Spot menampilkan koreksi 1 lintasan (Δδ).",
     cvsWeld: "Las", cvsDist: "Jarak", cvsLen: "Panjang", cvsInit: "Awal", cvsRemain: "Sisa",
     cvsFlangeWidth: "Lebar Flensa (Bf)", cvsHeatLine: "Pemanasan Garis",
-    btnSaveRecord: "💾 Simpan", btnLoadLast: "📂 Muat Terakhir", btnPrintA4: "🖨️ Cetak A4",
+    btnSaveRecord: "💾 Simpan", btnLoadLast: "📂 Muat Terakhir", btnPrintA4: "🖨️ Cetak",
     btnExportCSV: "📊 Ekspor CSV", btnExportJSON: "📤 Cadangkan JSON", btnImportJSON: "📥 Pulihkan JSON", btnClearAll: "🗑 Hapus Semua",
     recordsTitle: "Riwayat Perhitungan Tersimpan",
     colTime: "Waktu", colProject: "Proyek / Komponen", colStruct: "Struktur", colThick: "Tebal(t)", colTemp: "Suhu(°C)",

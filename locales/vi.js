@@ -100,7 +100,7 @@
     noteVeeSpot: "※ Gia nhiệt hình nêm và điểm tính theo hiệu chỉnh 1 lượt (Δδ).",
     cvsWeld: "Mối hàn", cvsDist: "Vị trí", cvsLen: "Dài", cvsInit: "Ban đầu", cvsRemain: "Còn lại",
     cvsFlangeWidth: "Rộng cánh (Bf)", cvsHeatLine: "Gia nhiệt thẳng",
-    btnSaveRecord: "💾 Lưu kết quả", btnLoadLast: "📂 Tải gần nhất", btnPrintA4: "🖨️ In phiếu A4",
+    btnSaveRecord: "💾 Lưu kết quả", btnLoadLast: "📂 Tải gần nhất", btnPrintA4: "🖨️ In phiếu",
     btnExportCSV: "📊 Xuất CSV", btnExportJSON: "📤 Sao lưu JSON", btnImportJSON: "📥 Khôi phục JSON", btnClearAll: "🗑 Xóa tất cả",
     recordsTitle: "Lịch sử tính toán đã lưu",
     colTime: "Thời gian", colProject: "Dự án / Cấu kiện", colStruct: "Kết cấu", colThick: "Dày(t)", colTemp: "Nhiệt(°C)",

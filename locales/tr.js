@@ -99,7 +99,7 @@
     noteVeeSpot: "※ Vee ve Spot ısıtma tek paso düzeltme (Δδ) değerini gösterir.",
     cvsWeld: "Kaynak", cvsDist: "Mesafe", cvsLen: "Uzunluk", cvsInit: "Başl.", cvsRemain: "Kalan",
     cvsFlangeWidth: "Flanş Genişliği (Bf)", cvsHeatLine: "Doğrusal Isıtma",
-    btnSaveRecord: "💾 Kaydet", btnLoadLast: "📂 Sonuncuyu Yükle", btnPrintA4: "🖨️ A4 Yazdır",
+    btnSaveRecord: "💾 Kaydet", btnLoadLast: "📂 Sonuncuyu Yükle", btnPrintA4: "🖨️ Yazdır",
     btnExportCSV: "📊 CSV Dışa Aktar", btnExportJSON: "📤 JSON Yedekle", btnImportJSON: "📥 JSON Geri Yükle", btnClearAll: "🗑 Tümünü Sil",
     recordsTitle: "Kaydedilen Hesaplama Geçmişi",
     colTime: "Tarih", colProject: "Proje / Parça", colStruct: "Yapı", colThick: "Kalınlık(t)", colTemp: "Sıc.(°C)",

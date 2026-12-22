@@ -168,7 +168,7 @@
     alertShareUrlCopied: "✅ 共有リンクをコピーしました。",
     proSampleQrShareTitle: "🔒 リアルタイムQR共有 (PRO専用)",
     proSampleQrShareDesc: "印刷前に現在の入力条件をQRコード・リンク・PNG画像で共有する機能はPRO専用です。<br>上はサンプルプレビューです。",
-    btnPrintA4: "🖨️ A4 作業指示書印刷",
+    btnPrintA4: "🖨️ 作業指示書印刷",
     btnExportCSV: "📊 CSV 出力",
     btnExportJSON: "📤 JSON バックアップ",
     btnImportJSON: "📥 JSON 復元",

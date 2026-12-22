@@ -168,7 +168,7 @@
     alertShareUrlCopied: "✅ 分享链接已复制。",
     proSampleQrShareTitle: "🔒 实时二维码分享 (PRO 专属)",
     proSampleQrShareDesc: "打印前通过二维码、链接或 PNG 图片分享当前输入条件为 PRO 专属功能。<br>上方为示例预览。",
-    btnPrintA4: "🖨️ 打印 A4 作业单",
+    btnPrintA4: "🖨️ 打印作业单",
     btnExportCSV: "📊 导出 CSV",
     btnExportJSON: "📤 JSON 备份",
     btnImportJSON: "📥 JSON 恢复",
