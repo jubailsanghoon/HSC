@@ -25,7 +25,7 @@
   <link rel="manifest" href="manifest.json" />
 
   <link rel="stylesheet" href="shared-header-kit/header-kit.css?v=20261210" />
-  <link rel="stylesheet" href="css/style.css?v=1.3.13" />
+  <link rel="stylesheet" href="css/style.css?v=1.3.14" />
 
   <script>
     (function () {
@@ -61,7 +61,7 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="proBadge" class="hdr-btn hdr-btn-pro pro-badge-compact is-free" title="HSC Free / Pro v1.1" data-i18n-title="proBadgeTitle">Free</button>
+        <button type="button" id="proBadge" class="hdr-btn hdr-btn-pro pro-badge-compact is-free" title="HSC Free / Pro v1.2" data-i18n-title="proBadgeTitle">Free</button>
         <div id="netStatusBadge" class="hdr-btn hdr-btn-net net-badge-compact online" title="Offline Ready" data-i18n-title="offlineSupported">
           <svg class="wifi-svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
             <path d="M12 18.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm-4.3-3.2a6.1 6.1 0 0 1 8.6 0 .9.9 0 0 0 1.3-1.3 7.9 7.9 0 0 0-11.2 0 .9.9 0 0 0 1.3 1.3zm-2.9-2.9a10.2 10.2 0 0 1 14.4 0 .9.9 0 0 0 1.3-1.3 12 12 0 0 0-17 0 .9.9 0 0 0 1.3 1.3zm-2.9-2.9a14.3 14.3 0 0 1 20.2 0 .9.9 0 0 0 1.3-1.3 16.1 16.1 0 0 0-22.8 0 .9.9 0 0 0 1.3 1.3z"/>
@@ -221,6 +221,7 @@
             <select id="beamPresetSelect" class="form-select">
               <option value="" data-i18n="optBeamPresetNone">-- 표준 형강 선택 (tf · tw · B · e 자동 입력) --</option>
             </select>
+            <div class="field-hint" style="margin-top: 5px;" data-i18n="hintBeamPreset">※ PRO 전용: 표준 형강 선택 시 플랜지(tf)·웨브(tw)·폭(B)·중립축 거리(e)가 자동 입력됩니다.</div>
           </div>
         </section>
 
@@ -323,6 +324,7 @@
               <option value="standard" data-i18n="optCalcStandard">2단계: 표준 (일반 현장 경험치)</option>
               <option value="aggressive" data-i18n="optCalcAggressive">3단계: 적극적 (숙련 · 집중 가열)</option>
             </select>
+            <div class="field-hint no-print" style="margin-top: 5px;" data-i18n="hintCalcMode">1단계는 공식 검사 기준(냉각 ×1.0), 2·3단계는 현장 경험·수랭 배수가 반영됩니다.</div>
           </div>
           <div class="form-grid-equal" style="margin-bottom: 12px;">
             <div class="form-field">
@@ -413,7 +415,7 @@
                 </div>
               </div>
             </div>
-            <div class="field-hint" style="margin-top: 6px;" data-i18n="hintTrailingNoMult">※ 참고 기록용: v1.1 보수적 계산에서는 수축 배수 1.0으로 고정됩니다.</div>
+            <div class="field-hint" style="margin-top: 6px;" data-i18n="hintTrailingNoMult">※ 참고 기록용: 1단계(보수적)는 냉각 배수 ×1.0 고정, 2단계(×1.30)·3단계(×1.40)에 현장 냉각 배수가 반영됩니다.</div>
           </div>
         </section>
       </div>
@@ -513,7 +515,8 @@
       <button type="button" class="act-btn primary" id="btnSaveRecord" data-i18n="btnSaveRecord">💾 계산 결과 저장</button>
       <button type="button" class="act-btn" id="btnLoadLast" data-i18n="btnLoadLast">📂 최근 값 불러오기</button>
       <button type="button" class="act-btn" id="btnCompanyBrandHsc">🏢 회사명/로고 설정</button>
-      <button type="button" class="act-btn" id="btnPrintA4" data-i18n="btnPrintA4">🖨️ A4 작업지시서 인쇄</button>
+      <button type="button" class="act-btn" id="btnShareQr" data-i18n="btnShareQr" data-i18n-title="hintShareQr" title="현재 입력 조건을 QR 코드·링크로 공유 (PRO 전용)">📲 QR 공유</button>
+      <button type="button" class="act-btn" id="btnPrintA4" data-i18n="btnPrintA4" data-i18n-title="hintPrintQr" title="A4 작업지시서 출력 및 현장 조건·3D 복원용 QR 코드 삽입 (PRO 전용)">🖨️ A4 작업지시서 인쇄</button>
     </div>
 
     <!-- 저장된 이력 아코디언 (기본 접힘) -->
@@ -606,7 +609,7 @@
 
     <!-- A4 인쇄 전용 하단 정보 (앱명 · 출력 일시) -->
     <div class="print-only print-only-footer">
-      <span><span data-i18n="appTitleFull">가열 교정 계산기 (Heat Straightening Calculator)</span> · AWS D1.1 · v1.1</span>
+      <span><span data-i18n="appTitleFull">가열 교정 계산기 (Heat Straightening Calculator)</span> · AWS D1.1 · v1.2</span>
       <span><span data-i18n="printDate">출력 일시</span>: <span id="printDateVal"></span></span>
     </div>
 
@@ -624,7 +627,7 @@
       <span>ISKorea Solutions</span>
     </a>
     <div class="isk-footer-right">
-      <div>Heat Straightening Calculator v1.1 · ISKorea Solutions</div>
+      <div>Heat Straightening Calculator v1.2 · ISKorea Solutions</div>
       <span>Copyright © 2026 ISKorea Solutions. All rights reserved.</span>
     </div>
   </footer>
@@ -632,19 +635,19 @@
   <!-- 모듈 스크립트 -->
   <script src="shared-header-kit/header-kit.js?v=20261203"></script>
   <script src="shared-header-kit/company-brand.js?v=1.2.1"></script>
-  <script src="locales/ko.js?v=1.2.16"></script>
-  <script src="locales/en.js?v=1.2.16"></script>
-  <script src="js/i18n.js?v=1.2.11"></script>
+  <script src="locales/ko.js?v=1.2.19"></script>
+  <script src="locales/en.js?v=1.2.19"></script>
+  <script src="js/i18n.js?v=1.2.14"></script>
   <script src="js/calculator.js?v=1.2.8"></script>
   <script src="js/beam_presets.js?v=1.0.0"></script>
   <script src="js/qr_code.js?v=1.0.3"></script>
   <script src="js/sketch.js?v=1.2.8"></script>
   <script src="js/sketch_3d.js?v=1.0.7"></script>
-  <script src="js/data_store.js?v=1.2.7"></script>
+  <script src="js/data_store.js?v=1.2.8"></script>
   <script src="js/records_ui.js?v=1.2.9"></script>
-  <script src="js/help_manual.js?v=1.2.6"></script>
-  <script src="js/auth_license.js?v=1.2.7"></script>
-  <script src="js/main.js?v=1.3.14"></script>
+  <script src="js/help_manual.js?v=1.2.7"></script>
+  <script src="js/auth_license.js?v=1.2.8"></script>
+  <script src="js/main.js?v=1.3.16"></script>
 
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

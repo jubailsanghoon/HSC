@@ -212,11 +212,13 @@
           <input type="text" id="proRegCode" style="font-family:monospace; font-weight:900; font-size:14px; letter-spacing:1.2px; text-align:center; color:#065f46; background:#fff; padding:11px; border:1.5px solid #adb5bd; border-radius:8px; width:100%; margin-bottom:10px;" value="${prevCodeVal}" placeholder="HEAT-${devCode}-XXXXX-XXXXX" oninput="this.value = this.value.toUpperCase()">
           <div style="display:flex; gap:8px;">
             <button type="button" style="flex:1; background:linear-gradient(135deg,#e11d48,#881337); color:#fff; border:none; padding:12px; border-radius:8px; font-size:14px; font-weight:900; cursor:pointer;" onclick="HSCApp.verifyRedeemCode()">${this.t('btn_activate_pro')}</button>
-            <button type="button" style="background:#111827; color:#fff; border:none; width:90px; padding:12px; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer;" onclick="HSCApp.closeModal()">${this.t('btn_close_x')}</button>
           </div>
         </div>
         <div id="proAuthMessage" style="margin-top:10px; font-size:12.5px; font-weight:800; text-align:center;"></div>
         <div id="currentLicenseHolder" style="margin-top:8px; font-size:12px; text-align:center; color:var(--text-muted);"></div>
+        <div style="margin-top:12px;">
+          <button type="button" style="width:100%; background:#111827; color:#fff; border:none; padding:12px; border-radius:8px; font-size:13.5px; font-weight:800; cursor:pointer;" onclick="HSCApp.closeModal()">${this.t('btn_close_x')}</button>
+        </div>
       `;
       modal.classList.remove('hidden');
       if (typeof this.renderLicenseBoxInSettings === 'function') {
@@ -248,6 +250,26 @@
             </div>
           </div>
           <p style="font-size:12.5px; color:var(--text-muted); line-height:1.55; margin:0 0 14px 0;">${this.t('proSamplePrintDesc')}</p>
+        `;
+      } else if (kind === 'qrShare') {
+        title.textContent = this.t('proSampleQrShareTitle');
+        const sampleUrl = (root.HSCQrCode && root.HSCQrCode.buildShareUrl(PRO_SAMPLE_PRINT, 'https://hsc.iskorea.org/')) || 'https://hsc.iskorea.org/';
+        const samplePng = (root.HSCQrCode && typeof root.HSCQrCode.toDataUrl === 'function') ? root.HSCQrCode.toDataUrl(sampleUrl, 200) : '';
+        const sampleSvg = (!samplePng && root.HSCQrCode) ? root.HSCQrCode.toSvg(sampleUrl, 196) : '';
+        const qrMarkup = samplePng
+          ? `<img src="${samplePng}" alt="Sample QR" class="qr-share-img" />`
+          : sampleSvg;
+        previewHtml = `
+          <div class="pro-sample-modal-card" style="text-align:center;">
+            <span class="pro-sample-stamp">${stamp}</span>
+            <div class="qr-share-img-wrap" style="margin-top:4px;">${qrMarkup}</div>
+            <div class="qr-share-summary">
+              <span class="qr-share-chip">HULL-SAMPLE-01</span>
+              <span class="qr-share-chip">2000 × 1000 × 20 mm</span>
+              <span class="qr-share-chip">600°C · W=50mm</span>
+            </div>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-muted); line-height:1.55; margin:0 0 14px 0;">${this.t('proSampleQrShareDesc')}</p>
         `;
       } else if (kind === 'brand') {
         title.textContent = this.t('proSampleBrandTitle');
@@ -370,6 +392,12 @@
         const orig = printBtn.dataset.origLabel;
         printBtn.textContent = isPro ? orig : `🔒 ${orig} (PRO)`;
       }
+      const qrShareBtn = document.getElementById('btnShareQr');
+      if (qrShareBtn) {
+        if (!qrShareBtn.dataset.origLabel) qrShareBtn.dataset.origLabel = qrShareBtn.textContent;
+        const orig = qrShareBtn.dataset.origLabel;
+        qrShareBtn.textContent = isPro ? orig : `🔒 ${orig} (PRO)`;
+      }
       const wm = document.getElementById('printProWatermark');
       if (wm) wm.classList.toggle('hidden', isPro);
       this.populateBeamPresets();
@@ -418,6 +446,12 @@
     },
 
     onProStatusChanged() {
+      if (this.isPro && this._pendingQrParams) {
+        const pending = this._pendingQrParams;
+        this._pendingQrParams = null;
+        this._showQrProNotice = false;
+        this.applyFormValues(pending, { skipProReset: true });
+      }
       if (this.isPro) {
         this.state.sketchMode = '3d';
       } else {
@@ -458,7 +492,7 @@
       // 4. HeaderKit 연동
       if (typeof HeaderKit !== 'undefined') {
         HeaderKit.init({
-          version: 'v1.1',
+          version: 'v1.2',
           isPro: Boolean(this.isPro),
           defaultLang: this.state.lang,
           onThemeChange: (theme) => {
@@ -489,12 +523,17 @@
       // 5. 언어팩 보장 후 초기 렌더링 (checkProStatus 우선 확정 후 ?s= 또는 저장 상태 복원)
       const finalizeInit = () => {
         if (typeof this.checkProStatus === 'function') this.checkProStatus();
-        if (sharedParams) {
-          this._qrSharedActive = true;
+        if (sharedParams && this.isPro) {
           this.applyFormValues(sharedParams, { skipProReset: true });
-        } else if (typeof HSCDataStore !== 'undefined') {
-          const last = HSCDataStore.getLastState();
-          if (last) this.applyFormValues(last);
+        } else {
+          if (sharedParams) {
+            this._pendingQrParams = sharedParams;
+            this._showQrProNotice = true;
+          }
+          if (typeof HSCDataStore !== 'undefined') {
+            const last = HSCDataStore.getLastState();
+            if (last) this.applyFormValues(last);
+          }
         }
         this.applyI18n();
         this.bindEvents();
@@ -508,7 +547,7 @@
           centerChk.checked = Math.abs(D - L / 2) < 0.01;
         }
         this.state.sketchMode = this.isPro ? '3d' : '2d';
-        this.applyProRestrictions({ skipReset: Boolean(this._qrSharedActive) });
+        this.applyProRestrictions();
         this.syncHeatLengthFromWidth(false);
         this.togglePatternInputs();
         this.toggleTrailingInputs();
@@ -533,7 +572,10 @@
       ];
       calcIds.forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener('input', () => this.updateAll());
+        if (el) el.addEventListener('input', () => {
+          this._showQrProNotice = false;
+          this.updateAll();
+        });
       });
 
       const widthEl = document.getElementById('memberWidth');
@@ -753,6 +795,7 @@
           root.CompanyBrand.openModal(this.state.lang, () => this.syncCompanyBrandUI());
         }
       });
+      bindBtn('btnShareQr', () => this.openQrShareModal());
       bindBtn('btnPrintA4', () => this.printA4Sheet());
       bindBtn('btnExportCSV', () => this.exportRecordsCSV());
       bindBtn('btnExportJSON', () => this.exportRecordsJSON());
@@ -1169,9 +1212,11 @@
       this.syncRestraintOptionLabels();
       const printBtn = document.getElementById('btnPrintA4');
       if (printBtn && d.btnPrintA4) printBtn.dataset.origLabel = d.btnPrintA4;
+      const qrShareBtn = document.getElementById('btnShareQr');
+      if (qrShareBtn && d.btnShareQr) qrShareBtn.dataset.origLabel = d.btnShareQr;
       const beamLbl = document.getElementById('lblBeamPreset');
       if (beamLbl && d.lblBeamPreset) beamLbl.dataset.origLabel = d.lblBeamPreset;
-      this.applyProRestrictions({ skipReset: Boolean(this._qrSharedActive) });
+      this.applyProRestrictions();
       this.syncRecordsToggleLabel();
     },
 
@@ -1243,7 +1288,7 @@
         if (el) el.classList.add('hidden');
       });
 
-      ['btnSaveRecord', 'btnPrintA4'].forEach((id) => {
+      ['btnSaveRecord', 'btnPrintA4', 'btnShareQr'].forEach((id) => {
         const btn = document.getElementById(id);
         if (btn) btn.disabled = true;
       });
@@ -1308,14 +1353,18 @@
       if (typeof HSCCalculator === 'undefined') return;
       this.clearValidationErrors();
       const params = this.readFormValues();
-      const isHighSample = !this.isPro && !this._qrSharedActive && !FREE_ALLOWED.restraintLevel.includes(params.restraintLevel);
-      const isStructSample = !this.isPro && !this._qrSharedActive && !FREE_ALLOWED.structureType.includes(params.structureType);
+      const isHighSample = !this.isPro && !FREE_ALLOWED.restraintLevel.includes(params.restraintLevel);
+      const isStructSample = !this.isPro && !FREE_ALLOWED.structureType.includes(params.structureType);
       const isProSample = isHighSample || isStructSample;
+      const showQrNotice = !this.isPro && Boolean(this._showQrProNotice);
+      const showBanner = isProSample || showQrNotice;
       const highBanner = document.getElementById('proHighSampleBanner');
       if (highBanner) {
-        highBanner.classList.toggle('hidden', !isProSample);
-        if (isProSample) {
-          const msg = isStructSample ? this.t('proSampleStructMsg') : this.t('proSampleHighMsg');
+        highBanner.classList.toggle('hidden', !showBanner);
+        if (showBanner) {
+          const msg = isStructSample
+            ? this.t('proSampleStructMsg')
+            : (isHighSample ? this.t('proSampleHighMsg') : this.t('proSampleQrMsg'));
           highBanner.innerHTML = `<span>🔒 ${msg}</span><button type="button" class="pro-upgrade-pill" onclick="HSCApp.openLicenseModal()">${this.t('btnUpgradePro')}</button>`;
         }
       }
@@ -1334,7 +1383,7 @@
         const el = document.getElementById(id);
         if (el) el.classList.remove('hidden');
       });
-      ['btnSaveRecord', 'btnPrintA4', 'btnExportCSV'].forEach((id) => {
+      ['btnSaveRecord', 'btnPrintA4', 'btnShareQr', 'btnExportCSV'].forEach((id) => {
         const btn = document.getElementById(id);
         if (btn) btn.disabled = false;
       });
@@ -1791,6 +1840,132 @@
           if (this.state.lastResult) this.scheduleSketchRender(this.state.lastResult);
         }
       }
+    },
+
+    openQrShareModal() {
+      if (!this.isPro) {
+        this.openProSamplePreview('qrShare');
+        return;
+      }
+      if (!root.HSCQrCode || !this.state.lastResult || !this.state.lastResult.valid) return;
+      const modal = document.getElementById('subPageModal');
+      const title = document.getElementById('subPageTitle');
+      const body = document.getElementById('subPageBody');
+      if (!modal || !title || !body) return;
+
+      const d = this.getDict();
+      const params = this.readFormValues();
+      const res = this.state.lastResult;
+      const url = root.HSCQrCode.buildShareUrl(params, 'https://hsc.iskorea.org/') || 'https://hsc.iskorea.org/';
+      const png = (typeof root.HSCQrCode.toDataUrl === 'function')
+        ? root.HSCQrCode.toDataUrl(url, 240)
+        : '';
+      const svg = !png ? root.HSCQrCode.toSvg(url, 196) : '';
+      const qrMarkup = png
+        ? `<img src="${png}" alt="QR Code" class="qr-share-img" />`
+        : svg;
+
+      const structSel = document.getElementById('structureType');
+      const rawStruct = structSel && structSel.selectedOptions && structSel.selectedOptions[0]
+        ? (structSel.selectedOptions[0].dataset.origLabel || structSel.selectedOptions[0].textContent || res.structureType)
+        : res.structureType;
+      const structLabel = String(rawStruct || '').replace(/^🔒\s*/, '').replace(/\s*\(PRO\)$/, '').trim();
+      const chips = [];
+      if (params.projectName && String(params.projectName).trim()) {
+        chips.push(String(params.projectName).trim());
+      }
+      if (params.blockNo && String(params.blockNo).trim()) {
+        chips.push(String(params.blockNo).trim());
+      }
+      if (structLabel) chips.push(structLabel);
+      if (params.structureType === 'tbar' || params.structureType === 'hbeam') {
+        chips.push(`L=${res.L} · tf=${res.t} · tw=${res.webThickness || res.t} mm`);
+      } else {
+        chips.push(`${res.L} × ${res.memberWidth || '-'} × ${res.t} mm`);
+      }
+      chips.push(`${res.T_target}°C · W=${res.W_heat}mm`);
+      if (!res.isDistortionPass && res.applyVertical > 0 && res.initDistortion > 0) {
+        if (res.heatingPattern === 'spot' && res.spotLayout) {
+          chips.push(`${res.spotLayout.totalSpots} ${d.spotUnit || ''}`.trim());
+        } else {
+          chips.push(`${res.recCycles} ${d.cycleUnit || ''}`.trim());
+        }
+      }
+      const chipHtml = chips.map((c) => `<span class="qr-share-chip">${this.escapeHtmlAttr(c)}</span>`).join('');
+      const summaryText = chips.join(' | ');
+      const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+
+      title.textContent = this.t('qrShareModalTitle');
+      body.innerHTML = `
+        <div class="qr-share-card">
+          <div class="qr-share-img-wrap">${qrMarkup}</div>
+          <div class="qr-share-summary">${chipHtml}</div>
+        </div>
+        <input type="text" id="qrShareUrlInput" class="qr-share-url-input" readonly value="${this.escapeHtmlAttr(url)}" aria-label="Share URL" />
+        <div class="qr-share-actions">
+          <button type="button" id="btnCopyShareUrl" class="qr-act-btn primary">${this.t('btnCopyShareUrl')}</button>
+          ${png ? `<button type="button" id="btnDownloadQrPng" class="qr-act-btn">${this.t('btnDownloadQrPng')}</button>` : ''}
+          ${canNativeShare ? `<button type="button" id="btnNativeShare" class="qr-act-btn">${this.t('btnNativeShare')}</button>` : ''}
+        </div>
+        <div id="qrShareStatus" class="qr-share-status"></div>
+        <p class="qr-share-hint">${this.t('qrShareModalHint')}</p>
+        <button type="button" style="background:#111827; color:#fff; border:none; width:100%; padding:11px; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer;" onclick="HSCApp.closeModal()">${this.t('btn_close_x')}</button>
+      `;
+
+      const statusEl = document.getElementById('qrShareStatus');
+      const urlInput = document.getElementById('qrShareUrlInput');
+      const copyBtn = document.getElementById('btnCopyShareUrl');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const done = () => {
+            if (statusEl) statusEl.textContent = this.t('alertShareUrlCopied');
+          };
+          const fallbackCopy = () => {
+            if (urlInput) {
+              urlInput.focus();
+              urlInput.select();
+              try {
+                document.execCommand('copy');
+                done();
+              } catch (e) {}
+            }
+          };
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(url).then(done).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+      const dlBtn = document.getElementById('btnDownloadQrPng');
+      if (dlBtn && png) {
+        dlBtn.addEventListener('click', () => {
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          const dStr = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+          const metaRaw = String(params.blockNo || params.projectName || res.structureType || 'HSC')
+            .trim()
+            .replace(/[^a-zA-Z0-9_-]+/g, '_')
+            .slice(0, 24) || 'HSC';
+          const a = document.createElement('a');
+          a.href = png;
+          a.download = `HSC_QR_${metaRaw}_${dStr}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        });
+      }
+      const nativeBtn = document.getElementById('btnNativeShare');
+      if (nativeBtn && canNativeShare) {
+        nativeBtn.addEventListener('click', () => {
+          navigator.share({
+            title: this.t('appTitleShort'),
+            text: summaryText,
+            url
+          }).catch(() => {});
+        });
+      }
+      modal.classList.remove('hidden');
     },
 
     printA4Sheet() {

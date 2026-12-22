@@ -8,7 +8,7 @@
     closeModal: "✕ 閉じる",
     darkModeToggle: "テーマ切替",
     offlineSupported: "オフライン対応",
-    proBadgeTitle: "HSC Pro v1.1",
+    proBadgeTitle: "HSC Pro v1.2",
 
     secProjectTitle: "プロジェクト・部材情報",
     secProjectBadge: "A4 報告書連動",
@@ -98,7 +98,7 @@
     optTrailing: "追従水冷 (Trailing Water)",
     lblSpeed: "移動速度 (mm/min)",
     lblDelay: "冷却遅延 (分)",
-    hintTrailingNoMult: "※ 参考記録用：v1.1 保守計算では冷却係数を 1.0 に固定しています。",
+    hintTrailingNoMult: "※ 参考記録用：第1段階(保守的)は冷却倍率 ×1.0 固定、第2段階(×1.30)・第3段階(×1.40)で現場冷却倍率を反映します。",
 
     secSketchTitle: "矯正挙動の視覚化スケッチ",
     secSketchBadge: "リアルタイム図面",
@@ -158,6 +158,16 @@
 
     btnSaveRecord: "💾 結果を保存",
     btnLoadLast: "📂 前回値を読込",
+    btnShareQr: "📲 QR 共有",
+    hintShareQr: "現在の入力条件をQRコード・リンクで共有 (PRO専用)",
+    qrShareModalTitle: "📲 QRコード・リンク共有",
+    qrShareModalHint: "相手がQRをスキャンするかリンクを開くと、現在の入力条件と3Dビューがそのまま復元されます。<br>※ データはサーバーに保存されず、受信端末でもPro有効化が必要です。",
+    btnCopyShareUrl: "📋 リンクをコピー",
+    btnDownloadQrPng: "💾 QR画像を保存",
+    btnNativeShare: "📤 今すぐ共有",
+    alertShareUrlCopied: "✅ 共有リンクをコピーしました。",
+    proSampleQrShareTitle: "🔒 リアルタイムQR共有 (PRO専用)",
+    proSampleQrShareDesc: "印刷前に現在の入力条件をQRコード・リンク・PNG画像で共有する機能はPRO専用です。<br>上はサンプルプレビューです。",
     btnPrintA4: "🖨️ A4 作業指示書印刷",
     btnExportCSV: "📊 CSV 出力",
     btnExportJSON: "📤 JSON バックアップ",
@@ -196,21 +206,21 @@
     alertFreeSaveLimit: "無料版は最大 {max} 件まで保存できます。Pro 版では 300 件まで保存可能です。",
     settings_title: "HSC Pro ライセンス · バージョン比較・認証",
     settings_banner_title: "HSC Pro ライセンス認証",
-    settings_banner_desc: "全構造形式・拘束度・溶接面と最大 300 件の履歴保存を解除します。",
+    settings_banner_desc: "全構造形式・標準形鋼プリセット・3Dビュー・A4作業指示書とQRコード・最大300件保存を解除します。",
     settings_dev_id_lbl: "端末固有ID (Device ID)",
     btn_copy_dev_id: "📋 ID をコピー",
     settings_dev_id_note: "認証コードは端末ID ({dev}) に紐づいて発行されます。",
     settings_compare_title: "📌 Free vs Pro 機能比較",
     settings_compare_free: "Free: 自由端鋼板 · フランジ折れ · 低/中拘束 · 線状加熱 · 空冷 · 2D · 保存5件",
-    settings_compare_pro: "Pro: 全構造 · 標準形鋼 · 高拘束 · くさび/点 · 水冷/追従 · 3D · A4印刷 · ロゴ · 保存300件",
+    settings_compare_pro: "Pro: 全構造 · 標準形鋼 · 高拘束 · くさび/点 · 水冷/追従 · 3D · A4印刷 · QR · ロゴ · 保存300件",
     pwaInstallGuideText: "📱 ブラウザのメニュー（⋮ または共有ボタン）から<b>ホーム画面に追加</b>すると、オフラインでもアプリのように起動できます。",
     proBadgeOnly: "PRO専用 · サンプル",
     btnUpgradePro: "Pro を有効化",
     proSampleHighMsg: "高拘束(High Restraint)は PRO 専用機能です。サンプル値(t=20, L=2000, δ₀=10 mm)でプレビュー中です。",
     proSampleStructMsg: "この構造形式は PRO 専用機能です。サンプル値(t=20, L=2000, δ₀=10 mm)でプレビュー中です。",
     proSample3dMsg: "3D ビューは PRO 専用機能です。サンプル部材(H-Beam)でプレビュー中です。",
-    proSamplePrintTitle: "🔒 A4 作業指示書印刷 (PRO専用)",
-    proSamplePrintDesc: "実際の入力値による A4 作業指示書印刷・PDF 出力は PRO 専用機能です。<br>上はサンプルプレビューです。",
+    proSamplePrintTitle: "🔒 A4 作業指示書印刷・QRコード (PRO専用)",
+    proSamplePrintDesc: "実際の入力値による A4 作業指示書印刷・PDF 出力および現場スキャン用 QR コード生成・復元は PRO 専用機能です。<br>上はサンプルプレビューです。",
     proSampleBrandTitle: "🔒 会社名/ロゴ変更 (PRO専用)",
     proSampleBrandDesc: "帳票ヘッダーの会社名・ロゴ変更は PRO 専用機能です。<br>上はサンプルプレビューです。",
     proSampleCalcDesc: "選択した機能は PRO 専用です。無料版ではサンプル値のみプレビュー表示され、Pro 有効化で実測入力の無制限計算が可能です。",
@@ -218,6 +228,10 @@
     btnCollapse: "▲ 閉じる",
     lblBeamPreset: "標準形鋼プリセット (KS · JIS · ASTM)",
     optBeamPresetNone: "-- 標準形鋼を選択 (tf · tw · B · e 自動入力) --",
+    hintBeamPreset: "※ PRO専用: 標準形鋼を選ぶとフランジ厚(tf)・ウェブ厚(tw)・幅(B)・中立軸距離(e)を自動入力します。<br>無料版では規格寸法とサンプル計算値のみプレビュー表示されます。",
+    hintCalcMode: "第1段階は公式検査基準(冷却 ×1.0)、<br>第2・3段階は現場経験・水冷倍率を反映します。",
+    hintPrintQr: "A4 作業指示書出力および現場条件・3D復元用 QR コード挿入 (PRO専用)",
+    proSampleQrMsg: "A4 作業指示書の QR コードスキャン・条件復元は PRO 専用機能です。<br>Pro 有効化後にスキャンすると入力条件と 3D ビューが自動復元されます。",
     proSampleBeamPresetDesc: "KS/JIS/ASTM 標準形鋼(H-Beam · T-Bar)の自動入力は PRO 専用機能です。無料版では規格寸法とサンプル計算値のみプレビュー表示されます。",
     lblPrintQrHint: "QR · 条件/3D",
     step1_title: "ステップ1: メールで即時発行申請",
@@ -301,7 +315,8 @@
         • <code>c</code> (拘束係数, 0~1): 構造形式・板厚線形補間(10~15mm, 30~35mm)および現場適用基準の拘束条件(×1.00 / 1.20 / 1.45)より推奨。<br>
         • <code>α = 1.2 × 10⁻⁵ /°C</code>、<code>ΔT = T_target - 20°C</code>、<code>W</code>: 加熱幅(mm)（点加熱は経験定数 0.85/0.65 適用）。</li>
         <li><b>2. 角変形および垂直矯正量 (Δδ)</b>: <code>θ = ΔL / e</code>、<code>Δδ = θ × [D(L - D) / L]</code><br>
-        • 板材は <code>e = t</code>、梁・閉鎖断面(<code>T-Bar · H-Beam · Box · Tubular</code>)は中立軸距離 <code>e ≥ t</code> が必須、くさび加熱は <code>θ = ΔL / d_vee</code> を使用します。</li>
+        • 板材は <code>e = t</code>、梁・閉鎖断面(<code>T-Bar · H-Beam · Box · Tubular</code>)は中立軸距離 <code>e ≥ t</code> が必須、くさび加熱は <code>θ = ΔL / d_vee</code> を使用します。<br>
+        • <code>T-Bar · H-Beam</code> はフランジ厚(<code>tf</code>)・ウェブ厚(<code>tw</code>)の断面剛性補正(<code>webFactor</code>)を反映し、標準形鋼選択時は非対称 <code>T-Bar</code> の中立軸距離(<code>e</code>)を自動算出します。</li>
         <li><b>3. 冷却原則</b>: 第1段階(保守的)では冷却加算係数を適用せず(×1.0固定)、第2段階標準(水冷 ×1.15・追従 ×1.30)・第3段階積極的(水冷 ×1.20・追従 ×1.40)では現場冷却倍率が反映されます。水冷は <b>315°C (600°F) 未満</b>のみ許容し、追従水冷は適用基準を事前確認してください。</li>
         <li><b>4. 許容規格値と温度管理</b>: 許容変形限度は選択した国際規格（EN 1090-2・AWS D1.1・IACS Rec. 47）または仕様書と照合してください。色見本・青熱案内は参考用とし、サーモチョーク・赤外線温度計で確認してください。</li>
         <li><b>5. FHWA 文献参考 (FHWA-IF-99-004 · Avent &amp; Mukai)</b>: くさび加熱の基本塑性回転角は <code>φ_b = 0.0147 × sin(ψ/3)</code>、ジャッキ拘束係数は <code>F_l = 0.6 + 2(M_j/M_p)</code> であり、くさび加熱時に参考比較値を併記します。</li>
@@ -314,30 +329,41 @@
       <ul>
         <li><b>最高目標温度:</b> 炭素鋼 ≤ <b>650°C</b>、TMCP ≤ <b>600°C</b>、Q&amp;T ≤ <b>590°C</b>（適用規格・版ごとの条項を確認）。</li>
         <li><b>加速冷却の制限 (315°C / 600°F):</b> 水ミスト・濡れ布・強制送風は鋼材が <b>315°C (600°F) 未満</b>に冷却された後のみ使用できます。</li>
+        <li><b>許容変形規格:</b> 国際規格である <b>EN 1090-2 Class 2(既定)</b>・Class 1・AWS D1.1・IACS Rec. 47 または直接入力を選択して合否判定を行います。</li>
         <li><b>手順および検査:</b> 承認済み手順書を遵守し、サーモチョーク・赤外線温度計で温度を確認し、矯正後は VT・MT/PT 検査を推奨します。</li>
       </ul>
       <h4>📌 2. 計算公式</h4>
       <ul>
         <li><b>線収縮量 (ΔL):</b> <code>ΔL = c × α × ΔT × W</code>（c は 0~1 に制限、拘束条件倍数は現場適用基準）</li>
         <li><b>垂直矯正量 (Δδ):</b> <code>Δδ = (ΔL / e) × [D(L-D) / L]</code>（板材 <code>e = t</code>、梁・閉鎖断面 <code>e = leverArm</code>、くさび <code>d_vee</code>）</li>
+        <li><b>断面剛性補正 (tf · tw):</b> <code>T-Bar · H形鋼</code> はフランジ厚(<code>tf</code>)とウェブ厚(<code>tw</code>)を反映して剛性補正を行います。</li>
         <li><b>過矯正判定:</b> 予測残存たわみが <code>±許容値</code> 帯域を外れた場合に警告します。</li>
       </ul>
-      <h4>📌 3. 水冷・追従水冷の注意点</h4>
+      <h4>📌 3. 3段階計算ロジックと冷却倍率</h4>
       <ul>
-        <li><b>水冷:</b> <b>315°C (600°F) 未満</b>に冷却後のみ適用し、第1段階(保守的)は ×1.0、第2段階標準(×1.15)・第3段階積極的(×1.20)では現場冷却倍率を反映します。</li>
-        <li><b>追従水冷:</b> 315°C 未満水冷原則と矛盾する可能性があるため、適用規格および施工承認を事前確認してください（第1段階 ×1.0、第2段階 ×1.30、第3段階 ×1.40）。</li>
+        <li><b>3段階モード:</b> 公式検査用の<b>1段階 保守的(×1.0 · 冷却 ×1.0)</b>に加え、実測文献に基づく<b>2段階 標準(×2.8)</b>・<b>3段階 積極的(×4.2)</b>を選択できます。</li>
+        <li><b>水冷:</b> <b>315°C (600°F) 未満</b>に冷却後のみ適用し、1段階 ×1.0、2段階 ×1.15、3段階 ×1.20 を反映します。</li>
+        <li><b>追従水冷:</b> 315°C 未満水冷原則と矛盾する可能性があるため、適用規格および施工承認を事前確認してください（1段階 ×1.0、2段階 ×1.30、3段階 ×1.40）。</li>
       </ul>
-      <h4>📌 4. Tバー・H形鋼およびフランジ折れ矯正</h4>
+      <h4>📌 4. 標準形鋼プリセット (PRO) とフランジ折れ矯正</h4>
       <ul>
-        <li><b>形鋼矯正 (T-Bar · H形鋼):</b> フランジ厚(<code>tf</code>)・ウェブ厚(<code>tw</code>)・中立軸距離(<code>e</code>)を入力すると、断面剛性とレバーアームを反映して矯正量を算出します。</li>
+        <li><b>KS · JIS · ASTM プリセット (PRO):</b> 24種の H形鋼・W形鋼・Tバーから選ぶと <code>tf · tw · B · e</code> を自動入力し、非対称 Tバーは中立軸距離(<code>e</code>)も自動計算します。</li>
+        <li><b>手動入力:</b> フランジ厚(<code>tf</code>)・ウェブ厚(<code>tw</code>)・中立軸距離(<code>e</code>)を入力すると、断面剛性とレバーアームを反映して矯正量を算出します。</li>
         <li><b>フランジ折れ矯正:</b> ウェブ反対側の<b>フランジ外面中心線</b>に沿って長手方向に片面線状加熱し、<code>L = Bf</code>、<code>D = Bf / 2</code>、<code>t = tf</code> を入力してください。</li>
       </ul>
-      <h4>📌 5. 3段階計算モードとインタラクティブ3Dビュー</h4>
+      <h4>📌 5. インタラクティブ3Dビュー・A4作業指示書・QRコード (PRO)</h4>
       <ul>
-        <li><b>3段階モード:</b> 公式検査用の<b>1段階 保守的(×1.0)</b>に加え、実測文献に基づく<b>2段階 標準(×2.8)</b>・<b>3段階 積極的(×4.2)</b>を選択できます。</li>
-        <li><b>3DビューとA4印刷:</b> 3D回転・拡大と2D寸法図面をワンクリックで切替可能で、A4印刷時は自動的に2D図面へ切り替わります。</li>
+        <li><b>3DビューとA4印刷:</b> 3D回転・拡大・リセットと2D寸法図面をワンクリックで切替可能で、A4印刷時は自動的に2D図面へ切り替わります。</li>
+        <li><b>A4 QRコード (PRO):</b> 印刷用紙右上にオフライン QR コードを自動挿入します。<br>現場でスキャンすると印刷時の入力条件と3Dビューを即時復元できます（無料版はサンプルQRとPro案内を表示）。</li>
+        <li><b>リアルタイムQR共有 (PRO):</b> 下部の <b>[QR 共有]</b> ボタンから印刷前でもQRポップアップを開き、リンクコピー・PNG画像保存・モバイル共有ができます。</li>
+        <li><b>履歴管理:</b> 履歴横の<b>開く/閉じる</b>ボタンで開閉でき、検索および CSV/JSON バックアップ・復元に対応します。</li>
       </ul>
-      <h4>📌 6. 参考文献・規格 (References)</h4>
+      <h4>📌 6. Free / Pro 機能案内</h4>
+      <ul>
+        <li><b>Free:</b> 自由端鋼板・フランジ折れ、低/中拘束、線状加熱、空冷、2D図面、最大5件保存（Pro機能はサンプルプレビュー表示）。</li>
+        <li><b>Pro:</b> 全9構造、KS/JIS/ASTM 標準形鋼プリセット、高拘束、くさび/点加熱、水冷/追従水冷、インタラクティブ3Dビュー、A4印刷・QRコード復元、会社名/ロゴ設定、最大300件保存。</li>
+      </ul>
+      <h4>📌 7. 参考文献・規格 (References)</h4>
       <ul>
         <li><b>AWS D1.1 / D1.1M:</b> Structural Welding Code — Steel（適用版ごとの条項を確認）</li>
         <li><b>Stewart, J. P.:</b> <i>Flame Straightening Technology</i>, LaSalle, QUE, 1981</li>
@@ -347,10 +373,17 @@
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> 鋼構造物製作公差および熱間加工基準</li>
       </ul>
-      <h4>📌 7. バージョン履歴</h4>
+      <h4>📌 8. バージョン履歴</h4>
       <ul>
-        <li><b>v1.1:</b> インタラクティブ3D回転ビュー（印刷時2D自動切替）、3段階現場補正モード、Tバー・H形鋼のフランジ(tf)/ウェブ(tw)厚およびレバーアーム(e)入力、トーチ別推奨加熱幅提案、入力検証・警告を追加。</li>
+        <li><b>v1.2:</b> KS/JIS/ASTM 標準形鋼(H形鋼・Tバー)プリセット自動入力(PRO)、A4 作業指示書オフライン QR コード挿入および下部 [QR 共有] によるリアルタイム共有・PNG保存・3D復元(PRO)、Tバー・H形鋼フランジ(tf)/ウェブ(tw)厚反映と3D溶接部・加熱パターン高度化、国際許容変形規格(既定 EN 1090-2 Class 2・AWS D1.1・IACS Rec. 47)整備と拘束条件(現場適用基準)表記改善、第2・3段階水冷/追従水冷倍率反映、履歴の開く/閉じるボタン、Free/Pro 機能区分とサンプルプレビューを追加。</li>
+        <li><b>v1.1:</b> インタラクティブ3D回転ビュー（印刷時2D自動切替）、3段階現場補正モード、梁・閉鎖断面レバーアーム(e)入力、トーチ別推奨加熱幅提案、入力検証・警告を追加。</li>
         <li><b>v1.0:</b> ISKorea 標準 UI 適用、14言語対応、オフライン PWA および A4 印刷機能追加。</li>
+      </ul>
+      <h4>📌 9. 法的告知 (Legal Notice)</h4>
+      <ul>
+        <li>1. 本プログラムの加熱矯正計算ロジックは AWS D1.1、DNV、EN 1090-2、IACS Rec. 47、FHWA 等の工学原理と文献に基づく現場参考用です。<br>実際の作業時は承認済み手順書、責任技術者の確認、温度計測（チョーク/IR）および矯正後非破壊検査（VT・MT/PT）を実施してください。計算結果の単純適用により生じた結果について、開発者は法的責任を負いません。</li>
+        <li>2. Free 版は非商用・基本用途に限り無料提供され、PRO 機能は有効期限のないライセンス（当該メジャーバージョンおよび端末寿命期間内）で有効化されます。<br>クラウド・ホスティング環境の変化に伴うオンラインサービス継続義務は免責されます。</li>
+        <li>3. 本プログラムの無断修正、複製、逆コンパイル・デバッグ、商用再配布を禁じます。</li>
       </ul>
     `
   };

@@ -8,7 +8,7 @@
     closeModal: "✕ 关闭",
     darkModeToggle: "切换日/夜主题",
     offlineSupported: "支持离线运行",
-    proBadgeTitle: "HSC Pro v1.1",
+    proBadgeTitle: "HSC Pro v1.2",
 
     secProjectTitle: "项目与构件信息",
     secProjectBadge: "联动 A4 报告",
@@ -98,7 +98,7 @@
     optTrailing: "随动水冷 (Trailing Water)",
     lblSpeed: "移动速度 (mm/min)",
     lblDelay: "冷却延迟 (分)",
-    hintTrailingNoMult: "※ 仅作记录参考：v1.1 保守计算固定冷却系数为 1.0。",
+    hintTrailingNoMult: "※ 仅作记录参考：第1级(保守)固定冷却倍数为 ×1.0，第2级(×1.30)与第3级(×1.40)反映现场冷却倍数。",
 
     secSketchTitle: "矫正变形可视化草图",
     secSketchBadge: "实时示意图",
@@ -158,6 +158,16 @@
 
     btnSaveRecord: "💾 保存结果",
     btnLoadLast: "📂 加载上次",
+    btnShareQr: "📲 QR 分享",
+    hintShareQr: "通过二维码/链接分享当前输入条件 (PRO 专属)",
+    qrShareModalTitle: "📲 二维码与链接分享",
+    qrShareModalHint: "对方扫码或打开链接即可完整恢复当前输入条件与 3D 视图。<br>※ 数据不存储在服务器，接收设备同样需要激活 Pro。",
+    btnCopyShareUrl: "📋 复制链接",
+    btnDownloadQrPng: "💾 保存二维码图片",
+    btnNativeShare: "📤 立即分享",
+    alertShareUrlCopied: "✅ 分享链接已复制。",
+    proSampleQrShareTitle: "🔒 实时二维码分享 (PRO 专属)",
+    proSampleQrShareDesc: "打印前通过二维码、链接或 PNG 图片分享当前输入条件为 PRO 专属功能。<br>上方为示例预览。",
     btnPrintA4: "🖨️ 打印 A4 作业单",
     btnExportCSV: "📊 导出 CSV",
     btnExportJSON: "📤 JSON 备份",
@@ -196,21 +206,21 @@
     alertFreeSaveLimit: "免费版最多可保存 {max} 条记录。升级到 Pro 版可保存 300 条。",
     settings_title: "HSC Pro 许可证 · 版本对比与激活",
     settings_banner_title: "HSC Pro 许可证激活",
-    settings_banner_desc: "解锁全部结构形式、约束等级、焊接面选项及最多 300 条历史记录保存。",
+    settings_banner_desc: "解锁全部结构形式、标准型钢预设、3D 视图、A4 作业单及 QR 二维码和最多 300 条记录保存。",
     settings_dev_id_lbl: "设备唯一编号 (Device ID)",
     btn_copy_dev_id: "📋 复制编号",
     settings_dev_id_note: "激活码将绑定到您的设备编号 ({dev})。",
     settings_compare_title: "📌 Free 与 Pro 功能对比",
     settings_compare_free: "Free: 自由端钢板 · 翼缘折弯 · 低/中约束 · 直线加热 · 空冷 · 2D · 保存5条",
-    settings_compare_pro: "Pro: 全部形式 · 标准型钢预设 · 高约束 · 楔形/点 · 水冷/随动 · 3D · A4打印 · 徽标 · 300条",
+    settings_compare_pro: "Pro: 全部形式 · 标准型钢预设 · 高约束 · 楔形/点 · 水冷/随动 · 3D · A4打印 · QR · 徽标 · 300条",
     pwaInstallGuideText: "📱 在浏览器菜单（⋮ 或分享按钮）中选择<b>添加到主屏幕</b>，即可离线像应用一样使用。",
     proBadgeOnly: "PRO 专属 · 示例",
     btnUpgradePro: "激活 Pro",
     proSampleHighMsg: "高约束(High Restraint)为 PRO 专属功能，当前显示示例值（t=20, L=2000, δ₀=10 mm）预览。",
     proSampleStructMsg: "该结构形式为 PRO 专属功能，当前显示示例值（t=20, L=2000, δ₀=10 mm）预览。",
     proSample3dMsg: "3D 视图为 PRO 专属功能，当前显示示例构件（H-Beam）预览。",
-    proSamplePrintTitle: "🔒 A4 作业单打印 (PRO 专属)",
-    proSamplePrintDesc: "基于实际输入值的 A4 作业单打印与 PDF 导出为 PRO 专属功能。<br>上方为示例预览。",
+    proSamplePrintTitle: "🔒 A4 作业单打印与 QR 二维码 (PRO 专属)",
+    proSamplePrintDesc: "基于实际输入值的 A4 作业单打印/PDF 导出以及现场扫码 QR 二维码生成与恢复为 PRO 专属功能。<br>上方为示例预览。",
     proSampleBrandTitle: "🔒 公司名/徽标设置 (PRO 专属)",
     proSampleBrandDesc: "自定义报告页眉中的公司名称与徽标为 PRO 专属功能。<br>上方为示例预览。",
     proSampleCalcDesc: "所选功能为 PRO 专属。免费版仅提供以上示例值预览，激活 Pro 后可使用实际输入值无限计算。",
@@ -218,6 +228,10 @@
     btnCollapse: "▲ 收起",
     lblBeamPreset: "标准型钢预设 (KS · JIS · ASTM)",
     optBeamPresetNone: "-- 选择标准型钢（自动填入 tf · tw · B · e）--",
+    hintBeamPreset: "※ PRO 专属：选择标准型钢后自动填入翼缘(tf)、腹板(tw)、宽度(B)及中性轴距离(e)。<br>免费版仅提供规格尺寸与示例计算预览。",
+    hintCalcMode: "第1级为正式报检基准（冷却 ×1.0），<br>第2、3级反映现场经验与水冷倍数。",
+    hintPrintQr: "打印 A4 作业单并嵌入现场条件/3D 恢复用 QR 二维码（PRO 专属）",
+    proSampleQrMsg: "A4 作业单 QR 二维码扫码恢复条件为 PRO 专属功能。<br>激活 Pro 后扫码即可自动恢复输入条件与 3D 视图。",
     proSampleBeamPresetDesc: "KS/JIS/ASTM 标准型钢（H-Beam · T-Bar）自动填入为 PRO 专属功能，免费版仅提供规格尺寸与示例计算预览。",
     lblPrintQrHint: "QR · 条件/3D",
     step1_title: "第1步：通过电子邮件即时申请激活码",
@@ -301,7 +315,8 @@
         • <code>c</code> (约束系数, 0~1): 根据结构形式、厚度线性插值(10~15mm, 30~35mm)及现场适用基准约束条件(×1.00 / 1.20 / 1.45)推荐。<br>
         • <code>α = 1.2 × 10⁻⁵ /°C</code>，<code>ΔT = T_target - 20°C</code>，<code>W</code>: 加热宽度(mm)（点状加热采用经验系数 0.85/0.65）。</li>
         <li><b>2. 角变形与垂直矫正量 (Δδ)</b>: <code>θ = ΔL / e</code>，<code>Δδ = θ × [D(L - D) / L]</code><br>
-        • 板材取 <code>e = t</code>；梁/封闭截面(<code>T-Bar · H-Beam · Box · Tubular</code>)须输入中性轴距离 <code>e ≥ t</code>；楔形加热取 <code>θ = ΔL / d_vee</code>。</li>
+        • 板材取 <code>e = t</code>；梁/封闭截面(<code>T-Bar · H-Beam · Box · Tubular</code>)须输入中性轴距离 <code>e ≥ t</code>；楔形加热取 <code>θ = ΔL / d_vee</code>。<br>
+        • <code>T-Bar · H-Beam</code> 结合翼缘厚度(<code>tf</code>)与腹板厚度(<code>tw</code>)进行截面刚度修正(<code>webFactor</code>)，选择标准型钢时自动计算非对称 <code>T-Bar</code> 中性轴距离(<code>e</code>)。</li>
         <li><b>3. 冷却原则</b>: 1级保守模式不附加冷却放大系数（固定 ×1.0），2级标准（水冷 ×1.15 · 随动水冷 ×1.30）与 3级积极（水冷 ×1.20 · 随动水冷 ×1.40）模式则反映现场冷却倍数。仅允许在 <b>315°C (600°F)</b> 以下施水；随动水冷须事先确认适用标准。</li>
         <li><b>4. 规范允许值与测温</b>: 允许变形限值按所选国际规范（EN 1090-2 · AWS D1.1 · IACS Rec. 47）或项目规范核对。色温与蓝脆提示仅供参考，须用测温笔或红外测温仪确认。</li>
         <li><b>5. FHWA 文献参考 (FHWA-IF-99-004 · Avent &amp; Mukai)</b>: 楔形加热基准塑性转角为 <code>φ_b = 0.0147 × sin(ψ/3)</code>，顶推约束系数 <code>F_l = 0.6 + 2(M_j/M_p)</code>；楔形模式下同步显示参考对比值。</li>
@@ -314,30 +329,41 @@
       <ul>
         <li><b>最高温度限制:</b> 碳钢 ≤ <b>650°C</b>、TMCP ≤ <b>600°C</b>、Q&amp;T ≤ <b>590°C</b>（请按适用规范版本核对条款）。</li>
         <li><b>加速冷却限制 (315°C / 600°F):</b> 水雾、湿布、强制吹风仅允许在钢材冷却至 <b>315°C (600°F) 以下</b> 后使用。</li>
+        <li><b>允许变形标准:</b> 可选国际规范 <b>EN 1090-2 Class 2（默认）</b>、Class 1、AWS D1.1、IACS Rec. 47 或自定义输入进行判定。</li>
         <li><b>工艺与检测:</b> 遵循批准的工艺规程，使用测温笔或红外测温仪测温，矫正后建议进行 VT 及 MT/PT 检查。</li>
       </ul>
       <h4>📌 2. 计算公式</h4>
       <ul>
         <li><b>线收缩量 (ΔL):</b> <code>ΔL = c × α × ΔT × W</code>（c 限制在 0~1，约束条件倍数为现场适用基准）</li>
         <li><b>垂直矫正量 (Δδ):</b> <code>Δδ = (ΔL / e) × [D(L-D) / L]</code>（板材 <code>e = t</code>，梁/封闭截面 <code>e = leverArm</code>，楔形 <code>d_vee</code>）</li>
+        <li><b>截面刚度修正 (tf · tw):</b> <code>T-Bar · H-Beam</code> 反映翼缘厚度(<code>tf</code>)与腹板厚度(<code>tw</code>)进行刚度修正。</li>
         <li><b>过矫正判定:</b> 当预计残余变形超出 <code>±允许值</code> 范围时发出警告。</li>
       </ul>
-      <h4>📌 3. 水冷与随动水冷注意事项</h4>
+      <h4>📌 3. 三级计算逻辑与冷却倍数</h4>
       <ul>
-        <li><b>水冷:</b> 仅在 <b>315°C (600°F) 以下</b> 使用；1级保守模式取 ×1.0，2级标准（×1.15）与 3级积极（×1.20）模式反映现场冷却倍数。</li>
+        <li><b>三级计算模式:</b> 支持正式提交用 <b>1级保守 (×1.0 · 冷却 ×1.0)</b>，以及基于实测文献的 <b>2级标准 (×2.8)</b> 与 <b>3级积极 (×4.2)</b> 现场校准模式。</li>
+        <li><b>水冷:</b> 仅在 <b>315°C (600°F) 以下</b> 使用；1级 ×1.0、2级 ×1.15、3级 ×1.20。</li>
         <li><b>随动水冷:</b> 可能与 315°C 以下水冷原则冲突，使用前请确认适用规范与工艺评定（1级 ×1.0、2级 ×1.30、3级 ×1.40）。</li>
       </ul>
-      <h4>📌 4. T型材 · H型钢及翼缘折弯矫正</h4>
+      <h4>📌 4. 标准型钢预设 (PRO) 与翼缘折弯矫正</h4>
       <ul>
-        <li><b>型钢矫正 (T-Bar · H-Beam):</b> 选择型钢时输入翼缘厚度 (<code>tf</code>)、腹板厚度 (<code>tw</code>) 及中性轴距离 (<code>e</code>)，即可结合截面刚度与力臂计算矫正量。</li>
+        <li><b>KS · JIS · ASTM 标准型钢预设 (PRO):</b> 内置 24 种 H-Beam · W-Shape · T-Bar 规格，选择后自动填入 <code>tf · tw · B · e</code>，并自动计算非对称 T-Bar 中性轴距离。</li>
+        <li><b>手动输入型钢:</b> 直接输入翼缘厚度 (<code>tf</code>)、腹板厚度 (<code>tw</code>) 及中性轴距离 (<code>e</code>)，即可结合截面刚度与力臂计算矫正量。</li>
         <li><b>翼缘折弯矫正:</b> 沿腹板背面的<b>翼缘外表面中心线</b>进行单面纵向直线加热；选择<b>翼缘折弯矫正</b>后输入 <code>L = Bf</code>、<code>D = Bf / 2</code>、<code>t = tf</code>。</li>
       </ul>
-      <h4>📌 5. 计算分级与交互式 3D 视图</h4>
+      <h4>📌 5. 交互式 3D 视图 · A4 作业单与 QR 二维码 (PRO)</h4>
       <ul>
-        <li><b>三级计算模式:</b> 支持正式提交用 <b>1级保守 (×1.0)</b>，以及基于实测文献的 <b>2级标准 (×2.8)</b> 与 <b>3级积极 (×4.2)</b> 现场校准模式。</li>
-        <li><b>3D 视图与 A4 打印:</b> 可随时在 3D 旋转缩放与 2D 尺寸图之间切换，A4 作业单打印时将自动切换为 2D 图纸输出。</li>
+        <li><b>3D 视图与 A4 打印:</b> 可随时在 3D 旋转缩放复位与 2D 尺寸图之间切换，A4 作业单打印时将自动切换为 2D 图纸输出。</li>
+        <li><b>A4 作业单 QR 二维码 (PRO):</b> 打印页右上角自动嵌入离线 QR 二维码。<br>现场扫码即可恢复打印时的输入条件与 3D 视图（免费版显示示例 QR 与 Pro 提示）。</li>
+        <li><b>实时 QR 分享 (PRO):</b> 点击底部 <b>[QR 分享]</b> 按钮即可在打印前生成 QR 弹窗，支持复制链接、保存 PNG 图片与手机直接分享。</li>
+        <li><b>历史记录管理:</b> 可通过历史记录旁的<b>展开/收起</b>按钮控制列表显示，并支持搜索与 CSV/JSON 备份恢复。</li>
       </ul>
-      <h4>📌 6. 参考标准与文献 (References)</h4>
+      <h4>📌 6. Free / Pro 功能对比</h4>
+      <ul>
+        <li><b>Free:</b> 自由端钢板 · 翼缘折弯、低/中约束、直线加热、空冷、2D 草图、最多保存 5 条（Pro 功能提供示例预览）。</li>
+        <li><b>Pro:</b> 全部 9 种结构、KS/JIS/ASTM 标准型钢预设、高约束、楔形/点加热、水冷/随动水冷、交互式 3D 视图、A4 打印及 QR 二维码恢复、公司名/徽标设置、最多保存 300 条。</li>
+      </ul>
+      <h4>📌 7. 参考标准与文献 (References)</h4>
       <ul>
         <li><b>AWS D1.1 / D1.1M:</b> Structural Welding Code — Steel（按适用版本核对条款）</li>
         <li><b>Stewart, J. P.:</b> <i>Flame Straightening Technology</i>, LaSalle, QUE, 1981</li>
@@ -347,10 +373,17 @@
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> 钢结构制造公差与热加工指南</li>
       </ul>
-      <h4>📌 7. 版本历史</h4>
+      <h4>📌 8. 版本历史</h4>
       <ul>
-        <li><b>v1.1:</b> 新增交互式 3D 视图（打印自动切换 2D 图纸）、三级现场校准模式、T型材/H型钢翼缘(tf)与腹板(tw)厚度及力臂 e 输入、焊嘴推荐加热宽度及输入验证警告。</li>
+        <li><b>v1.2:</b> 新增 KS/JIS/ASTM 标准型钢(H-Beam·T-Bar)预设自动填入(PRO)、A4 作业单离线 QR 二维码及底部 [QR 分享] 实时链接/PNG/手机分享与 3D 恢复(PRO)、T-Bar·H-Beam 翼缘(tf)/腹板(tw)厚度修正及 3D 焊缝/加热效果升级、国际允许变形标准(默认 EN 1090-2 Class 2·AWS D1.1·IACS Rec. 47)与约束条件(现场适用基准)标注优化、第2/3级水冷及随动水冷现场倍数、历史记录展开/收起按钮以及 Free/Pro 功能分级与示例预览。</li>
+        <li><b>v1.1:</b> 新增交互式 3D 视图（打印自动切换 2D 图纸）、三级现场校准模式、梁/封闭截面力臂 e 输入、焊嘴推荐加热宽度及输入验证警告。</li>
         <li><b>v1.0:</b> 应用 ISKorea 标准界面，支持14国语言、离线 PWA 及 A4 作业单打印。</li>
+      </ul>
+      <h4>📌 9. 法律声明 (Legal Notice)</h4>
+      <ul>
+        <li>1. 本程序的加热矫正计算逻辑基于 AWS D1.1、DNV、EN 1090-2、IACS Rec. 47 及 FHWA 等工程原理与文献设计，仅供现场参考。<br>实际施工须经批准的工艺规程、责任工程师审核、温度监测（测温笔/红外）及事后无损检测（VT·MT/PT）；对于直接套用计算结果所产生的后果，开发者不承担法律责任。</li>
+        <li>2. 本程序 Free 版本仅限非商业性基础用途免费提供，PRO 功能通过无到期日许可证激活（在当前主版本及设备生命周期内提供）。<br>因云端或托管环境变更导致的在线服务持续义务予以免责。</li>
+        <li>3. 严禁未经授权修改、复制、逆向工程（调试）或进行商业性二次分发。</li>
       </ul>
     `
   };

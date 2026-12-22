@@ -63,7 +63,7 @@
     optTrailing: "Água Acompanhante",
     lblSpeed: "Velocidade Tocha (mm/min)",
     lblDelay: "Atraso (min)",
-    hintTrailingNoMult: "※ Apenas registro de referência: a v1.1 usa fator de resfriamento conservador de 1.0.",
+    hintTrailingNoMult: "※ Apenas registro de referência: Nível 1 (Conservador) fixa o fator em ×1.0; Nível 2 (×1.30) e Nível 3 (×1.40) aplicam multiplicadores de campo.",
     secResultTitle: "Previsão em Tempo Real",
     safeTemp: "✔️ Temp. Segura (≤ 650°C)",
     warnTemp: "⚠️ [AVISO] Excede 650°C!",

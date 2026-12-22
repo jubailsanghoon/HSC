@@ -64,7 +64,7 @@
     optTrailing: "Pendinginan Air Mengikuti",
     lblSpeed: "Kecepatan Torch (mm/min)",
     lblDelay: "Jeda Pendinginan (menit)",
-    hintTrailingNoMult: "※ Hanya catatan referensi: v1.1 menggunakan faktor pendinginan konservatif 1.0.",
+    hintTrailingNoMult: "※ Hanya catatan referensi: Tier 1 (Konservatif) menetapkan faktor pendinginan ×1.0; Tier 2 (×1.30) dan Tier 3 (×1.40) menerapkan pengali lapangan.",
     secResultTitle: "Prediksi Real-time",
     safeTemp: "✔️ Suhu Aman (≤ 650°C)",
     warnTemp: "⚠️ [PERINGATAN] Melebihi 650°C!",

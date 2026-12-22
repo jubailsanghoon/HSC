@@ -654,10 +654,18 @@
             let revList = [];
             try { revList = JSON.parse(localStorage.getItem(_REVOKED_KEY) || '[]'); } catch (e) {}
             const hasRevoked = Array.isArray(revList) && revList.length > 0;
-            if ((!saved || !saved.code) && !hasRevoked) return;
+            const hasLocal = Boolean((saved && saved.code) || hasRevoked);
+            const missKey = 'ISK_REMOTE_MISS_HSC';
+            if (!hasLocal) {
+                try {
+                    const lastMiss = Number(localStorage.getItem(missKey) || 0);
+                    if (lastMiss && (Date.now() - lastMiss) < 30 * 60 * 1000) return;
+                } catch (e) {}
+            }
             const devCode = _getDeviceCode();
-            const curCode = (saved && saved.code) ? saved.code : (revList[revList.length - 1] || '');
-            if (_isDevProCode(curCode)) return;
+            if (!devCode) return;
+            const curCode = (saved && saved.code) ? saved.code : (hasRevoked ? (revList[revList.length - 1] || '') : '');
+            if (curCode && _isDevProCode(curCode)) return;
             let geoCc = '';
             try { geoCc = (localStorage.getItem('ISK_GEO_COUNTRY') || '').trim().toUpperCase(); } catch (e) {}
             if (!/^[A-Z]{2}$/.test(geoCc)) {
@@ -676,33 +684,35 @@
             const data = await res.json();
             if (!data || !data.status) return;
 
-            if (data.status === 'APPROVED' && data.permanentCode) {
+            if (data.status === 'APPROVED') {
+                try { localStorage.removeItem(missKey); } catch (e) {}
+                const permCode = data.permanentCode || curCode || _generateDeviceCode('HEAT', devCode);
                 try {
                     const filtered = Array.isArray(revList)
-                        ? revList.filter(c => c !== curCode && c !== data.permanentCode)
+                        ? revList.filter(c => c !== curCode && c !== permCode)
                         : [];
                     localStorage.setItem(_REVOKED_KEY, JSON.stringify(filtered));
                 } catch (e) {}
-                const permDetail = await _verifyCodeDetail(data.permanentCode);
+                const permDetail = await _verifyCodeDetail(permCode);
                 if (permDetail.ok) {
                     localStorage.setItem(this.LICENSE_KEY, JSON.stringify({
                         name: (saved && saved.name) || localStorage.getItem(_REVOKED_KEY + '_NAME') || devCode,
-                        code: data.permanentCode,
-                        initialCode: (saved && (saved.initialCode || saved.code)) || data.permanentCode,
+                        code: permCode,
+                        initialCode: (saved && (saved.initialCode || saved.code)) || permCode,
                         device: devCode,
                         serverApproved: true
                     }));
                     await this.checkProStatus();
                     this.renderLicenseBoxInSettings();
                 }
+            } else if (data.status === 'NOT_FOUND') {
+                try { localStorage.setItem(missKey, String(Date.now())); } catch (e) {}
             } else if (data.status === 'REVOKED') {
                 if (saved && saved.name) try { localStorage.setItem(_REVOKED_KEY + '_NAME', saved.name); } catch (e) {}
-                const revList = JSON.parse(localStorage.getItem(_REVOKED_KEY) || '[]');
-                if (Array.isArray(revList)) {
-                    if (saved.code && !revList.includes(saved.code)) revList.push(saved.code);
-                    if (saved.initialCode && !revList.includes(saved.initialCode)) revList.push(saved.initialCode);
-                    localStorage.setItem(_REVOKED_KEY, JSON.stringify(revList));
-                }
+                const revArr = Array.isArray(revList) ? revList : [];
+                if (saved && saved.code && !revArr.includes(saved.code)) revArr.push(saved.code);
+                if (saved && saved.initialCode && !revArr.includes(saved.initialCode)) revArr.push(saved.initialCode);
+                localStorage.setItem(_REVOKED_KEY, JSON.stringify(revArr));
                 localStorage.removeItem(this.LICENSE_KEY);
                 await this.checkProStatus();
                 this.renderLicenseBoxInSettings();

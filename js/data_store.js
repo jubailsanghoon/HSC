@@ -111,7 +111,7 @@
 
   function exportJSON(records) {
     const list = Array.isArray(records) ? records : getRecords();
-    const payload = JSON.stringify({ app: 'HSC', version: '1.1', exportedAt: new Date().toISOString(), records: list }, null, 2);
+    const payload = JSON.stringify({ app: 'HSC', version: '1.2', exportedAt: new Date().toISOString(), records: list }, null, 2);
     const blob = new Blob([payload], { type: 'application/json;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const now = new Date();

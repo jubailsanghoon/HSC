@@ -63,7 +63,7 @@
     optTrailing: "Takip Eden Su",
     lblSpeed: "Torç Hızı (mm/min)",
     lblDelay: "Gecikme (dk)",
-    hintTrailingNoMult: "※ Yalnızca referans kaydıdır: v1.1 muhafazakâr 1.0 soğutma katsayısı kullanır.",
+    hintTrailingNoMult: "※ Yalnızca referans kaydıdır: Kademe 1 (Muhafazakâr) soğutma katsayısını ×1.0 sabitler; Kademe 2 (×1.30) ve Kademe 3 (×1.40) saha çarpanı uygular.",
     secResultTitle: "Canlı Tahmin",
     safeTemp: "✔️ Güvenli Sıcaklık (≤ 650°C)",
     warnTemp: "⚠️ [UYARI] 650°C aşıldı!",

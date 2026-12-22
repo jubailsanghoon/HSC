@@ -64,7 +64,7 @@
     optTrailing: "Phun nước theo sau",
     lblSpeed: "Tốc độ mỏ (mm/min)",
     lblDelay: "Độ trễ (phút)",
-    hintTrailingNoMult: "※ Chỉ để ghi nhận tham khảo: v1.1 cố định hệ số làm nguội bảo thủ là 1.0.",
+    hintTrailingNoMult: "※ Chỉ để ghi nhận tham khảo: Cấp 1 (Bảo thủ) cố định hệ số làm nguội ×1.0; Cấp 2 (×1.30) và Cấp 3 (×1.40) áp dụng hệ số hiện trường.",
     secResultTitle: "Dự báo thời gian thực",
     safeTemp: "✔️ Nhiệt độ an toàn (≤ 650°C)",
     warnTemp: "⚠️ [CẢNH BÁO] Vượt 650°C!",

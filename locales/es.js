@@ -8,7 +8,7 @@
     closeModal: "✕ Cerrar",
     darkModeToggle: "Cambiar Tema",
     offlineSupported: "Modo Sin Conexión",
-    proBadgeTitle: "HSC Pro v1.1",
+    proBadgeTitle: "HSC Pro v1.2",
 
     secProjectTitle: "Proyecto y Miembro",
     secProjectBadge: "Enlace A4",
@@ -98,7 +98,7 @@
     optTrailing: "Agua de Arrastre",
     lblSpeed: "Velocidad (mm/min)",
     lblDelay: "Retraso (min)",
-    hintTrailingNoMult: "※ Solo registro de referencia: v1.1 usa un factor de enfriamiento conservador de 1.0.",
+    hintTrailingNoMult: "※ Solo registro de referencia: Nivel 1 (Conservador) fija el enfriamiento en ×1.0; Nivel 2 (×1.30) y Nivel 3 (×1.40) aplican multiplicadores de campo.",
 
     secSketchTitle: "Esquema Visual de Corrección",
     secSketchBadge: "Dibujo en Vivo",
@@ -158,6 +158,16 @@
 
     btnSaveRecord: "💾 Guardar",
     btnLoadLast: "📂 Cargar Último",
+    btnShareQr: "📲 Compartir QR",
+    hintShareQr: "Compartir entradas actuales por QR y enlace (solo PRO)",
+    qrShareModalTitle: "📲 Compartir Código QR y Enlace",
+    qrShareModalHint: "Al escanear el código QR o abrir el enlace se restauran las entradas y la vista 3D en otro dispositivo.<br>※ No se guardan datos en servidor; el receptor también requiere Pro activo.",
+    btnCopyShareUrl: "📋 Copiar Enlace",
+    btnDownloadQrPng: "💾 Guardar PNG QR",
+    btnNativeShare: "📤 Compartir",
+    alertShareUrlCopied: "✅ Enlace de uso compartido copiado.",
+    proSampleQrShareTitle: "🔒 Compartir QR en Vivo (Solo PRO)",
+    proSampleQrShareDesc: "Compartir sus entradas actuales mediante código QR, enlace o imagen PNG antes de imprimir es exclusivo PRO.<br>Arriba se muestra una vista previa.",
     btnPrintA4: "🖨️ Imprimir A4",
     btnExportCSV: "📊 Exportar CSV",
     btnExportJSON: "📤 Respaldo JSON",
@@ -196,21 +206,21 @@
     alertFreeSaveLimit: "La versión gratuita guarda hasta {max} registros. Actualiza a Pro para guardar hasta 300.",
     settings_title: "Licencia HSC Pro · Comparación y Activación",
     settings_banner_title: "Activación de Licencia HSC Pro",
-    settings_banner_desc: "Desbloquea todas las estructuras, niveles de restricción, caras de soldadura y 300 registros.",
+    settings_banner_desc: "Desbloquea todas las estructuras, perfiles estándar, vista 3D, hoja A4 con código QR y hasta 300 registros.",
     settings_dev_id_lbl: "ID de Dispositivo (Device ID)",
     btn_copy_dev_id: "📋 Copiar ID",
     settings_dev_id_note: "El código de activación se vincula a tu Device ID ({dev}).",
     settings_compare_title: "📌 Comparación Free vs Pro",
     settings_compare_free: "Free: Placa libre · Plegado ala · Baja/media · Lineal · Aire · 2D · 5 registros",
-    settings_compare_pro: "Pro: Todas formas · Perfiles estándar · Alta · V/Punto · Agua · 3D · A4 · Logo · 300 reg.",
+    settings_compare_pro: "Pro: Todas formas · Perfiles estándar · Alta · V/Punto · Agua · 3D · A4 · QR · Logo · 300 reg.",
     pwaInstallGuideText: "📱 Abre el menú del navegador (⋮ o Compartir) y selecciona <b>Añadir a pantalla de inicio</b> para usarla sin conexión.",
     proBadgeOnly: "SOLO PRO · MUESTRA",
     btnUpgradePro: "Activar Pro",
     proSampleHighMsg: "Alta Restricción es función exclusiva PRO. Mostrando vista de muestra (t=20, L=2000, δ₀=10 mm).",
     proSampleStructMsg: "Este tipo de estructura es exclusivo PRO. Mostrando vista de muestra (t=20, L=2000, δ₀=10 mm).",
     proSample3dMsg: "La Vista 3D es exclusiva PRO. Mostrando viga H de muestra.",
-    proSamplePrintTitle: "🔒 Impresión A4 (Solo PRO)",
-    proSamplePrintDesc: "La impresión A4 y PDF con sus datos reales es exclusiva PRO.<br>Arriba se muestra una vista previa.",
+    proSamplePrintTitle: "🔒 Impresión A4 y Código QR (Solo PRO)",
+    proSamplePrintDesc: "La impresión A4/PDF con datos reales y la generación/restauración mediante código QR son exclusivas PRO.<br>Arriba se muestra una vista previa.",
     proSampleBrandTitle: "🔒 Empresa / Logo (Solo PRO)",
     proSampleBrandDesc: "Personalizar el nombre y logo de la empresa en el informe es exclusivo PRO.<br>Arriba se muestra una vista previa.",
     proSampleCalcDesc: "Esta opción es exclusiva PRO. La versión gratuita solo muestra valores de muestra; active Pro para cálculos reales ilimitados.",
@@ -218,6 +228,10 @@
     btnCollapse: "▲ Cerrar",
     lblBeamPreset: "Perfiles Estándar (KS · JIS · ASTM)",
     optBeamPresetNone: "-- Seleccionar Perfil (Auto tf · tw · B · e) --",
+    hintBeamPreset: "※ Solo PRO: Al elegir un perfil estándar se completan ala (tf), alma (tw), ancho (B) y eje neutro (e).<br>La versión gratuita solo muestra dimensiones y valores de muestra.",
+    hintCalcMode: "Nivel 1 usa criterios seguros de norma (enfriamiento ×1.0);<br>Niveles 2–3 aplican calibración y agua de campo.",
+    hintPrintQr: "Imprimir hoja A4 con código QR para restaurar datos y vista 3D (solo PRO)",
+    proSampleQrMsg: "Escanear y restaurar datos mediante el código QR A4 es exclusivo PRO.<br>Active Pro para restaurar automáticamente las entradas y la vista 3D.",
     proSampleBeamPresetDesc: "El relleno automático de perfiles estándar KS/JIS/ASTM (H-Beam · T-Bar) es exclusivo PRO. La versión gratuita solo muestra dimensiones y valores de muestra.",
     lblPrintQrHint: "QR · 3D/Datos",
     step1_title: "Paso 1: Solicitar código por correo",
@@ -301,7 +315,8 @@
         • <code>c</code> (Restricción, 0~1): Recomendado empíricamente por forma, espesor interpolado (10~15mm, 30~35mm) y condiciones de restricción de práctica de campo (×1.00 / 1.20 / 1.45).<br>
         • <code>α = 1.2 × 10⁻⁵ /°C</code>, <code>ΔT = T_target - 20°C</code>, <code>W</code>: Ancho de calentamiento (mm). (Puntos usa factores empíricos 0.85/0.65)</li>
         <li><b>2. Distorsión Angular y Corrección (Δδ)</b>: <code>θ = ΔL / e</code>, <code>Δδ = θ × [D(L - D) / L]</code><br>
-        • Placas usan <code>e = t</code>; vigas/secciones cerradas (<code>T-Bar · H-Beam · Box · Tubular</code>) requieren brazo <code>e ≥ t</code>; en V usa <code>θ = ΔL / d_vee</code>.</li>
+        • Placas usan <code>e = t</code>; vigas/secciones cerradas (<code>T-Bar · H-Beam · Box · Tubular</code>) requieren brazo <code>e ≥ t</code>; en V usa <code>θ = ΔL / d_vee</code>.<br>
+        • <code>T-Bar · H-Beam</code> aplican corrección de rigidez por espesor de ala (<code>tf</code>) y alma (<code>tw</code>) (<code>webFactor</code>), y los perfiles estándar calculan automáticamente <code>e</code> para <code>T-Bar</code> asimétrico.</li>
         <li><b>3. Reglas de Enfriamiento</b>: El Nivel 1 (Conservador) no aplica multiplicador de enfriamiento (×1.0 fijo), mientras que el Nivel 2 Estándar (agua ×1.15 · arrastre ×1.30) y Nivel 3 Agresivo (agua ×1.20 · arrastre ×1.40) aplican multiplicadores de campo. Aplique agua solo bajo <b>315°C (600°F)</b>; verifique la norma para agua de arrastre.</li>
         <li><b>4. Normas Admisibles y Temperatura</b>: Los límites de distorsión siguen la norma seleccionada (EN 1090-2 / AWS D1.1 / IACS Rec. 47) o especificación del proyecto. Las guías de color/fragilidad azul son de referencia; verifique con crayones térmicos o IR.</li>
         <li><b>5. Referencia FHWA (FHWA-IF-99-004 · Avent &amp; Mukai)</b>: Para calentamiento en V, la rotación plástica básica es <code>φ_b = 0.0147 × sin(ψ/3)</code> con factor de restricción <code>F_l = 0.6 + 2(M_j/M_p)</code>; se muestra como referencia comparativa.</li>
@@ -314,30 +329,41 @@
       <ul>
         <li><b>Temp. Máxima:</b> Carbono ≤ <b>650°C</b>, TMCP ≤ <b>600°C</b>, Q&amp;T ≤ <b>590°C</b> (verifique la cláusula según la edición vigente).</li>
         <li><b>Enfriamiento Acelerado (315°C / 600°F):</b> Agua pulverizada, paños húmedos o aire forzado solo se permiten <b>por debajo de 315°C (600°F)</b>.</li>
+        <li><b>Normas de Tolerancia:</b> Evalúe conformidad con normas internacionales — <b>EN 1090-2 Class 2 (predet.)</b>, Class 1, AWS D1.1, IACS Rec. 47 o entrada manual.</li>
         <li><b>Procedimiento y END:</b> Siga un procedimiento calificado, verifique temperatura con crayones/IR e inspeccione VT y MT/PT tras enfriar.</li>
       </ul>
       <h4>📌 2. Fórmulas</h4>
       <ul>
         <li><b>Contracción (ΔL):</b> <code>ΔL = c × α × ΔT × W</code> (c limitado a 0–1; multiplicadores de restricción de práctica de campo)</li>
         <li><b>Corrección Vertical (Δδ):</b> <code>Δδ = (ΔL / e) × [D(L-D) / L]</code> (<code>e = t</code> en placas, <code>e = leverArm</code> en vigas/cajón, <code>d_vee</code> en V)</li>
+        <li><b>Rigidez de Sección (tf · tw):</b> <code>T-Bar · H-Beam</code> incorporan espesor de ala (<code>tf</code>) y alma (<code>tw</code>).</li>
         <li><b>Sobrecorrección:</b> Se advierte cuando la deflexión residual sale de la banda <code>±admisible</code>.</li>
       </ul>
-      <h4>📌 3. Agua y Agua de Arrastre</h4>
+      <h4>📌 3. 3 Niveles de Cálculo y Multiplicadores de Enfriamiento</h4>
       <ul>
-        <li><b>Agua:</b> Aplicar solo bajo <b>315°C (600°F)</b>; el Nivel 1 (Conservador) usa ×1.0, mientras que el Nivel 2 Estándar (×1.15) y el Nivel 3 Agresivo (×1.20) aplican multiplicadores de enfriamiento de campo.</li>
+        <li><b>3 Niveles:</b> Elija entre <b>Nivel 1 Conservador (×1.0 · enfriamiento ×1.0)</b> para inspección formal, <b>Nivel 2 Estándar (×2.8)</b> o <b>Nivel 3 Agresivo (×4.2)</b> calibrado en campo.</li>
+        <li><b>Agua:</b> Aplicar solo bajo <b>315°C (600°F)</b>; Nivel 1 ×1.0, Nivel 2 ×1.15 y Nivel 3 ×1.20.</li>
         <li><b>Agua de Arrastre:</b> Puede entrar en conflicto con el principio bajo 315°C; confirme la norma aplicable antes de su uso (Nivel 1 ×1.0, Nivel 2 ×1.30, Nivel 3 ×1.40).</li>
       </ul>
-      <h4>📌 4. Perfiles T-Bar · Viga H y Plegado de Ala</h4>
+      <h4>📌 4. Perfiles Estándar (PRO) y Plegado de Ala</h4>
       <ul>
-        <li><b>Enderezado de Perfiles:</b> Ingrese el espesor de ala (<code>tf</code>), espesor de alma (<code>tw</code>) y distancia al eje neutro (<code>e</code>) para reflejar la rigidez de sección y el brazo de palanca.</li>
+        <li><b>Perfiles KS · JIS · ASTM (PRO):</b> 24 perfiles H-Beam, W-Shape y T-Bar que completan automáticamente <code>tf · tw · B · e</code>, incluido el eje neutro en T-Bar asimétrico.</li>
+        <li><b>Entrada Manual:</b> Ingrese el espesor de ala (<code>tf</code>), espesor de alma (<code>tw</code>) y distancia al eje neutro (<code>e</code>) para reflejar la rigidez y el brazo de palanca.</li>
         <li><b>Plegado de Ala:</b> Aplique calentamiento lineal por el <b>centro exterior del ala</b> opuesto al alma; seleccione <b>Plegado de Ala</b> con <code>L = Bf</code>, <code>D = Bf / 2</code> y <code>t = tf</code>.</li>
       </ul>
-      <h4>📌 5. Modos de Cálculo y Vista 3D Interactiva</h4>
+      <h4>📌 5. Vista 3D Interactiva · Hoja A4 y Código QR (PRO)</h4>
       <ul>
-        <li><b>3 Niveles:</b> Elija entre <b>Conservador (×1.0)</b> para inspección formal, <b>Estándar (×2.8)</b> o <b>Agresivo (×4.2)</b> calibrado en campo.</li>
-        <li><b>Vista 3D e Impresión A4:</b> Alterne entre rotación 3D y esquema 2D acotado; al imprimir en A4 cambia automáticamente al plano 2D con cotas.</li>
+        <li><b>Vista 3D e Impresión A4:</b> Alterne entre rotación 3D/zoom/reinicio y esquema 2D acotado; al imprimir en A4 cambia automáticamente al plano 2D con cotas.</li>
+        <li><b>Código QR A4 (PRO):</b> Un código QR offline se incrusta arriba a la derecha de la hoja impresa.<br>Al escanearlo en campo se restauran al instante las entradas y la vista 3D (Free muestra QR de muestra y aviso Pro).</li>
+        <li><b>Compartir QR en Vivo (PRO):</b> Use el botón inferior <b>[Compartir QR]</b> antes de imprimir para abrir el QR, copiar el enlace, guardar PNG o compartir desde el móvil.</li>
+        <li><b>Historial:</b> Use el botón <b>Abrir/Cerrar</b> para desplegar el historial, con búsqueda y respaldo/restauración CSV/JSON.</li>
       </ul>
-      <h4>📌 6. Referencias Técnicas</h4>
+      <h4>📌 6. Comparación Free / Pro</h4>
+      <ul>
+        <li><b>Free:</b> Placa libre y plegado de ala, restricción baja/media, lineal, aire, esquema 2D y hasta 5 registros (vistas de muestra para funciones Pro).</li>
+        <li><b>Pro:</b> Las 9 formas, perfiles estándar KS/JIS/ASTM, alta restricción, V/punto, agua/arrastre, vista 3D interactiva, impresión A4 con restauración QR, empresa/logo y hasta 300 registros.</li>
+      </ul>
+      <h4>📌 7. Referencias Técnicas</h4>
       <ul>
         <li><b>AWS D1.1 / D1.1M:</b> Structural Welding Code — Steel (verifique cláusulas por edición)</li>
         <li><b>Stewart, J. P.:</b> <i>Flame Straightening Technology</i>, LaSalle, QUE, 1981</li>
@@ -347,10 +373,17 @@
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> Tolerancias de fabricación y pautas térmicas en acero estructural</li>
       </ul>
-      <h4>📌 7. Historial de Versiones</h4>
+      <h4>📌 8. Historial de Versiones</h4>
       <ul>
-        <li><b>v1.1:</b> Vista 3D interactiva (cambio automático a 2D al imprimir), modos de calibración en 3 niveles, espesores ala/alma (tf/tw) y brazo (e) en perfiles T/H, sugerencia de ancho W por boquilla y validación con alertas.</li>
+        <li><b>v1.2:</b> Perfiles estándar KS/JIS/ASTM (H-Beam·T-Bar, PRO), código QR offline en hoja A4 y botón [Compartir QR] con enlace/PNG/móvil y vista 3D (PRO), espesores ala/alma (tf/tw) y mejoras 3D de soldadura/patrones, normas internacionales por defecto (EN 1090-2 Class 2 · AWS D1.1 · IACS Rec. 47) y etiquetas de práctica de campo, multiplicadores de agua/arrastre en niveles 2–3, botón abrir/cerrar historial y niveles Free/Pro con vista de muestra.</li>
+        <li><b>v1.1:</b> Vista 3D interactiva (cambio automático a 2D al imprimir), modos de calibración en 3 niveles, brazo (e) en perfiles y cajones, sugerencia de ancho W por boquilla y validación con alertas.</li>
         <li><b>v1.0:</b> Diseño estándar ISKorea, soporte de 14 idiomas, PWA offline e impresión A4.</li>
+      </ul>
+      <h4>📌 9. Aviso Legal (Legal Notice)</h4>
+      <ul>
+        <li>1. La lógica de cálculo de enderezado por calor se basa en principios de ingeniería y literatura como AWS D1.1, DNV, EN 1090-2, IACS Rec. 47 y FHWA, únicamente como referencia de campo.<br>El trabajo real debe contar con procedimiento aprobado, revisión de ingeniero responsable, control térmico (crayón/IR) y END posterior (VT·MT/PT); el desarrollador no asume responsabilidad legal por el uso directo de los resultados.</li>
+        <li>2. La versión Free se ofrece gratuitamente para uso básico no comercial, y las funciones PRO se activan mediante licencia sin caducidad (dentro de la versión principal actual y ciclo de vida del dispositivo).<br>Se exime la obligación de continuidad del servicio en línea ante cambios en la nube o alojamiento.</li>
+        <li>3. Se prohíbe la modificación, copia, ingeniería inversa (depuración) o redistribución comercial no autorizada.</li>
       </ul>
     `
   };

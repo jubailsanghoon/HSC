@@ -1,7 +1,7 @@
 {
   "name": "Heat Straightening Calculator (HSC)",
   "short_name": "HSC Assist",
-  "description": "Heat Straightening Calculator v1.1 (Offline-Ready)",
+  "description": "Heat Straightening Calculator v1.2 (Offline-Ready)",
   "start_url": "./index.html?pwa=1",
   "scope": "./",
   "display": "standalone",

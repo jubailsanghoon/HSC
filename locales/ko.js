@@ -8,7 +8,7 @@
     closeModal: "✕ 닫기",
     darkModeToggle: "주/야간 테마 변경",
     offlineSupported: "오프라인 실행 지원",
-    proBadgeTitle: "HSC Pro v1.1",
+    proBadgeTitle: "HSC Pro v1.2",
 
     secProjectTitle: "프로젝트 및 부재 정보",
     secProjectBadge: "A4 보고서 연동",
@@ -98,7 +98,7 @@
     optTrailing: "직후행 수랭 (Trailing Water)",
     lblSpeed: "이동 속도 (mm/min)",
     lblDelay: "냉각 지연 (분)",
-    hintTrailingNoMult: "※ 참고 기록용: v1.1 보수적 계산에서는 수축 배수 1.0으로 고정됩니다.",
+    hintTrailingNoMult: "※ 참고 기록용: 1단계(보수적)는 냉각 배수 ×1.0 고정, 2단계(×1.30)·3단계(×1.40)에 현장 냉각 배수가 반영됩니다.",
 
     secSketchTitle: "교정 거동 시각화 스케치",
     secSketchBadge: "실시간 도면",
@@ -158,6 +158,16 @@
 
     btnSaveRecord: "💾 계산 결과 저장",
     btnLoadLast: "📂 최근 값 불러오기",
+    btnShareQr: "📲 QR 공유",
+    hintShareQr: "현재 입력 조건을 QR 코드·링크로 공유 (PRO 전용)",
+    qrShareModalTitle: "📲 QR 코드 · 링크 공유",
+    qrShareModalHint: "상대방 스마트폰으로 QR을 스캔하거나 링크를 열면 현재 입력 조건과 3D 뷰가 그대로 복원됩니다.<br>※ 데이터는 별도 서버에 저장되지 않으며, 수신 기기도 Pro 활성화가 필요합니다.",
+    btnCopyShareUrl: "📋 링크 복사",
+    btnDownloadQrPng: "💾 QR 이미지 저장",
+    btnNativeShare: "📤 바로 공유",
+    alertShareUrlCopied: "✅ 공유 링크가 복사되었습니다.",
+    proSampleQrShareTitle: "🔒 QR 코드 실시간 공유 (PRO 전용)",
+    proSampleQrShareDesc: "인쇄 전 현재 입력 조건을 QR 코드·링크·이미지로 바로 공유하는 기능은 PRO 전용입니다.<br>위 화면은 샘플 미리보기입니다.",
     btnPrintA4: "🖨️ A4 작업지시서 인쇄",
     btnExportCSV: "📊 CSV 내보내기",
     btnExportJSON: "📤 JSON 백업",
@@ -196,21 +206,21 @@
     alertFreeSaveLimit: "무료 버전은 최대 {max}건까지 저장됩니다. Pro 버전에서 300건까지 저장할 수 있습니다.",
     settings_title: "HSC Pro 라이선스 · 버전 비교 및 인증",
     settings_banner_title: "HSC Pro 라이선스 인증",
-    settings_banner_desc: "모든 구조물 형상·구속도·용접 위치 면과 최대 300건 이력 저장을 잠금 해제합니다.",
+    settings_banner_desc: "모든 구조물 형상·구속도·표준 형강 프리셋·3D 뷰·A4 작업지시서 및 QR 코드·최대 300건 저장을 잠금 해제합니다.",
     settings_dev_id_lbl: "내 기기 고유번호 (Device ID)",
     btn_copy_dev_id: "📋 기기번호 복사",
     settings_dev_id_note: "리딤 코드는 기기 고유번호({dev})에 귀속되어 발급됩니다.",
     settings_compare_title: "📌 Free vs Pro 기능 비교",
     settings_compare_free: "Free: 자유단 철판 · 플랜지 꺾임 · 저/중구속 · 선상 가열 · 공랭 · 2D · 저장 5건",
-    settings_compare_pro: "Pro: 모든 형상 · 표준 형강 프리셋 · 고구속 · 쐐기/점 · 수랭/직후행 · 3D · A4 인쇄 · 로고 · 300건",
+    settings_compare_pro: "Pro: 모든 형상 · 표준 형강 프리셋 · 고구속 · 쐐기/점 · 수랭/직후행 · 3D · A4 인쇄 · QR · 로고 · 300건",
     pwaInstallGuideText: "📱 브라우저 메뉴(⋮ 또는 공유 버튼)에서 <b>[홈 화면에 추가]</b>를 선택하시면 오프라인에서도 앱처럼 바로 실행됩니다.",
     proBadgeOnly: "PRO 전용 · 샘플",
     btnUpgradePro: "Pro 활성화",
     proSampleHighMsg: "고구속(High Restraint)은 PRO 전용 기능입니다. 현재 샘플값(t=20, L=2000, δ₀=10 mm)으로 미리보기 중입니다.",
     proSampleStructMsg: "해당 구조물 형상은 PRO 전용 기능입니다. 현재 샘플값(t=20, L=2000, δ₀=10 mm)으로 미리보기 중입니다.",
     proSample3dMsg: "3D 뷰는 PRO 전용 기능입니다. 현재 샘플 부재(H-Beam)로 미리보기 중입니다.",
-    proSamplePrintTitle: "🔒 A4 작업지시서 인쇄 (PRO 전용)",
-    proSamplePrintDesc: "실제 입력값 기반 A4 작업지시서 인쇄 및 PDF 출력은 PRO 전용 기능입니다.<br>위 화면은 샘플 미리보기입니다.",
+    proSamplePrintTitle: "🔒 A4 작업지시서 인쇄 및 QR 코드 (PRO 전용)",
+    proSamplePrintDesc: "실제 입력값 기반 A4 작업지시서 인쇄·PDF 출력 및 현장 스캔용 QR 코드 생성·복원은 PRO 전용 기능입니다.<br>위 화면은 샘플 미리보기입니다.",
     proSampleBrandTitle: "🔒 회사명/로고 변경 (PRO 전용)",
     proSampleBrandDesc: "보고서 헤더에 표시되는 회사명과 로고 커스터마이징은 PRO 전용 기능입니다.<br>위 화면은 샘플 미리보기입니다.",
     proSampleCalcDesc: "선택하신 기능은 PRO 전용입니다. 프리버전에서는 위 샘플값만 미리보기로 제공되며, Pro 활성화 시 실제 입력값으로 무제한 계산할 수 있습니다.",
@@ -218,6 +228,10 @@
     btnCollapse: "▲ 닫기",
     lblBeamPreset: "표준 형강 프리셋 (KS · JIS · ASTM)",
     optBeamPresetNone: "-- 표준 형강 선택 (tf · tw · B · e 자동 입력) --",
+    hintBeamPreset: "※ PRO 전용: 표준 형강 선택 시 플랜지(tf)·웨브(tw)·폭(B)·중립축 거리(e)가 자동 입력됩니다.<br>프리버전에서는 규격 치수와 샘플 계산값만 미리보기로 제공됩니다.",
+    hintCalcMode: "1단계는 공식 검사 기준(냉각 ×1.0),<br>2·3단계는 현장 경험·수랭 배수가 반영됩니다.",
+    hintPrintQr: "A4 작업지시서 출력 및 현장 조건·3D 복원용 QR 코드 삽입 (PRO 전용)",
+    proSampleQrMsg: "A4 작업지시서 QR 코드 스캔·조건 복원은 PRO 전용 기능입니다.<br>Pro 활성화 후 스캔하면 입력 조건과 3D 뷰가 자동 복원됩니다.",
     proSampleBeamPresetDesc: "KS/JIS/ASTM 표준 형강(H-Beam · T-Bar) 자동 입력은 PRO 전용 기능입니다. 프리버전에서는 규격 치수 및 샘플 계산값만 미리보기로 제공됩니다.",
     lblPrintQrHint: "QR · 조건/3D",
     step1_title: "1단계: 이메일로 즉시 발급 신청",
@@ -301,7 +315,8 @@
         • <code>c</code> (구속도 계수, 0~1): 구조물 형상·두께 선형 보간(10~15mm, 30~35mm) 및 현장 적용 기준 구속 조건(×1.00 / 1.20 / 1.45)을 반영합니다.<br>
         • <code>α</code>: 탄소강 평균 선팽창계수 <code>1.2 × 10⁻⁵ /°C</code>, <code>ΔT = T_target - 20°C</code>, <code>W</code>: 가열 폭(mm). (점 가열은 경험 상수 0.85/0.65 적용)</li>
         <li><b>2. 각변형 및 수직 교정량 (Δδ)</b>: <code>θ = ΔL / e</code>, <code>Δδ = θ × [D(L - D) / L]</code><br>
-        • 판 형상은 <code>e = t</code>, 보·폐쇄단면(<code>T-Bar · H-Beam · Box · Tubular</code>)은 중립축~가열면 거리 <code>e ≥ t</code> 입력이 필수이며, 쐐기형 가열(Vee)은 <code>θ = ΔL / d_vee</code>를 사용합니다.</li>
+        • 판 형상은 <code>e = t</code>, 보·폐쇄단면(<code>T-Bar · H-Beam · Box · Tubular</code>)은 중립축~가열면 거리 <code>e ≥ t</code> 입력이 필수이며, 쐐기형 가열(Vee)은 <code>θ = ΔL / d_vee</code>를 사용합니다.<br>
+        • <code>T-Bar · H-Beam</code>은 플랜지 두께(<code>tf</code>)와 웨브 두께(<code>tw</code>)를 함께 반영해 단면 강성 보정(<code>webFactor</code>)을 수행하며, 표준 형강 선택 시 비대칭 <code>T-Bar</code>의 중립축 거리(<code>e</code>)가 자동 산출됩니다.</li>
         <li><b>3. 냉각 원칙</b>: 1단계 보수적 모드에서는 냉각 가산 배수를 두지 않으며(×1.0 고정), 2단계 표준(수랭 ×1.15 · 직후행 ×1.30)·3단계 적극적(수랭 ×1.20 · 직후행 ×1.40) 모드에서는 현장 냉각 배수가 반영됩니다. 물 분무·젖은 헝겊·강제 송풍은 <b>315°C(600°F) 미만</b> 냉각 후에만 적용하며, 직후행 수랭은 적용 기준과의 정합성을 사전 확인하십시오.</li>
         <li><b>4. 허용 변형 한계 및 온도 확인</b>: 허용 변형 한계는 선택한 국제 규격(EN 1090-2 · AWS D1.1 · IACS Rec. 47) 또는 프로젝트 시방서 기준을 적용하십시오. 가열 색상·청열 구간 안내는 참고용이며 온도 지시 크레용·적외선 온도계로 측정하십시오.</li>
         <li><b>5. T-Bar · H-Beam 플랜지 꺾임(Flange Cupping)</b>: 웨브 반대쪽 <b>플랜지 외면 중앙선</b>을 따라 1면 직선 가열하며, <code>L = Bf</code>, <code>D = Bf / 2</code>, <code>t = tf</code>를 입력합니다.</li>
@@ -313,32 +328,43 @@
     manualHtml: `
       <h4>📌 1. 안전 및 온도·냉각 요구사항</h4>
       <ul>
-        <li><b>최대 목표 온도 제한:</b> 강재 성분·템퍼링 이력에 따라 탄소강 <b>650°C(1200°F)</b>, TMCP <b>600°C</b>, Q&T <b>590°C</b> 이하로 제한합니다 (적용 규격·판본별 조항 확인).</li>
+        <li><b>최대 목표 온도 제한:</b> 강재 성분·템퍼링 이력에 따라 탄소강 <b>650°C(1200°F)</b>, TMCP <b>600°C</b>, Q&amp;T <b>590°C</b> 이하로 제한합니다 (적용 규격·판본별 조항 확인).</li>
         <li><b>가속 냉각 제한 (315°C / 600°F):</b> 물 분무·젖은 헝겊·강제 송풍 등 가속 냉각은 강재가 <b>315°C 미만</b>으로 자연 냉각된 후에만 허용됩니다.</li>
+        <li><b>허용 변형 규격 기준:</b> 국제 규격인 <b>EN 1090-2 Class 2(기본)</b>, Class 1, AWS D1.1, IACS Rec. 47 또는 직접 입력을 선택해 합/부 판정을 수행합니다.</li>
         <li><b>절차서 및 사후 검사(NDT):</b> 승인된 가열 절차서를 준수하고 온도 지시 크레용·적외선 온도계로 온도를 확인하며, 교정 후 육안(VT) 및 MT/PT 점검을 권장합니다.</li>
       </ul>
       <h4>📌 2. 역학 계산 공식</h4>
       <ul>
         <li><b>선형 수축량 (ΔL):</b> <code>ΔL = c × α × ΔT × W</code> (c는 0~1 범위 제한, 구속 조건 배수는 현장 적용 기준)</li>
         <li><b>수직 교정량 (Δδ):</b> <code>Δδ = (ΔL / e) × [D(L-D) / L]</code> (판 형상 <code>e = t</code>, 보·폐쇄단면 <code>e = leverArm</code>, 쐐기 가열 <code>d_vee</code>)</li>
+        <li><b>형강 강성 보정 (tf · tw):</b> <code>T-Bar · H-Beam</code> 입력 시 플랜지 두께(<code>tf</code>)와 웨브 두께(<code>tw</code>)를 반영해 단면 강성 보정을 적용합니다.</li>
         <li><b>과교정 판정:</b> 예상 잔류 처짐이 <code>±허용치</code> 대역을 벗어날 때 경고합니다.</li>
       </ul>
-      <h4>📌 3. 수랭 및 직후행 수랭 유의사항</h4>
+      <h4>📌 3. 3단계 계산 로직 및 냉각 배수</h4>
       <ul>
-        <li><b>수랭 (Water Cooling):</b> 강재 <b>315°C(600°F) 미만</b> 냉각 후 적용하며, 1단계 보수적 모드에서는 추가 수축 배수 없이(×1.0) 계산하고 2단계 표준(×1.15)·3단계 적극적(×1.20) 모드에서는 현장 냉각 배수가 반영됩니다.</li>
-        <li><b>직후행 수랭 (Trailing Water):</b> 315°C 미만 수랭 원칙과 충돌할 수 있으므로 적용 기준(AWS·선급 등) 및 절차 승인을 사전 확인하십시오(1단계 ×1.0, 2단계 ×1.30, 3단계 ×1.40 반영).</li>
+        <li><b>3단계 계산 모드:</b> 공식 검사용 <b>1단계 보수적(×1.0 · 냉각 ×1.0)</b> 외에 실측·문헌 기반 <b>2단계 표준(×2.8)</b>, <b>3단계 적극적(×4.2)</b> 모드를 선택할 수 있습니다.</li>
+        <li><b>수랭 (Water Cooling):</b> 강재 <b>315°C(600°F) 미만</b> 냉각 후 적용하며, 1단계 ×1.0, 2단계 ×1.15, 3단계 ×1.20 배수가 반영됩니다.</li>
+        <li><b>직후행 수랭 (Trailing Water):</b> 315°C 미만 수랭 원칙과 충돌할 수 있으므로 적용 기준(AWS·선급 등) 및 절차 승인을 사전 확인하십시오 (1단계 ×1.0, 2단계 ×1.30, 3단계 ×1.40 반영).</li>
       </ul>
-      <h4>📌 4. T-Bar · H-Beam 형강 및 플랜지 꺾임 교정</h4>
+      <h4>📌 4. T-Bar · H-Beam 표준 형강 프리셋(PRO) 및 플랜지 꺾임 교정</h4>
       <ul>
-        <li><b>형강(T-Bar · H-Beam) 직진도 교정:</b> 구조물 형상 선택 시 플랜지 두께(<code>tf</code>), 웨브 두께(<code>tw</code>) 및 중립축~가열면 거리(<code>e</code>)를 입력하면 단면 강성과 레버암을 반영해 교정량과 권장 횟수를 산출합니다.</li>
+        <li><b>표준 형강 프리셋 (KS · JIS · ASTM, PRO):</b> 24종의 표준 H-Beam · W-Shape · T-Bar 중 선택하면 <code>tf · tw · B · e</code> 값이 자동 입력되며, 비대칭 T-Bar는 중립축 거리(<code>e</code>)가 자동 계산됩니다.</li>
+        <li><b>형강 수동 입력:</b> 직접 치수를 입력할 경우 플랜지 두께(<code>tf</code>), 웨브 두께(<code>tw</code>), 중립축~가열면 거리(<code>e</code>)를 입력하면 단면 강성과 레버암을 반영해 교정량과 권장 횟수를 산출합니다.</li>
         <li><b>플랜지 꺾임 교정:</b> 웨브 반대쪽 <b>플랜지 외면 중앙선</b>을 따라 길이 방향으로 1면 직선 가열하며, <b>'플랜지 꺾임 교정'</b> 선택 후 <code>L = Bf</code>, <code>D = Bf / 2</code>, <code>t = tf</code>를 입력하십시오.</li>
       </ul>
-      <h4>📌 5. 계산 단계 및 인터랙티브 3D 뷰 활용</h4>
+      <h4>📌 5. 인터랙티브 3D 뷰 · A4 작업지시서 및 QR 코드(PRO)</h4>
       <ul>
-        <li><b>3단계 계산 로직:</b> 공식 검사용 <b>1단계 보수적(×1.0)</b> 외에 실측·문헌 기반 <b>2단계 표준(×2.8)</b>, <b>3단계 적극적(×4.2)</b> 모드를 선택할 수 있습니다.</li>
-        <li><b>3D 뷰 및 A4 인쇄:</b> 스케치 상단 버튼으로 3D 회전·확대와 2D 치수 도면을 전환할 수 있으며, A4 작업지시서 인쇄 시에는 자동으로 2D 도면으로 전환되어 출력됩니다.</li>
+        <li><b>3D 뷰 및 A4 인쇄:</b> 스케치 상단 버튼으로 3D 회전·확대·초기화와 2D 치수 도면을 전환할 수 있으며, A4 작업지시서 인쇄 시에는 자동으로 2D 도면으로 전환되어 출력됩니다.</li>
+        <li><b>A4 작업지시서 QR 코드 (PRO):</b> 출력물 우측 상단에 오프라인 QR 코드가 자동 삽입됩니다.<br>현장 스마트폰으로 QR 코드를 스캔하면 인쇄 당시의 입력 조건과 3D 뷰가 즉시 복원됩니다(Free 기기는 샘플 QR 표시 및 Pro 활성화 안내).</li>
+        <li><b>실시간 QR 공유 (PRO):</b> 하단 <b>[QR 공유]</b> 버튼으로 인쇄 전에도 현재 입력 조건의 QR 팝업을 열어 링크 복사, QR 이미지(PNG) 저장 및 모바일 바로 공유를 할 수 있습니다.</li>
+        <li><b>이력 관리:</b> 저장된 가열 교정 이력 옆 <b>펼치기/닫기</b> 버튼으로 목록을 여닫을 수 있으며, 검색 및 CSV/JSON 백업·복원을 지원합니다.</li>
       </ul>
-      <h4>📌 6. 참고 규격 및 문헌 (References)</h4>
+      <h4>📌 6. Free / Pro 버전 기능 안내</h4>
+      <ul>
+        <li><b>Free:</b> 자유단 철판 · 플랜지 꺾임, 저/중구속, 선상 가열, 공랭, 2D 스케치, 이력 저장 최대 5건 (Pro 기능 선택 시 샘플 미리보기 제공).</li>
+        <li><b>Pro:</b> 전체 9종 형상, KS/JIS/ASTM 표준 형강 프리셋, 고구속, 쐐기/점 가열, 수랭/직후행 수랭, 인터랙티브 3D 뷰, A4 작업지시서 인쇄 및 QR 코드 복원, 회사명/로고 설정, 이력 저장 최대 300건.</li>
+      </ul>
+      <h4>📌 7. 참고 규격 및 문헌 (References)</h4>
       <ul>
         <li><b>AWS D1.1 / D1.1M:</b> Structural Welding Code — Steel (적용 판본별 해당 조항 확인)</li>
         <li><b>Stewart, J. P.:</b> <i>Flame Straightening Technology</i>, LaSalle, QUE, 1981</li>
@@ -348,10 +374,17 @@
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> 강구조물 제작 공차 및 열간가공 기준</li>
       </ul>
-      <h4>📌 7. 버전 히스토리</h4>
+      <h4>📌 8. 버전 히스토리</h4>
       <ul>
-        <li><b>v1.1:</b> 인터랙티브 3D 회전 뷰(전체 형상 및 인쇄 시 2D 자동 전환), 3단계 현장 보정 모드, T-Bar·H-Beam 플랜지(tf)/웨브(tw) 및 레버암(e) 입력, 토치 팁 기반 가열폭 자동 제안, 입력 검증·경고 시스템 추가.</li>
+        <li><b>v1.2:</b> KS/JIS/ASTM 표준 형강(H-Beam·T-Bar) 프리셋 자동 입력(PRO), A4 작업지시서 오프라인 QR 코드 삽입 및 하단 [QR 공유] 실시간 QR·링크 공유(PNG 저장·모바일 공유·3D 뷰 복원, PRO), T-Bar·H-Beam 플랜지(tf)·웨브(tw) 두께 반영 및 3D 용접부·가열 패턴 고도화, 국제 허용 변형 규격(EN 1090-2 Class 2 기본·AWS D1.1·IACS Rec. 47) 정비 및 구속 조건(현장 적용 기준) 표기 개선, 2·3단계 수랭·직후행 수랭 현장 배수 반영, 저장 이력 펼치기/닫기 버튼 및 Free/Pro 기능 구분·샘플 미리보기 제공.</li>
+        <li><b>v1.1:</b> 인터랙티브 3D 회전 뷰(인쇄 시 2D 자동 전환), 3단계 현장 보정 모드, 보/폐쇄단면 레버암(e) 입력, 토치 팁 기반 가열폭 자동 제안, 입력 검증·경고 시스템 추가.</li>
         <li><b>v1.0:</b> ISKorea 표준 UI 적용, 14개국 다국어 지원, 오프라인 PWA 및 A4 작업지시서 인쇄 기능 추가.</li>
+      </ul>
+      <h4>📌 9. 법적 고지 (Legal Notice)</h4>
+      <ul>
+        <li>1. 본 프로그램의 가열 교정 계산 로직은 AWS D1.1, DNV, EN 1090-2, IACS Rec. 47, FHWA 등 공학 원리와 문헌을 기반으로 설계된 현장 참고용입니다.<br>실제 작업 시 반드시 승인된 절차서와 책임 엔지니어 검토, 온도 계측(크레용/IR) 및 사후 비파괴검사(VT·MT/PT)를 거쳐야 하며, 계산 결과의 단순 적용으로 발생한 결과에 대해 개발자는 법적 책임을 지지 않습니다.</li>
+        <li>2. 본 프로그램의 Free 버전은 비상업적인(기본) 용도에 한해 무료로 제공되며, PRO 기능은 만료일 없는 라이선스(해당 메이저 버전 및 기기 수명 주기 내 제공)로 활성화됩니다.<br>단, 클라우드·호스팅 환경 변화에 따른 온라인 서비스 지속 의무는 면책됩니다.</li>
+        <li>3. 본 프로그램을 무단으로 수정, 복제, 역설계(디버깅)하거나 상업적으로 재배포하는 행위를 금지합니다.</li>
       </ul>
     `
   };

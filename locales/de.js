@@ -63,7 +63,7 @@
     optTrailing: "Nachlaufende Wasserkühlung",
     lblSpeed: "Brennergeschw. (mm/min)",
     lblDelay: "Verzögerung (min)",
-    hintTrailingNoMult: "※ Nur zur Dokumentation: v1.1 rechnet konservativ mit Kühlfaktor 1.0.",
+    hintTrailingNoMult: "※ Nur zur Dokumentation: Stufe 1 (Konservativ) fixiert den Kühlfaktor auf ×1.0; Stufe 2 (×1.30) und Stufe 3 (×1.40) nutzen Praxisfaktoren.",
     secResultTitle: "Echtzeit-Prognose",
     safeTemp: "✔️ Sichere Temp. (≤ 650°C)",
     warnTemp: "⚠️ [WARNUNG] Über 650°C!",

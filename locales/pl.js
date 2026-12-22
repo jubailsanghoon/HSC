@@ -63,7 +63,7 @@
     optTrailing: "Chłodzenie wodą podążającą",
     lblSpeed: "Prędkość palnika (mm/min)",
     lblDelay: "Opóźnienie (min)",
-    hintTrailingNoMult: "※ Tylko zapis poglądowy: v1.1 stosuje konserwatywny mnożnik chłodzenia 1.0.",
+    hintTrailingNoMult: "※ Tylko zapis poglądowy: Poziom 1 (Konserwatywny) ustala mnożnik chłodzenia na ×1.0; Poziom 2 (×1.30) i Poziom 3 (×1.40) stosują mnożniki terenowe.",
     secResultTitle: "Prognoza na żywo",
     safeTemp: "✔️ Bezpieczna temp. (≤ 650°C)",
     warnTemp: "⚠️ [UWAGA] Powyżej 650°C!",

@@ -50,7 +50,34 @@
     if (!modal || !bodyEl) return;
 
     if (titleEl) titleEl.textContent = dict.manualAndHelp || 'Manual';
-    bodyEl.innerHTML = `<div class="manual-content">${buildAccordionHtml(dict.manualHtml || '')}</div>`;
+    const closeLabel = (dict.closeModal || '닫기').replace(/^✕\s*/, '');
+    bodyEl.innerHTML = `
+      <div class="manual-content">
+        ${buildAccordionHtml(dict.manualHtml || '')}
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:14px; padding-top:10px; border-top:1px solid var(--border-light, #e2e8f0);">
+          <button type="button" id="hscManualTopBtn" aria-label="Scroll to top" style="width:36px; height:36px; border-radius:50%; padding:0; display:inline-flex; align-items:center; justify-content:center; background:var(--bg-card, #ffffff); color:var(--text-primary, #111827); border:1px solid var(--border-light, #e2e8f0); box-shadow:0 2px 8px rgba(15,23,42,0.12); cursor:pointer;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+          <button type="button" id="hscManualCloseBtn" style="padding:7px 16px; border-radius:8px; border:none; background:var(--brand-primary, #be123c); color:#fff; font-size:12.5px; font-weight:800; cursor:pointer;">${closeLabel}</button>
+        </div>
+      </div>
+    `;
+
+    const topBtn = document.getElementById('hscManualTopBtn');
+    if (topBtn) {
+      topBtn.addEventListener('click', () => {
+        let el = topBtn;
+        while (el) {
+          if (el.scrollTop > 0) {
+            if (typeof el.scrollTo === 'function') el.scrollTo({ top: 0, behavior: 'smooth' });
+            else el.scrollTop = 0;
+          }
+          el = el.parentElement;
+        }
+      });
+    }
+    const bottomClose = document.getElementById('hscManualCloseBtn');
+    if (bottomClose) {
+      bottomClose.addEventListener('click', closeManualModal);
+    }
 
     const accordions = Array.from(bodyEl.querySelectorAll('.manual-accordion'));
     accordions.forEach((acc) => {

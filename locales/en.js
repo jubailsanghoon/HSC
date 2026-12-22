@@ -8,7 +8,7 @@
     closeModal: "✕ Close",
     darkModeToggle: "Toggle Dark/Light Theme",
     offlineSupported: "Offline Ready",
-    proBadgeTitle: "HSC Pro v1.1",
+    proBadgeTitle: "HSC Pro v1.2",
 
     secProjectTitle: "Project & Member Info",
     secProjectBadge: "A4 Report Link",
@@ -98,7 +98,7 @@
     optTrailing: "Trailing Water Cooling",
     lblSpeed: "Torch Speed (mm/min)",
     lblDelay: "Cooling Delay (min)",
-    hintTrailingNoMult: "※ Reference record only: v1.1 uses a conservative 1.0 cooling factor.",
+    hintTrailingNoMult: "※ Reference record only: Tier 1 (Conservative) fixes the cooling factor at ×1.0; Tier 2 (×1.30) and Tier 3 (×1.40) apply field cooling multipliers.",
 
     secSketchTitle: "Visualization Schematic",
     secSketchBadge: "Live Sketch",
@@ -158,6 +158,16 @@
 
     btnSaveRecord: "💾 Save Result",
     btnLoadLast: "📂 Load Last",
+    btnShareQr: "📲 Share QR",
+    hintShareQr: "Share current inputs via QR code & link (PRO only)",
+    qrShareModalTitle: "📲 Share QR Code & Link",
+    qrShareModalHint: "Scanning this QR code or opening the link restores the exact inputs and 3D view on another device.<br>※ No data is stored on any server; the receiving device also needs Pro active.",
+    btnCopyShareUrl: "📋 Copy Link",
+    btnDownloadQrPng: "💾 Save QR PNG",
+    btnNativeShare: "📤 Share Now",
+    alertShareUrlCopied: "✅ Share link copied to clipboard.",
+    proSampleQrShareTitle: "🔒 Live QR Code Sharing (PRO Only)",
+    proSampleQrShareDesc: "Sharing your live inputs via QR code, link, or PNG image before printing is a PRO-only feature.<br>Above is a sample preview.",
     btnPrintA4: "🖨️ Print A4 Sheet",
     btnExportCSV: "📊 Export CSV",
     btnExportJSON: "📤 JSON Backup",
@@ -196,21 +206,21 @@
     alertFreeSaveLimit: "Free version saves up to {max} records. Upgrade to Pro for up to 300 records.",
     settings_title: "HSC Pro License · Plan & Activation",
     settings_banner_title: "HSC Pro License Activation",
-    settings_banner_desc: "Unlock all structure types, restraint levels, weld sides, and up to 300 saved records.",
+    settings_banner_desc: "Unlock all structure types, standard beam presets, 3D view, A4 work sheet & QR code, and up to 300 saved records.",
     settings_dev_id_lbl: "Your Device ID",
     btn_copy_dev_id: "📋 Copy ID",
     settings_dev_id_note: "Redeem codes are bound to your Device ID ({dev}).",
     settings_compare_title: "📌 Free vs Pro Comparison",
     settings_compare_free: "Free: Free Plate · Flange Cupping · Low/Med · Line · Air · 2D · 5 records",
-    settings_compare_pro: "Pro: All shapes · Beam presets · High · Vee/Spot · Water/Trailing · 3D · A4 · Logo · 300 records",
+    settings_compare_pro: "Pro: All shapes · Beam presets · High · Vee/Spot · Water/Trailing · 3D · A4 · QR · Logo · 300 records",
     pwaInstallGuideText: "📱 Open your browser menu (⋮ or Share) and select <b>Add to Home Screen</b> to launch offline like an app.",
     proBadgeOnly: "PRO ONLY · SAMPLE",
     btnUpgradePro: "Activate Pro",
     proSampleHighMsg: "High Restraint is a PRO-only feature. Showing sample preview (t=20, L=2000, δ₀=10 mm).",
     proSampleStructMsg: "This structure type is a PRO-only feature. Showing sample preview (t=20, L=2000, δ₀=10 mm).",
     proSample3dMsg: "3D View is a PRO-only feature. Showing sample H-Beam preview.",
-    proSamplePrintTitle: "🔒 A4 Work Sheet Print (PRO Only)",
-    proSamplePrintDesc: "Printing and PDF export with your real inputs are PRO-only features.<br>Above is a sample preview.",
+    proSamplePrintTitle: "🔒 A4 Work Sheet Print & QR Code (PRO Only)",
+    proSamplePrintDesc: "Printing/PDF export with your real inputs and field-scan QR code generation/restoration are PRO-only features.<br>Above is a sample preview.",
     proSampleBrandTitle: "🔒 Company Name / Logo (PRO Only)",
     proSampleBrandDesc: "Customizing the company name and logo on report headers is a PRO-only feature.<br>Above is a sample preview.",
     proSampleCalcDesc: "This option is a PRO-only feature. Free version shows sample values only; activate Pro for unlimited real calculations.",
@@ -218,6 +228,10 @@
     btnCollapse: "▲ Collapse",
     lblBeamPreset: "Standard Beam Presets (KS · JIS · ASTM)",
     optBeamPresetNone: "-- Select Standard Section (Auto tf · tw · B · e) --",
+    hintBeamPreset: "※ PRO only: Selecting a standard section auto-fills flange (tf), web (tw), width (B), and neutral-axis distance (e).<br>Free shows section dimensions and sample calculations only.",
+    hintCalcMode: "Tier 1 follows code-safe defaults (cooling ×1.0);<br>Tiers 2–3 apply field-practice & cooling multipliers.",
+    hintPrintQr: "Print A4 work sheet with offline QR code for field condition & 3D restoration (PRO only)",
+    proSampleQrMsg: "Scanning and restoring conditions via A4 work-sheet QR code is a PRO-only feature.<br>Activate Pro to automatically restore inputs and 3D view from the QR code.",
     proSampleBeamPresetDesc: "Auto-filling KS/JIS/ASTM standard sections (H-Beam · T-Bar) is a PRO-only feature. Free version shows section dimensions and sample calculations only.",
     lblPrintQrHint: "QR · 3D/Specs",
     step1_title: "Step 1: Request Code via Email",
@@ -301,7 +315,8 @@
         • <code>c</code> (Restraint Factor, 0~1): Recommended empirically by shape, interpolated thickness (10~15mm, 30~35mm), and field-practice restraint condition multipliers (×1.00 / 1.20 / 1.45).<br>
         • <code>α = 1.2 × 10⁻⁵ /°C</code>, <code>ΔT = T_target - 20°C</code>, <code>W</code>: Heating width (mm). (Spot heating applies empirical 0.85/0.65 factors)</li>
         <li><b>2. Angular Distortion &amp; Vertical Correction (Δδ)</b>: <code>θ = ΔL / e</code>, <code>Δδ = θ × [D(L - D) / L]</code><br>
-        • Plates use <code>e = t</code>; beam/closed sections (<code>T-Bar · H-Beam · Box · Tubular</code>) require lever arm <code>e ≥ t</code>; Vee heating uses <code>θ = ΔL / d_vee</code>.</li>
+        • Plates use <code>e = t</code>; beam/closed sections (<code>T-Bar · H-Beam · Box · Tubular</code>) require lever arm <code>e ≥ t</code>; Vee heating uses <code>θ = ΔL / d_vee</code>.<br>
+        • <code>T-Bar · H-Beam</code> include flange (<code>tf</code>) and web (<code>tw</code>) thickness stiffness correction (<code>webFactor</code>), and standard presets auto-compute the asymmetric <code>T-Bar</code> neutral-axis distance (<code>e</code>).</li>
         <li><b>3. Cooling Rules</b>: Tier 1 (Conservative) applies no cooling multiplier (fixed ×1.0), while Tier 2 Standard (water ×1.15 · trailing ×1.30) and Tier 3 Aggressive (water ×1.20 · trailing ×1.40) apply field cooling multipliers. Apply water cooling only below <b>315°C (600°F)</b>; confirm governing standards before using trailing water.</li>
         <li><b>4. Allowable Standards &amp; Temp Monitoring</b>: Allowable distortion follows the selected standard (EN 1090-2 / AWS D1.1 / IACS Rec. 47) or project spec. Color/blue-heat guides are for reference only; verify temperatures using crayons or IR.</li>
         <li><b>5. FHWA Reference (FHWA-IF-99-004 · Avent &amp; Mukai)</b>: For Vee heating, basic plate plastic rotation per cycle is modeled as <code>φ_b = 0.0147 × sin(ψ/3)</code> (<code>ψ</code>: vee angle) with jacking restraint factor <code>F_l = 0.6 + 2(M_j/M_p)</code>; displayed as a reference comparison in Vee mode.</li>
@@ -314,30 +329,41 @@
       <ul>
         <li><b>Max Target Temp:</b> Carbon steel ≤ <b>650°C (1200°F)</b>, TMCP ≤ <b>600°C</b>, Q&amp;T ≤ <b>590°C</b> (verify exact clause per governing edition).</li>
         <li><b>Cooling Limit (315°C):</b> Accelerated cooling (water mist, wet rags, forced air) is allowed ONLY after steel cools <b>below 315°C (600°F)</b>.</li>
+        <li><b>Tolerance Standards:</b> Evaluate pass/fail using international standards — <b>EN 1090-2 Class 2 (default)</b>, Class 1, AWS D1.1, IACS Rec. 47, or custom input.</li>
         <li><b>Procedure &amp; Inspection:</b> Follow qualified procedures, verify temperature via crayons/IR, and inspect VT/MT/PT after straightening.</li>
       </ul>
       <h4>📌 2. Calculation Formulas</h4>
       <ul>
         <li><b>Linear Shrinkage (ΔL):</b> <code>ΔL = c × α × ΔT × W</code> (c clamped to 0–1; restraint condition multipliers follow field practice)</li>
         <li><b>Vertical Correction (Δδ):</b> <code>Δδ = (ΔL / e) × [D(L-D) / L]</code> (<code>e = t</code> for plates, <code>e = leverArm</code> for beams/closed sections, <code>d_vee</code> for Vee heating)</li>
+        <li><b>Section Stiffness (tf · tw):</b> <code>T-Bar · H-Beam</code> apply flange (<code>tf</code>) and web (<code>tw</code>) thickness stiffness correction.</li>
         <li><b>Over-correction:</b> Triggered when residual deflection exits the <code>±allowable</code> band.</li>
       </ul>
-      <h4>📌 3. Water Cooling &amp; Trailing Water</h4>
+      <h4>📌 3. 3-Tier Calculation Modes &amp; Cooling Multipliers</h4>
       <ul>
-        <li><b>Water Cooling:</b> Apply only below <b>315°C (600°F)</b>; Tier 1 (Conservative) uses ×1.0, while Tier 2 Standard (×1.15) and Tier 3 Aggressive (×1.20) apply field cooling multipliers.</li>
+        <li><b>3-Tier Modes:</b> Choose between <b>Tier 1 Conservative (×1.0 · cooling ×1.0)</b> for formal inspection, <b>Tier 2 Standard (×2.8)</b>, and <b>Tier 3 Aggressive (×4.2)</b> field-calibrated modes.</li>
+        <li><b>Water Cooling:</b> Apply only below <b>315°C (600°F)</b>; Tier 1 uses ×1.0, Tier 2 ×1.15, and Tier 3 ×1.20.</li>
         <li><b>Trailing Water:</b> May conflict with below-315°C water cooling practice; verify governing standard and procedure qualification beforehand (Tier 1 ×1.0, Tier 2 ×1.30, Tier 3 ×1.40).</li>
       </ul>
-      <h4>📌 4. T-Bar · H-Beam Sections &amp; Flange Cupping</h4>
+      <h4>📌 4. Standard Beam Presets (PRO) &amp; Flange Cupping</h4>
       <ul>
-        <li><b>Beam Straightening (T-Bar · H-Beam):</b> Enter flange thickness (<code>tf</code>), web thickness (<code>tw</code>), and neutral-axis distance (<code>e</code>) to reflect section stiffness and lever arm in the correction calculation.</li>
+        <li><b>KS · JIS · ASTM Presets (PRO):</b> Choose from 24 standard H-Beam, W-Shape, and T-Bar profiles to auto-fill <code>tf · tw · B · e</code>, including automatic neutral-axis calculation for asymmetric T-Bars.</li>
+        <li><b>Manual Beam Input:</b> Enter flange thickness (<code>tf</code>), web thickness (<code>tw</code>), and neutral-axis distance (<code>e</code>) to reflect section stiffness and lever arm.</li>
         <li><b>Flange Cupping:</b> Apply single-sided longitudinal line heating along the <b>outer flange centerline</b> opposite the web. Select <b>Flange Cupping</b>, enter <code>L = Bf</code>, <code>D = Bf / 2</code>, and <code>t = tf</code>.</li>
       </ul>
-      <h4>📌 5. Calculation Modes &amp; Interactive 3D View</h4>
+      <h4>📌 5. Interactive 3D View · A4 Sheet &amp; QR Code (PRO)</h4>
       <ul>
-        <li><b>3-Tier Modes:</b> Choose between <b>Conservative (×1.0)</b> for formal inspection, <b>Standard (×2.8)</b>, and <b>Aggressive (×4.2)</b> field-calibrated modes.</li>
-        <li><b>3D View &amp; A4 Print:</b> Toggle 3D orbit/zoom and 2D dimensioned sketch anytime; A4 printing automatically switches to the 2D dimensioned view.</li>
+        <li><b>3D View &amp; A4 Print:</b> Toggle 3D orbit/zoom/reset and 2D dimensioned sketch anytime; A4 printing automatically switches to the 2D dimensioned view.</li>
+        <li><b>A4 Work-Sheet QR Code (PRO):</b> An offline QR code is embedded at the top-right of printed sheets.<br>Scanning it on a field device immediately restores the inputs and 3D view (Free displays a sample QR and Pro prompt).</li>
+        <li><b>Live QR Sharing (PRO):</b> Use the bottom <b>[Share QR]</b> button before printing to open the QR popup, copy the share link, save a PNG image, or share directly on mobile.</li>
+        <li><b>History Management:</b> Use the <b>Expand/Collapse</b> button on saved history, plus search and CSV/JSON backup &amp; restore.</li>
       </ul>
-      <h4>📌 6. References</h4>
+      <h4>📌 6. Free vs Pro Overview</h4>
+      <ul>
+        <li><b>Free:</b> Free Plate &amp; Flange Cupping, Low/Med restraint, Line heating, Air cooling, 2D sketch, up to 5 saved records (sample previews for Pro features).</li>
+        <li><b>Pro:</b> All 9 shapes, KS/JIS/ASTM beam presets, High restraint, Vee/Spot heating, Water/Trailing cooling, interactive 3D view, A4 print &amp; QR code restoration, company name/logo, up to 300 records.</li>
+      </ul>
+      <h4>📌 7. References</h4>
       <ul>
         <li><b>AWS D1.1 / D1.1M:</b> Structural Welding Code — Steel (verify exact clauses per edition)</li>
         <li><b>Stewart, J. P.:</b> <i>Flame Straightening Technology</i>, LaSalle, QUE, 1981</li>
@@ -347,10 +373,17 @@
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> Structural steel fabrication tolerances and thermal guidelines</li>
       </ul>
-      <h4>📌 7. Version History</h4>
+      <h4>📌 8. Version History</h4>
       <ul>
-        <li><b>v1.1:</b> Interactive 3D orbit view (auto-2D for A4 printing), 3-tier field calibration modes, T-Bar/H-Beam flange (tf) &amp; web (tw) thickness and lever arm (e) inputs, torch-tip heat width suggestion, and input validation/warnings.</li>
+        <li><b>v1.2:</b> KS/JIS/ASTM standard beam presets (H-Beam·T-Bar, PRO), A4 work-sheet offline QR code &amp; bottom [Share QR] live link/PNG/mobile sharing with 3D view restoration (PRO), T-Bar/H-Beam flange (tf) &amp; web (tw) stiffness and upgraded 3D weld/heating visuals, EN 1090-2 Class 2 default international tolerance standards &amp; field-practice restraint labels, Tier 2/3 water &amp; trailing cooling multipliers, history expand/collapse button, and Free/Pro feature gating with sample previews.</li>
+        <li><b>v1.1:</b> Interactive 3D orbit view (auto-2D for A4 printing), 3-tier field calibration modes, lever arm (e) input for beam/closed sections, torch-tip heat width suggestion, and input validation/warnings.</li>
         <li><b>v1.0:</b> Unified ISKorea standard UI, 14-language support, offline PWA, and A4 work sheet printing.</li>
+      </ul>
+      <h4>📌 9. Legal Notice</h4>
+      <ul>
+        <li>1. Heat straightening calculations are designed for field reference based on engineering principles and literature including AWS D1.1, DNV, EN 1090-2, IACS Rec. 47, and FHWA.<br>Actual work must follow an approved procedure, responsible engineer review, temperature monitoring (crayon/IR), and post-work NDT (VT·MT/PT); the developer assumes no legal liability for outcomes arising from direct reliance on calculated results.</li>
+        <li>2. The Free version is provided at no charge for basic non-commercial use, while PRO features are activated with a non-expiring license (provided within the current major version and device lifecycle).<br>Obligations to maintain continuous online services despite cloud or hosting environment changes are disclaimed.</li>
+        <li>3. Unauthorized modification, copying, reverse engineering (debugging), or commercial redistribution of this program is prohibited.</li>
       </ul>
     `
   };
