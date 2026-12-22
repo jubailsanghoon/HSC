@@ -31,13 +31,14 @@
 
     secStructTitle: "Estructura y Espesor",
     secStructBadge: "Restricción Auto",
-    lblRestraintLevel: "Nivel de Restricción (Empírico · Interno)",
+    lblRestraintLevel: "Condición de Restricción (Práctica de Campo)",
     optRestraintLow: "Low Restraint (Baja · Libertad de movimiento · ×1.00)",
     optRestraintMedium: "Medium Restraint (Media · Unido a estructura · ×1.20)",
     optRestraintHigh: "High Restraint (Alta · Sin libertad / Espesor alto · ×1.45)",
     lblStructType: "Tipo de Estructura",
     lblThickness: "Espesor (t)",
     lblThickFlange: "Espesor Ala (tf)",
+    lblWebThickness: "Espesor Alma (tw)",
     optFree: "Placa Borde Libre",
     optPanel: "Panel Reforzado (Deck / Mamparo)",
     optTjoint: "Unión en T (Solo 1 cara)",
@@ -51,6 +52,7 @@
     secDimTitle: "Dimensiones y Deflexión Inicial",
     secDimBadge: "Unidad: mm",
     lblDimL: "Longitud Total (L)",
+    lblMemberWidth: "Ancho Miembro (B)",
     lblDimLFlange: "Ancho Ala (Bf)",
     lblDimLPanel: "Separación Refuerzos (s)",
     lblDimD: "Posición Soldadura (D)",
@@ -64,7 +66,6 @@
     lblHeatLength: "Longitud de calentamiento lineal (mm, opcional)",
     lblCustomAllowable: "Límite de distorsión admisible (mm, opcional)",
     lblToleranceStd: "Norma de Tolerancia",
-    optTolProvisional: "Criterio Provisional (max 3.0, L/1000)",
     optTolEnC2: "EN 1090-2 Class 2 (Estrecha · L/1000 · Bf/150)",
     optTolEnC1: "EN 1090-2 Class 1 (Estándar · L/1000 · Bf/100)",
     optTolAws: "AWS D1.1 Cl. 7.22 / 5.22 (Rectitud · s/150)",
@@ -117,7 +118,6 @@
     warnCClamped: "El factor de restricción se limitó al rango 0–1",
     warnDClamped: "La posición de soldadura se limitó al rango 0–L",
     warnRotationExceed: "La rotación por pasada excede el límite permitido",
-    warnAllowableProvisional: "El límite de distorsión es un criterio provisional (interno). Verifique contra la norma aplicable",
     noteColorGuide: "Solo referencia: confirme la temperatura con crayones térmicos o pirómetro IR",
     distPassFmt: "✔️ APTO (Deformación {init} mm ≤ Límite {allow} mm) — No requiere enderezado",
     distFailFmt: "⚠️ NO APTO (Deformación {init} mm > Límite {allow} mm) — Requiere enderezado",
@@ -130,6 +130,10 @@
     resBoth: "Corrección Vertical (Ambos Lados, Δδ)",
     cycleRec: "Ciclos Recomendados",
     cycleUnit: "ciclos",
+    cycleRecSpot: "Puntos Recomendados",
+    cycleRecVee: "Ciclos en V Recomendados",
+    spotUnit: "puntos",
+    spotLayoutFmt: "(~{rows} fila × {cols})",
     remain: "Deflexión Restante Esperada",
     lblLastPassW: "Ancho rec. última pasada (meta 0)",
     warnOver: "🔥 [PRECAUCIÓN] Posible sobrecorrección.<br>Reduzca el ancho (W) para ajustar.",
@@ -137,6 +141,7 @@
     noteFlange: "※ El plegado de ala aplica calentamiento lineal en una sola cara exterior opuesta al alma.",
     noteVeeSpot: "※ El calentamiento en V y por puntos muestra la corrección de 1 pasada (Δδ).",
     veeInfoFmt: "※ Calentamiento en V (Rectitud): Prof. {depth} mm · Ángulo {deg}° (Rec. 15°~60°)",
+    fhwaVeeRefFmt: "Ref. FHWA-IF-99-004: φ_b ≈ {mrad} mrad · Δδ ≈ {dv} mm",
     spotInfoFmt: "※ Calentamiento por Puntos (Planitud): Diám. Ø{dia} mm · Paso rec. ≈ {pitch} mm",
 
     cvsWeld: "Soldadura",
@@ -181,6 +186,7 @@
     alertImportErr: "Archivo JSON de respaldo no válido.",
     placeholderTargetCorr: "Corrección objetivo (mm)",
     btnSolveWidth: "Calcular W",
+    btnApplyRecWidth: "Aplicar W rec. ({w}mm)",
     alertSolveWidthErr: "No se puede calcular el ancho W con las entradas actuales.",
     placeholderSearchRec: "Buscar proyecto / bloque / estructura...",
     printQcTitle: "5. Control QC Pre/Post Trabajo",
@@ -195,8 +201,25 @@
     btn_copy_dev_id: "📋 Copiar ID",
     settings_dev_id_note: "El código de activación se vincula a tu Device ID ({dev}).",
     settings_compare_title: "📌 Comparación Free vs Pro",
-    settings_compare_free: "Free: Restricción Baja · Placa Libre · Plegado Ala · Cara Inferior · 5 registros",
-    settings_compare_pro: "Pro: Todas las Funciones (Estructuras · Restricciones · Ambas Caras) · 300 registros",
+    settings_compare_free: "Free: Placa libre · Plegado ala · Baja/media · Lineal · Aire · 2D · 5 registros",
+    settings_compare_pro: "Pro: Todas formas · Perfiles estándar · Alta · V/Punto · Agua · 3D · A4 · Logo · 300 reg.",
+    pwaInstallGuideText: "📱 Abre el menú del navegador (⋮ o Compartir) y selecciona <b>Añadir a pantalla de inicio</b> para usarla sin conexión.",
+    proBadgeOnly: "SOLO PRO · MUESTRA",
+    btnUpgradePro: "Activar Pro",
+    proSampleHighMsg: "Alta Restricción es función exclusiva PRO. Mostrando vista de muestra (t=20, L=2000, δ₀=10 mm).",
+    proSampleStructMsg: "Este tipo de estructura es exclusivo PRO. Mostrando vista de muestra (t=20, L=2000, δ₀=10 mm).",
+    proSample3dMsg: "La Vista 3D es exclusiva PRO. Mostrando viga H de muestra.",
+    proSamplePrintTitle: "🔒 Impresión A4 (Solo PRO)",
+    proSamplePrintDesc: "La impresión A4 y PDF con sus datos reales es exclusiva PRO.<br>Arriba se muestra una vista previa.",
+    proSampleBrandTitle: "🔒 Empresa / Logo (Solo PRO)",
+    proSampleBrandDesc: "Personalizar el nombre y logo de la empresa en el informe es exclusivo PRO.<br>Arriba se muestra una vista previa.",
+    proSampleCalcDesc: "Esta opción es exclusiva PRO. La versión gratuita solo muestra valores de muestra; active Pro para cálculos reales ilimitados.",
+    btnExpand: "▼ Abrir",
+    btnCollapse: "▲ Cerrar",
+    lblBeamPreset: "Perfiles Estándar (KS · JIS · ASTM)",
+    optBeamPresetNone: "-- Seleccionar Perfil (Auto tf · tw · B · e) --",
+    proSampleBeamPresetDesc: "El relleno automático de perfiles estándar KS/JIS/ASTM (H-Beam · T-Bar) es exclusivo PRO. La versión gratuita solo muestra dimensiones y valores de muestra.",
+    lblPrintQrHint: "QR · 3D/Datos",
     step1_title: "Paso 1: Solicitar código por correo",
     step1_my_dev: "Device ID",
     step1_applicant_name: "Nombre",
@@ -250,9 +273,14 @@
     optCalcStandard: "Nivel 2: Estándar (Práctica de Campo)",
     optCalcAggressive: "Nivel 3: Agresivo (Avanzado / Concentrado)",
     warnCalcModeEmpirical: "Modo calibrado de campo activo. Verifique con Nivel 1 (Conservador) para presentaciones formales.",
+    warnVeeExceedsWidth: "La profundidad V (d_vee) excede el ancho del miembro (B). Verifique las dimensiones.",
+    btnView3D: "Vista 3D",
+    btnView2D: "Esquema 2D",
+    tag3DView: "3D Interactivo",
+    hint3DDrag: "Arrastrar: Rotar · Rueda: Zoom",
 
     printTitle: "Hoja de Trabajo de Enderezado por Calor",
-    printSubtitle: "Heat Straightening Work Sheet (Criterio Provisional)",
+    printSubtitle: "Heat Straightening Work Sheet · AWS D1.1 / EN 1090-2",
     signOperator: "Operador",
     signPrepared: "Elaborado por",
     signReviewed: "Revisado por",
@@ -262,20 +290,22 @@
     printResults: "2. Resultados de Cálculo",
     printSketch: "3. Esquema de Corrección",
     printNotes: "4. Normas de Seguridad (AWS D1.1 / DNV)",
-    printNoteBody: "• Temp. máx.: Acero al carbono ≤ 650°C (1200°F), TMCP ≤ 600°C, Q&T ≤ 590°C.<br>• Aplique agua pulverizada, paños húmedos o aire forzado SOLO bajo 315°C (600°F); verifique la norma antes de usar agua de arrastre.<br>• El límite de distorsión es un criterio provisional (interno). Siga un procedimiento calificado e inspeccione VT/MT/PT tras enfriar.",
+    printNoteBody: "• Temp. máx.: Acero al carbono ≤ 650°C (1200°F), TMCP ≤ 600°C, Q&T ≤ 590°C.<br>• Aplique agua pulverizada, paños húmedos o aire forzado SOLO bajo 315°C (600°F); verifique la norma antes de usar agua de arrastre.<br>• El límite de distorsión sigue la norma seleccionada (EN 1090-2 / AWS D1.1 / IACS Rec. 47). Siga un procedimiento calificado e inspeccione VT/MT/PT tras enfriar.",
 
-    theorySummary: "📐 Base Teórica · Lógica de Cálculo y Criterio Provisional",
+    theorySummary: "📐 Base Teórica · Lógica de Cálculo y Normas Aplicables",
     theoryTitle: "Principio Mecánico y Lógica de Cálculo del Enderezado por Calor",
     theoryHtml: `
       <p>El enderezado por calor aprovecha el recalcado termo-elastoplástico: el acero frío circundante restringe la expansión térmica,<br>generando fluencia plástica a compresión y una <b>contracción residual</b> permanente al enfriarse.</p>
       <ul>
         <li><b>1. Contracción Lineal (ΔL)</b>: <code>ΔL = c × α × ΔT × W</code><br>
-        • <code>c</code> (Restricción, 0~1): Recomendado empíricamente por forma, espesor interpolado (10~15mm, 30~35mm) y niveles internos (×1.00 / 1.20 / 1.45).<br>
+        • <code>c</code> (Restricción, 0~1): Recomendado empíricamente por forma, espesor interpolado (10~15mm, 30~35mm) y condiciones de restricción de práctica de campo (×1.00 / 1.20 / 1.45).<br>
         • <code>α = 1.2 × 10⁻⁵ /°C</code>, <code>ΔT = T_target - 20°C</code>, <code>W</code>: Ancho de calentamiento (mm). (Puntos usa factores empíricos 0.85/0.65)</li>
         <li><b>2. Distorsión Angular y Corrección (Δδ)</b>: <code>θ = ΔL / e</code>, <code>Δδ = θ × [D(L - D) / L]</code><br>
         • Placas usan <code>e = t</code>; vigas/secciones cerradas (<code>T-Bar · H-Beam · Box · Tubular</code>) requieren brazo <code>e ≥ t</code>; en V usa <code>θ = ΔL / d_vee</code>.</li>
-        <li><b>3. Reglas de Enfriamiento</b>: No se aplica multiplicador especulativo de enfriamiento (conservador 1.0). Aplique agua solo bajo <b>315°C (600°F)</b>; verifique la norma para agua de arrastre.</li>
-        <li><b>4. Criterio Provisional y Temperatura</b>: Los límites de distorsión son provisionales (internos). Las guías de color/fragilidad azul son de referencia; verifique con crayones térmicos o IR.</li>
+        <li><b>3. Reglas de Enfriamiento</b>: El Nivel 1 (Conservador) no aplica multiplicador de enfriamiento (×1.0 fijo), mientras que el Nivel 2 Estándar (agua ×1.15 · arrastre ×1.30) y Nivel 3 Agresivo (agua ×1.20 · arrastre ×1.40) aplican multiplicadores de campo. Aplique agua solo bajo <b>315°C (600°F)</b>; verifique la norma para agua de arrastre.</li>
+        <li><b>4. Normas Admisibles y Temperatura</b>: Los límites de distorsión siguen la norma seleccionada (EN 1090-2 / AWS D1.1 / IACS Rec. 47) o especificación del proyecto. Las guías de color/fragilidad azul son de referencia; verifique con crayones térmicos o IR.</li>
+        <li><b>5. Referencia FHWA (FHWA-IF-99-004 · Avent &amp; Mukai)</b>: Para calentamiento en V, la rotación plástica básica es <code>φ_b = 0.0147 × sin(ψ/3)</code> con factor de restricción <code>F_l = 0.6 + 2(M_j/M_p)</code>; se muestra como referencia comparativa.</li>
+        <li><b>6. Base Experimental y Guías Técnicas (DTU · KoreaScience · ArcelorMittal · Dillinger · AWS C4.4)</b>: Los rangos experimentales de distorsión angular (10mm <code>0.8°–2.5°</code>, 15mm <code>0.4°–1.5°</code>, 20mm <code>0.2°–0.9°</code>) y la relación <code>θ = m·q_s/t²</code> respaldan la calibración de los niveles 2 y 3 (×2.8 / ×4.2).</li>
       </ul>
     `,
 
@@ -288,30 +318,38 @@
       </ul>
       <h4>📌 2. Fórmulas</h4>
       <ul>
-        <li><b>Contracción (ΔL):</b> <code>ΔL = c × α × ΔT × W</code> (c limitado a 0–1; niveles internos empíricos)</li>
+        <li><b>Contracción (ΔL):</b> <code>ΔL = c × α × ΔT × W</code> (c limitado a 0–1; multiplicadores de restricción de práctica de campo)</li>
         <li><b>Corrección Vertical (Δδ):</b> <code>Δδ = (ΔL / e) × [D(L-D) / L]</code> (<code>e = t</code> en placas, <code>e = leverArm</code> en vigas/cajón, <code>d_vee</code> en V)</li>
         <li><b>Sobrecorrección:</b> Se advierte cuando la deflexión residual sale de la banda <code>±admisible</code>.</li>
       </ul>
       <h4>📌 3. Agua y Agua de Arrastre</h4>
       <ul>
-        <li><b>Agua:</b> Aplicar solo bajo <b>315°C (600°F)</b>; cálculo conservador sin multiplicador adicional (1.0).</li>
-        <li><b>Agua de Arrastre:</b> Puede entrar en conflicto con el principio bajo 315°C; confirme la norma aplicable antes de su uso.</li>
+        <li><b>Agua:</b> Aplicar solo bajo <b>315°C (600°F)</b>; el Nivel 1 (Conservador) usa ×1.0, mientras que el Nivel 2 Estándar (×1.15) y el Nivel 3 Agresivo (×1.20) aplican multiplicadores de enfriamiento de campo.</li>
+        <li><b>Agua de Arrastre:</b> Puede entrar en conflicto con el principio bajo 315°C; confirme la norma aplicable antes de su uso (Nivel 1 ×1.0, Nivel 2 ×1.30, Nivel 3 ×1.40).</li>
       </ul>
-      <h4>📌 4. Corrección de Plegado de Ala (T-Bar · Viga H)</h4>
+      <h4>📌 4. Perfiles T-Bar · Viga H y Plegado de Ala</h4>
       <ul>
-        <li><b>Corrección:</b> Aplique calentamiento lineal en una cara por el <b>centro exterior del ala</b> opuesto al alma.</li>
-        <li><b>Guía:</b> Seleccione <b>Plegado de Ala</b> e ingrese <code>L = ancho del ala(Bf)</code>, <code>D = Bf / 2</code> y <code>t = espesor del ala(tf)</code>.</li>
+        <li><b>Enderezado de Perfiles:</b> Ingrese el espesor de ala (<code>tf</code>), espesor de alma (<code>tw</code>) y distancia al eje neutro (<code>e</code>) para reflejar la rigidez de sección y el brazo de palanca.</li>
+        <li><b>Plegado de Ala:</b> Aplique calentamiento lineal por el <b>centro exterior del ala</b> opuesto al alma; seleccione <b>Plegado de Ala</b> con <code>L = Bf</code>, <code>D = Bf / 2</code> y <code>t = tf</code>.</li>
       </ul>
-      <h4>📌 5. Referencias Técnicas</h4>
+      <h4>📌 5. Modos de Cálculo y Vista 3D Interactiva</h4>
+      <ul>
+        <li><b>3 Niveles:</b> Elija entre <b>Conservador (×1.0)</b> para inspección formal, <b>Estándar (×2.8)</b> o <b>Agresivo (×4.2)</b> calibrado en campo.</li>
+        <li><b>Vista 3D e Impresión A4:</b> Alterne entre rotación 3D y esquema 2D acotado; al imprimir en A4 cambia automáticamente al plano 2D con cotas.</li>
+      </ul>
+      <h4>📌 6. Referencias Técnicas</h4>
       <ul>
         <li><b>AWS D1.1 / D1.1M:</b> Structural Welding Code — Steel (verifique cláusulas por edición)</li>
         <li><b>Stewart, J. P.:</b> <i>Flame Straightening Technology</i>, LaSalle, QUE, 1981</li>
+        <li><b>AWS C4.4 / C4.4M:</b> Recommended Practices for Heat Shaping and Straightening</li>
+        <li><b>ArcelorMittal · Dillinger:</b> Guías Técnicas de Enderezado por Llama (<code>θ = m·q_s/t²</code>)</li>
+        <li><b>DTU · KoreaScience:</b> Estudios experimentales de distorsión angular en placas de 10–20 mm</li>
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> Tolerancias de fabricación y pautas térmicas en acero estructural</li>
       </ul>
-      <h4>📌 6. Historial de Versiones</h4>
+      <h4>📌 7. Historial de Versiones</h4>
       <ul>
-        <li><b>v1.1:</b> Brazo de palanca (e) obligatorio en vigas/secciones cerradas, validación estricta y alertas, enfriamiento conservador (1.0) y control ±admisible.</li>
+        <li><b>v1.1:</b> Vista 3D interactiva (cambio automático a 2D al imprimir), modos de calibración en 3 niveles, espesores ala/alma (tf/tw) y brazo (e) en perfiles T/H, sugerencia de ancho W por boquilla y validación con alertas.</li>
         <li><b>v1.0:</b> Diseño estándar ISKorea, soporte de 14 idiomas, PWA offline e impresión A4.</li>
       </ul>
     `

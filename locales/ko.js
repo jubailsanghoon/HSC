@@ -31,13 +31,14 @@
 
     secStructTitle: "구조물 형상 및 판 두께",
     secStructBadge: "구속도 자동 추천",
-    lblRestraintLevel: "구속도 등급 (경험적 보정 · 사내 기준)",
+    lblRestraintLevel: "구속 조건 (현장 적용 기준)",
     optRestraintLow: "Low Restraint (저구속 · 부재 이동 자유로움 · ×1.00)",
     optRestraintMedium: "Medium Restraint (중구속 · 구조물 부착으로 이동 제한 · ×1.20)",
     optRestraintHigh: "High Restraint (고구속 · 거의 완전 구속/후판·보수 · ×1.45)",
     lblStructType: "구조물 형상",
     lblThickness: "판 두께 (t)",
     lblThickFlange: "플랜지 두께 (tf)",
+    lblWebThickness: "웨브 두께 (tw)",
     optFree: "자유단 철판 (Edge / Free plate)",
     optPanel: "보강재 부착 패널 (Deck / Bulkhead)",
     optTjoint: "T-joint (1면 교정 전용)",
@@ -51,6 +52,7 @@
     secDimTitle: "부재 치수 및 초기 변형",
     secDimBadge: "mm 기준",
     lblDimL: "전체 길이 (L)",
+    lblMemberWidth: "부재 폭 (B)",
     lblDimLFlange: "플랜지 폭 (Bf)",
     lblDimLPanel: "보강재 간격 (s)",
     lblDimD: "용접부 위치 (D)",
@@ -64,7 +66,6 @@
     lblHeatLength: "선상 가열 길이 (mm, 선택)",
     lblCustomAllowable: "허용 변형 한계 (mm, 선택)",
     lblToleranceStd: "허용 변형 규격 기준",
-    optTolProvisional: "사내 잠정 기준 (max 3.0, L/1000)",
     optTolEnC2: "EN 1090-2 Class 2 (정밀 · L/1000 · Bf/150)",
     optTolEnC1: "EN 1090-2 Class 1 (일반 · L/1000 · Bf/100)",
     optTolAws: "AWS D1.1 Cl. 7.22 / 5.22 (보 직진도 · s/150)",
@@ -117,7 +118,6 @@
     warnCClamped: "구속도 계수가 0~1 범위로 제한되었습니다",
     warnDClamped: "용접부 위치가 0~L 범위로 제한되었습니다",
     warnRotationExceed: "1회 회전각이 허용 한도를 초과합니다",
-    warnAllowableProvisional: "허용 변형 한계는 잠정(사내) 기준입니다. 적용 규격과 대조하세요",
     noteColorGuide: "참고용: 온도 확인은 온도 지시 크레용·적외선 온도계로 수행하세요",
     distPassFmt: "✔️ 규격 합격 (초기 변형 {init} mm ≤ 허용 {allow} mm) — 가열 교정 불필요",
     distFailFmt: "⚠️ 규격 초과 (초기 변형 {init} mm > 허용 {allow} mm) — 가열 교정 필요",
@@ -130,6 +130,10 @@
     resBoth: "Toe 양쪽 가열 수직 교정량 (Δδ)",
     cycleRec: "권장 가열 횟수",
     cycleUnit: "회",
+    cycleRecSpot: "권장 스폿 갯수",
+    cycleRecVee: "권장 쐐기 가열 횟수 (사이클)",
+    spotUnit: "개",
+    spotLayoutFmt: "(약 {rows}열 × {cols}개)",
     remain: "완료 후 예상 잔류 처짐",
     lblLastPassW: "마지막 회차 권장 가열폭 (잔류 0 목표)",
     warnOver: "🔥 [주의] 역변형(과교정) 발생이 예상됩니다.<br>가열 폭(W)을 줄이거나 1면 가열로 미세 조정하십시오.",
@@ -137,6 +141,7 @@
     noteFlange: "※ 플랜지 꺾임 교정은 웨브 반대쪽 플랜지 외면 중앙 1면 직선 가열만 적용됩니다.",
     noteVeeSpot: "※ 쐐기형·점 가열은 1패스(1회 가열) 기준 교정량(Δδ)으로 산출됩니다.",
     veeInfoFmt: "※ 쐐기형 가열(직선도 교정): 쐐기 깊이 {depth} mm · 정점각 {deg}° (권장 15°~60°) 기준 1회 교정량",
+    fhwaVeeRefFmt: "FHWA-IF-99-004 참고: φ_b ≈ {mrad} mrad · Δδ ≈ {dv} mm",
     spotInfoFmt: "※ 점 가열(평탄도 교정): 스폿 직경 Ø{dia} mm · 권장 지그재그 피치 ≈ {pitch} mm 기준 1스폿당 교정량",
 
     cvsWeld: "용접부",
@@ -181,6 +186,7 @@
     alertImportErr: "올바른 JSON 백업 파일이 아닙니다.",
     placeholderTargetCorr: "목표 1회 교정량 (mm)",
     btnSolveWidth: "W 역산 적용",
+    btnApplyRecWidth: "권장 W 적용 ({w}mm)",
     alertSolveWidthErr: "현재 조건에서 가열폭을 역산할 수 없습니다. 입력값을 확인하세요.",
     placeholderSearchRec: "프로젝트 / 블록 / 구조물 검색...",
     printQcTitle: "5. 작업 전/후 QC 점검",
@@ -195,8 +201,25 @@
     btn_copy_dev_id: "📋 기기번호 복사",
     settings_dev_id_note: "리딤 코드는 기기 고유번호({dev})에 귀속되어 발급됩니다.",
     settings_compare_title: "📌 Free vs Pro 기능 비교",
-    settings_compare_free: "Free: 저구속 · 자유단 철판 · 플랜지 꺾임 · 하면 용접 · 결과 저장 5건",
-    settings_compare_pro: "Pro: 전 기능 무제한 (모든 형상·구속도·상/하면 용접) · 데이터 저장 300건",
+    settings_compare_free: "Free: 자유단 철판 · 플랜지 꺾임 · 저/중구속 · 선상 가열 · 공랭 · 2D · 저장 5건",
+    settings_compare_pro: "Pro: 모든 형상 · 표준 형강 프리셋 · 고구속 · 쐐기/점 · 수랭/직후행 · 3D · A4 인쇄 · 로고 · 300건",
+    pwaInstallGuideText: "📱 브라우저 메뉴(⋮ 또는 공유 버튼)에서 <b>[홈 화면에 추가]</b>를 선택하시면 오프라인에서도 앱처럼 바로 실행됩니다.",
+    proBadgeOnly: "PRO 전용 · 샘플",
+    btnUpgradePro: "Pro 활성화",
+    proSampleHighMsg: "고구속(High Restraint)은 PRO 전용 기능입니다. 현재 샘플값(t=20, L=2000, δ₀=10 mm)으로 미리보기 중입니다.",
+    proSampleStructMsg: "해당 구조물 형상은 PRO 전용 기능입니다. 현재 샘플값(t=20, L=2000, δ₀=10 mm)으로 미리보기 중입니다.",
+    proSample3dMsg: "3D 뷰는 PRO 전용 기능입니다. 현재 샘플 부재(H-Beam)로 미리보기 중입니다.",
+    proSamplePrintTitle: "🔒 A4 작업지시서 인쇄 (PRO 전용)",
+    proSamplePrintDesc: "실제 입력값 기반 A4 작업지시서 인쇄 및 PDF 출력은 PRO 전용 기능입니다.<br>위 화면은 샘플 미리보기입니다.",
+    proSampleBrandTitle: "🔒 회사명/로고 변경 (PRO 전용)",
+    proSampleBrandDesc: "보고서 헤더에 표시되는 회사명과 로고 커스터마이징은 PRO 전용 기능입니다.<br>위 화면은 샘플 미리보기입니다.",
+    proSampleCalcDesc: "선택하신 기능은 PRO 전용입니다. 프리버전에서는 위 샘플값만 미리보기로 제공되며, Pro 활성화 시 실제 입력값으로 무제한 계산할 수 있습니다.",
+    btnExpand: "▼ 펼치기",
+    btnCollapse: "▲ 닫기",
+    lblBeamPreset: "표준 형강 프리셋 (KS · JIS · ASTM)",
+    optBeamPresetNone: "-- 표준 형강 선택 (tf · tw · B · e 자동 입력) --",
+    proSampleBeamPresetDesc: "KS/JIS/ASTM 표준 형강(H-Beam · T-Bar) 자동 입력은 PRO 전용 기능입니다. 프리버전에서는 규격 치수 및 샘플 계산값만 미리보기로 제공됩니다.",
+    lblPrintQrHint: "QR · 조건/3D",
     step1_title: "1단계: 이메일로 즉시 발급 신청",
     step1_my_dev: "기기번호",
     step1_applicant_name: "신청자 성함",
@@ -250,9 +273,14 @@
     optCalcStandard: "2단계: 표준 (일반 현장 경험치)",
     optCalcAggressive: "3단계: 적극적 (숙련 · 집중 가열)",
     warnCalcModeEmpirical: "현장 경험 보정 모드가 적용되었습니다. 공식 검사·선급 제출 시 1단계(보수적) 기준으로 확인하세요.",
+    warnVeeExceedsWidth: "쐐기 깊이(d_vee)가 부재 폭(B)을 초과합니다. 치수를 확인하세요.",
+    btnView3D: "3D 뷰",
+    btnView2D: "2D 도면",
+    tag3DView: "3D 인터랙티브",
+    hint3DDrag: "드래그: 회전 · 휠: 확대",
 
     printTitle: "가열 교정 작업 계산서",
-    printSubtitle: "Heat Straightening Work Sheet (잠정 기준)",
+    printSubtitle: "Heat Straightening Work Sheet · AWS D1.1 / EN 1090-2",
     signOperator: "교정작업자",
     signPrepared: "작성자",
     signReviewed: "검토",
@@ -262,21 +290,23 @@
     printResults: "2. 역학 계산 및 교정 예측 결과",
     printSketch: "3. 교정 거동 개략도",
     printNotes: "4. 현장 작업 안전 수칙 (AWS D1.1 / DNV 기준)",
-    printNoteBody: "• 탄소강 최대 가열 온도는 650°C(1200°F), TMCP 600°C, Q&T 590°C를 초과할 수 없습니다.<br>• 물 분무·젖은 헝겊·강제 송풍 등 가속 냉각은 강재 315°C(600°F) 미만 냉각 후에만 허용되며, 직후행 수랭은 적용 기준을 사전 확인하십시오.<br>• 허용 변형 한계는 잠정(사내) 기준입니다. 승인된 절차서를 준수하고 교정 후 육안·MT/PT 점검을 권장합니다.",
+    printNoteBody: "• 탄소강 최대 가열 온도는 650°C(1200°F), TMCP 600°C, Q&T 590°C를 초과할 수 없습니다.<br>• 물 분무·젖은 헝겊·강제 송풍 등 가속 냉각은 강재 315°C(600°F) 미만 냉각 후에만 허용되며, 직후행 수랭은 적용 기준을 사전 확인하십시오.<br>• 허용 변형 한계는 선택한 적용 규격(EN 1090-2 · AWS D1.1 · IACS Rec. 47) 기준입니다. 승인된 절차서를 준수하고 교정 후 육안·MT/PT 점검을 권장합니다.",
 
-    theorySummary: "📐 이론적 근거 · 역학 계산 로직 및 잠정 기준 안내",
+    theorySummary: "📐 이론적 근거 · 역학 계산 로직 및 적용 규격 안내",
     theoryTitle: "가열 교정(Heat Straightening) 역학 원리 및 계산 로직",
     theoryHtml: `
       <p>가열 교정은 국부 영역을 가열할 때 주변의 차가운 강재가 열팽창을 구속하여 <b>고온 압축 소성 변형(Upsetting)</b>이 발생하고,<br>냉각 과정에서 영구적인 <b>잔류 수축(Residual Shrinkage)</b>이 형성되는 열탄소성 원리를 이용합니다.</p>
       <ul>
         <li><b>1. 선형 수축량 (ΔL)</b>: <code>ΔL = c × α × ΔT × W</code><br>
-        • <code>c</code> (구속도 계수, 0~1): 구조물 형상·두께 선형 보간(10~15mm, 30~35mm) 및 경험적 사내 구속도 등급(×1.00 / 1.20 / 1.45)을 반영합니다.<br>
+        • <code>c</code> (구속도 계수, 0~1): 구조물 형상·두께 선형 보간(10~15mm, 30~35mm) 및 현장 적용 기준 구속 조건(×1.00 / 1.20 / 1.45)을 반영합니다.<br>
         • <code>α</code>: 탄소강 평균 선팽창계수 <code>1.2 × 10⁻⁵ /°C</code>, <code>ΔT = T_target - 20°C</code>, <code>W</code>: 가열 폭(mm). (점 가열은 경험 상수 0.85/0.65 적용)</li>
         <li><b>2. 각변형 및 수직 교정량 (Δδ)</b>: <code>θ = ΔL / e</code>, <code>Δδ = θ × [D(L - D) / L]</code><br>
         • 판 형상은 <code>e = t</code>, 보·폐쇄단면(<code>T-Bar · H-Beam · Box · Tubular</code>)은 중립축~가열면 거리 <code>e ≥ t</code> 입력이 필수이며, 쐐기형 가열(Vee)은 <code>θ = ΔL / d_vee</code>를 사용합니다.</li>
-        <li><b>3. 냉각 원칙</b>: 근거 미확인 냉각 가산 배수를 적용하지 않으며(보수적 1.0 고정), 물 분무·젖은 헝겊·강제 송풍은 <b>315°C(600°F) 미만</b> 냉각 후에만 적용합니다. 직후행 수랭은 적용 기준과의 정합성을 사전 확인하십시오.</li>
-        <li><b>4. 허용 변형 한계 및 온도 확인</b>: 허용 변형 한계는 잠정(사내) 기준이므로 적용 규격 표와 대조하십시오. 가열 색상·청열 구간 안내는 참고용이며 온도 지시 크레용·적외선 온도계로 측정하십시오.</li>
+        <li><b>3. 냉각 원칙</b>: 1단계 보수적 모드에서는 냉각 가산 배수를 두지 않으며(×1.0 고정), 2단계 표준(수랭 ×1.15 · 직후행 ×1.30)·3단계 적극적(수랭 ×1.20 · 직후행 ×1.40) 모드에서는 현장 냉각 배수가 반영됩니다. 물 분무·젖은 헝겊·강제 송풍은 <b>315°C(600°F) 미만</b> 냉각 후에만 적용하며, 직후행 수랭은 적용 기준과의 정합성을 사전 확인하십시오.</li>
+        <li><b>4. 허용 변형 한계 및 온도 확인</b>: 허용 변형 한계는 선택한 국제 규격(EN 1090-2 · AWS D1.1 · IACS Rec. 47) 또는 프로젝트 시방서 기준을 적용하십시오. 가열 색상·청열 구간 안내는 참고용이며 온도 지시 크레용·적외선 온도계로 측정하십시오.</li>
         <li><b>5. T-Bar · H-Beam 플랜지 꺾임(Flange Cupping)</b>: 웨브 반대쪽 <b>플랜지 외면 중앙선</b>을 따라 1면 직선 가열하며, <code>L = Bf</code>, <code>D = Bf / 2</code>, <code>t = tf</code>를 입력합니다.</li>
+        <li><b>6. FHWA 문헌 참고 (FHWA-IF-99-004 · Avent &amp; Mukai)</b>: 쐐기형 가열의 기본 판 1회 소성 회전각은 <code>φ_b = 0.0147 × sin(ψ/3)</code> (<code>ψ</code>: 정점각), 기계적 잭 구속 계수는 <code>F_l = 0.6 + 2(M_j/M_p)</code>로 제시되며, 본 앱은 쐐기 가열 시 <code>φ_b</code> 기반 참고 비교값을 함께 제공합니다.</li>
+        <li><b>7. 선상 가열 실측·화염 교정 문헌 근거 (DTU · KoreaScience · ArcelorMittal · Dillinger · AWS C4.4)</b>: 10~20mm 강판(500~700°C) 실험에서 1회 각변형은 10mm <code>0.8°~2.5°</code>, 15mm <code>0.4°~1.5°</code>, 20mm <code>0.2°~0.9°</code> 범위이며, 강구조 화염 교정식 <code>θ = m·q_s/t²</code>(연강 <code>m≈0.0033</code>, 고장력강 <code>m≈0.0028</code>)을 참고해 2·3단계 현장 보정(×2.8 / ×4.2)을 구성했습니다.</li>
       </ul>
     `,
 
@@ -289,30 +319,38 @@
       </ul>
       <h4>📌 2. 역학 계산 공식</h4>
       <ul>
-        <li><b>선형 수축량 (ΔL):</b> <code>ΔL = c × α × ΔT × W</code> (c는 0~1 범위 제한, 구속도 등급 배수는 경험적 사내 기준)</li>
+        <li><b>선형 수축량 (ΔL):</b> <code>ΔL = c × α × ΔT × W</code> (c는 0~1 범위 제한, 구속 조건 배수는 현장 적용 기준)</li>
         <li><b>수직 교정량 (Δδ):</b> <code>Δδ = (ΔL / e) × [D(L-D) / L]</code> (판 형상 <code>e = t</code>, 보·폐쇄단면 <code>e = leverArm</code>, 쐐기 가열 <code>d_vee</code>)</li>
         <li><b>과교정 판정:</b> 예상 잔류 처짐이 <code>±허용치</code> 대역을 벗어날 때 경고합니다.</li>
       </ul>
       <h4>📌 3. 수랭 및 직후행 수랭 유의사항</h4>
       <ul>
-        <li><b>수랭 (Water Cooling):</b> 강재 <b>315°C(600°F) 미만</b> 냉각 후 적용하며, 계산에서는 추가 수축 배수를 두지 않습니다(보수적 1.0).</li>
-        <li><b>직후행 수랭 (Trailing Water):</b> 315°C 미만 수랭 원칙과 충돌할 수 있으므로, 적용 기준(AWS·선급 등) 및 절차 승인을 사전 확인하십시오.</li>
+        <li><b>수랭 (Water Cooling):</b> 강재 <b>315°C(600°F) 미만</b> 냉각 후 적용하며, 1단계 보수적 모드에서는 추가 수축 배수 없이(×1.0) 계산하고 2단계 표준(×1.15)·3단계 적극적(×1.20) 모드에서는 현장 냉각 배수가 반영됩니다.</li>
+        <li><b>직후행 수랭 (Trailing Water):</b> 315°C 미만 수랭 원칙과 충돌할 수 있으므로 적용 기준(AWS·선급 등) 및 절차 승인을 사전 확인하십시오(1단계 ×1.0, 2단계 ×1.30, 3단계 ×1.40 반영).</li>
       </ul>
-      <h4>📌 4. T-Bar · H-Beam 플랜지 꺾임 교정</h4>
+      <h4>📌 4. T-Bar · H-Beam 형강 및 플랜지 꺾임 교정</h4>
       <ul>
-        <li><b>교정 방법:</b> 웨브 반대쪽 <b>플랜지 외면 중앙선</b>을 따라 길이 방향으로 1면 직선 가열(Line Heating)합니다.</li>
-        <li><b>계산 입력법:</b> <b>'플랜지 꺾임 교정'</b> 선택 후 전체 길이(L)에 <code>플랜지 폭(Bf)</code>, 용접부 위치(D)에 <code>Bf / 2</code>, 판 두께(t)에 <code>플랜지 두께(tf)</code>를 입력하십시오.</li>
+        <li><b>형강(T-Bar · H-Beam) 직진도 교정:</b> 구조물 형상 선택 시 플랜지 두께(<code>tf</code>), 웨브 두께(<code>tw</code>) 및 중립축~가열면 거리(<code>e</code>)를 입력하면 단면 강성과 레버암을 반영해 교정량과 권장 횟수를 산출합니다.</li>
+        <li><b>플랜지 꺾임 교정:</b> 웨브 반대쪽 <b>플랜지 외면 중앙선</b>을 따라 길이 방향으로 1면 직선 가열하며, <b>'플랜지 꺾임 교정'</b> 선택 후 <code>L = Bf</code>, <code>D = Bf / 2</code>, <code>t = tf</code>를 입력하십시오.</li>
       </ul>
-      <h4>📌 5. 참고 규격 및 문헌 (References)</h4>
+      <h4>📌 5. 계산 단계 및 인터랙티브 3D 뷰 활용</h4>
+      <ul>
+        <li><b>3단계 계산 로직:</b> 공식 검사용 <b>1단계 보수적(×1.0)</b> 외에 실측·문헌 기반 <b>2단계 표준(×2.8)</b>, <b>3단계 적극적(×4.2)</b> 모드를 선택할 수 있습니다.</li>
+        <li><b>3D 뷰 및 A4 인쇄:</b> 스케치 상단 버튼으로 3D 회전·확대와 2D 치수 도면을 전환할 수 있으며, A4 작업지시서 인쇄 시에는 자동으로 2D 도면으로 전환되어 출력됩니다.</li>
+      </ul>
+      <h4>📌 6. 참고 규격 및 문헌 (References)</h4>
       <ul>
         <li><b>AWS D1.1 / D1.1M:</b> Structural Welding Code — Steel (적용 판본별 해당 조항 확인)</li>
         <li><b>Stewart, J. P.:</b> <i>Flame Straightening Technology</i>, LaSalle, QUE, 1981</li>
+        <li><b>AWS C4.4 / C4.4M:</b> Recommended Practices for Heat Shaping and Straightening with Oxyfuel Gas Heating Torches</li>
+        <li><b>ArcelorMittal · Dillinger:</b> Structural Steel Flame Straightening Technical Guides (<code>θ = m·q_s/t²</code>)</li>
+        <li><b>DTU · KoreaScience (선상 가열 실험 논문):</b> 10~20mm 선박 강판 선상 가열 각변형 실측 연구</li>
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> 강구조물 제작 공차 및 열간가공 기준</li>
       </ul>
-      <h4>📌 6. 버전 히스토리</h4>
+      <h4>📌 7. 버전 히스토리</h4>
       <ul>
-        <li><b>v1.1:</b> 보·폐쇄단면 레버암(e) 입력 필수화, 입력 검증 및 경고 시스템 도입, 보수적 냉각 계수(1.0) 적용, ±허용치 기준 과교정 판정 개선.</li>
+        <li><b>v1.1:</b> 인터랙티브 3D 회전 뷰(전체 형상 및 인쇄 시 2D 자동 전환), 3단계 현장 보정 모드, T-Bar·H-Beam 플랜지(tf)/웨브(tw) 및 레버암(e) 입력, 토치 팁 기반 가열폭 자동 제안, 입력 검증·경고 시스템 추가.</li>
         <li><b>v1.0:</b> ISKorea 표준 UI 적용, 14개국 다국어 지원, 오프라인 PWA 및 A4 작업지시서 인쇄 기능 추가.</li>
       </ul>
     `

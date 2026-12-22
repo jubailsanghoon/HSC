@@ -59,12 +59,15 @@
 
     tbody.innerHTML = indexed.map(({ r, idx }) => {
       const meta = [r.projectName, r.blockNo].filter(Boolean).join(' / ');
+      const thickTxt = (r.webThickness_mm !== undefined && r.webThickness_mm !== null && String(r.webThickness_mm).trim() !== '')
+        ? `${escapeHtml(r.thickness_mm)} / ${escapeHtml(r.webThickness_mm)} mm`
+        : `${escapeHtml(r.thickness_mm)} mm`;
       return `
       <tr>
         <td>${escapeHtml(r.savedAt || '')}</td>
         <td>${escapeHtml(meta || '-')}</td>
         <td>${escapeHtml(getStructLabel(r.structureType, d))}</td>
-        <td class="num">${escapeHtml(r.thickness_mm)} mm</td>
+        <td class="num">${thickTxt}</td>
         <td class="num">${escapeHtml(r.targetTemp_C)} °C</td>
         <td class="num">${escapeHtml(r.heatWidth_mm)} mm</td>
         <td class="num">${escapeHtml(r.deltaL_mm)} mm</td>

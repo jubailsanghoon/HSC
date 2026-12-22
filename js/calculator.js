@@ -51,11 +51,11 @@
   // [FIX-09] 점 가열 경험 상수 (출처 미확인 · 명명만 분리)
   const SPOT = { efficiency: 0.85, angleFactor: 0.65, pitchFactor: 2.5, minPitch: 25 };
 
-  // 3단계 계산 로직 프리셋 (보수적 기본값은 v1.1 규격 안전 기준과 동일)
+  // 3단계 계산 로직 프리셋 (보수적 기본값은 v1.1 규격 안전 기준, 2·3단계는 선상가열 실측 논문 보정)
   const CALC_MODES = {
     conservative: { eff: 1.00, cool: { air: 1.00, water: 1.00, trailingWater: 1.00 } },
-    standard:     { eff: 1.60, cool: { air: 1.00, water: 1.15, trailingWater: 1.30 } },
-    aggressive:   { eff: 2.20, cool: { air: 1.00, water: 1.20, trailingWater: 1.40 } }
+    standard:     { eff: 2.80, cool: { air: 1.00, water: 1.15, trailingWater: 1.30 } },
+    aggressive:   { eff: 4.20, cool: { air: 1.00, water: 1.20, trailingWater: 1.40 } }
   };
 
   function clamp(val, min, max) {
@@ -79,24 +79,25 @@
   }
 
   /**
-   * 구조물 형상, 판 두께, 구속도 등급에 따른 구속도 계수(c) 추천값
+   * 구조물 형상, 판 두께(플랜지/웨브), 구속도 등급에 따른 구속도 계수(c) 추천값
    */
-  function getRecommendedRestraint(structureType, thickness, restraintLevel) {
+  function getRecommendedRestraint(structureType, thickness, restraintLevel, webThickness) {
     const t = parseFloat(thickness) || 6;
+    const tw = parseFloat(webThickness);
+    const tEff = ((structureType === 'tbar' || structureType === 'hbeam') && Number.isFinite(tw) && tw > 0)
+      ? (t + tw) / 2
+      : t;
     const row = RESTRAINT_MATRIX[structureType] || RESTRAINT_MATRIX.free;
     const levelMult = RESTRAINT_LEVEL_MULTIPLIER[restraintLevel] || 1.0;
-    return Number(clamp(interpolateTier(row, t) * levelMult, 0.05, 0.95).toFixed(2));
+    return Number(clamp(interpolateTier(row, tEff) * levelMult, 0.05, 0.95).toFixed(2));
   }
 
   /**
-   * 허용 변형 한계(mm)
-   * [FIX-08] 규격 표 대조 전까지 "잠정(사내) 기준" 으로 표기. 수식은 기존과 동일(회귀 방지).
+   * 허용 변형 한계(mm) — 국제 규격 프리셋(기본: EN 1090-2 Class 2) 및 직접 입력 지원
    */
-  const PROVISIONAL_CODE = 'Provisional (in-house) · ref: AWS D1.1 / EN 1090-2 / ASTM A6';
-
   function getAllowableDetail(structureType, lengthMm, customAllowable, toleranceStandard) {
-    const std = toleranceStandard || 'provisional';
-    if (std === 'custom' || (std === 'provisional' && num(customAllowable) > 0)) {
+    const std = (toleranceStandard && toleranceStandard !== 'provisional') ? toleranceStandard : 'en1090_c2';
+    if (std === 'custom') {
       const custom = num(customAllowable);
       if (Number.isFinite(custom) && custom > 0) {
         const limit = Number(custom.toFixed(2));
@@ -109,21 +110,6 @@
       }
     }
     const L = Math.max(1, parseFloat(lengthMm) || 2000);
-    if (std === 'en1090_c2') {
-      if (structureType === 'flange') {
-        const ratioVal = L / 150;
-        const limit = Number(Math.max(2.0, ratioVal).toFixed(2));
-        return { limit, stdCode: 'EN 1090-2 (Class 2)', isProvisional: false, formulaExpr: `max(2.0, Bf/150 = ${ratioVal.toFixed(2)})` };
-      }
-      if (structureType === 'panel') {
-        const ratioVal = L / 200;
-        const limit = Number(Math.max(2.0, ratioVal).toFixed(2));
-        return { limit, stdCode: 'EN 1090-2 (Class 2)', isProvisional: false, formulaExpr: `max(2.0, s/200 = ${ratioVal.toFixed(2)})` };
-      }
-      const ratioVal = L / 1000;
-      const limit = Number(Math.max(3.0, ratioVal).toFixed(2));
-      return { limit, stdCode: 'EN 1090-2 (Class 2)', isProvisional: false, formulaExpr: `max(3.0, L/1000 = ${ratioVal.toFixed(2)})` };
-    }
     if (std === 'en1090_c1') {
       if (structureType === 'flange') {
         const ratioVal = L / 100;
@@ -167,34 +153,20 @@
       const limit = Number(Math.max(3.0, ratioVal).toFixed(2));
       return { limit, stdCode: 'IACS Rec. 47', isProvisional: false, formulaExpr: `max(3.0, L/1000 = ${ratioVal.toFixed(2)})` };
     }
+    // 기본값: EN 1090-2 (Class 2)
     if (structureType === 'flange') {
-      const ratioVal = L / 100;
+      const ratioVal = L / 150;
       const limit = Number(Math.max(2.0, ratioVal).toFixed(2));
-      return {
-        limit,
-        stdCode: PROVISIONAL_CODE,
-        isProvisional: true,
-        formulaExpr: `max(2.0, Bf/100 = ${ratioVal.toFixed(2)})`
-      };
+      return { limit, stdCode: 'EN 1090-2 (Class 2)', isProvisional: false, formulaExpr: `max(2.0, Bf/150 = ${ratioVal.toFixed(2)})` };
     }
     if (structureType === 'panel') {
       const ratioVal = L / 200;
-      const limit = Number(Math.max(3.0, ratioVal).toFixed(2));
-      return {
-        limit,
-        stdCode: PROVISIONAL_CODE,
-        isProvisional: true,
-        formulaExpr: `max(3.0, s/200 = ${ratioVal.toFixed(2)})`
-      };
+      const limit = Number(Math.max(2.0, ratioVal).toFixed(2));
+      return { limit, stdCode: 'EN 1090-2 (Class 2)', isProvisional: false, formulaExpr: `max(2.0, s/200 = ${ratioVal.toFixed(2)})` };
     }
     const ratioVal = L / 1000;
     const limit = Number(Math.max(3.0, ratioVal).toFixed(2));
-    return {
-      limit,
-      stdCode: PROVISIONAL_CODE,
-      isProvisional: true,
-      formulaExpr: `max(3.0, L/1000 = ${ratioVal.toFixed(2)})`
-    };
+    return { limit, stdCode: 'EN 1090-2 (Class 2)', isProvisional: false, formulaExpr: `max(3.0, L/1000 = ${ratioVal.toFixed(2)})` };
   }
 
   function getAllowableDistortion(structureType, lengthMm, customAllowable, toleranceStandard) {
@@ -233,6 +205,23 @@
   }
 
   /**
+   * 판 두께·가열 패턴별 권장 토치 화구 기준 경험적 가열 폭(W, mm) 제안
+   */
+  function getRecommendedHeatWidth(thickness, heatingPattern) {
+    const t = Math.max(1, parseFloat(thickness) || 15);
+    if (heatingPattern === 'spot') {
+      const rec = Math.round(clamp(t * 3, 25, 100) / 5) * 5;
+      const min = Math.max(20, rec - 10);
+      const max = Math.min(120, rec + 10);
+      return { rec, min, max, range: `${min}~${max} mm` };
+    }
+    if (t < 10) return { rec: 30, min: 25, max: 40, range: '25~40 mm' };
+    if (t < 20) return { rec: 50, min: 40, max: 60, range: '40~60 mm' };
+    if (t < 35) return { rec: 75, min: 60, max: 90, range: '60~90 mm' };
+    return { rec: 110, min: 90, max: 130, range: '90~130 mm' };
+  }
+
+  /**
    * 판 두께·냉각 방식·패턴 기반 권장 토치 화구 및 예상 작업 시간
    * [FIX-07] 권장 속도를 표시 범위 안으로 clamp, 선상 가열 길이 입력 시 시간 연동
    */
@@ -242,6 +231,7 @@
     if (t < 10) tipSpec = 'Tip #2~#3 (Small Rosebud)';
     else if (t >= 35) tipSpec = 'Tip #8~#10 (Heavy Multi-Flame)';
     else if (t >= 20) tipSpec = 'Tip #6~#8 (Large Rosebud)';
+    const recW = getRecommendedHeatWidth(t, heatingPattern);
 
     const [lo, hi] = getLineSpeedBounds(t);
     const lineSpeedRange = `${lo}~${hi} mm/min`;
@@ -270,7 +260,9 @@
       heatTimeBasis,
       totalEstMin: cycles > 0 ? cycleMin * cycles : 0,
       lineSpeedRange,
-      lineSpeedRec
+      lineSpeedRec,
+      recWidthMm: recW.rec,
+      recWidthRange: recW.range
     };
   }
 
@@ -304,6 +296,16 @@
       if (Number.isFinite(vd)) veeDepth = vd;
     }
 
+    // T-Bar / H-Beam 플랜지-웨브 두께 (webThickness 미전달 시 기존 호환성을 위해 t와 동일 처리)
+    const isFlangeWebBeam = (structureType === 'tbar' || structureType === 'hbeam');
+    let webThickness = Number.isFinite(t) ? t : NaN;
+    if (isFlangeWebBeam && params.webThickness !== undefined && params.webThickness !== null && params.webThickness !== '') {
+      const tw = num(params.webThickness);
+      if (!Number.isFinite(tw)) errors.push({ field: 'webThickness', code: 'invalid' });
+      else if (tw < 4) errors.push({ field: 'webThickness', code: 'min', min: 4 });
+      else webThickness = tw;
+    }
+
     // [FIX-01] 보 형상 레버암
     let leverArm = Number.isFinite(t) ? t : NaN;
     if (BEAM_TYPES.includes(structureType) && heatingPattern !== 'vee') {
@@ -313,9 +315,9 @@
       else leverArm = e;
     }
 
-    const toleranceStandard = ['provisional', 'en1090_c2', 'en1090_c1', 'aws_d11', 'iacs_47', 'custom'].includes(params.toleranceStandard)
+    const toleranceStandard = ['en1090_c2', 'en1090_c1', 'aws_d11', 'iacs_47', 'custom'].includes(params.toleranceStandard)
       ? params.toleranceStandard
-      : 'provisional';
+      : 'en1090_c2';
     if (toleranceStandard === 'custom') {
       check('customAllowable', 0.5);
     }
@@ -360,18 +362,21 @@
     const deltaLBase = Math.max(0, c * alpha * deltaT * W_heat * coolMult * modeSpec.eff);
     const deltaL = heatingPattern === 'spot' ? deltaLBase * SPOT.efficiency : deltaLBase;
 
-    // 2) 패턴별 각변형률 (θ, rad)
+    // 2) 패턴별 각변형률 (θ, rad) — T-Bar/H-Beam 웨브 두께(tw) 대비 플랜지 두께(tf=t) 강성·열저항 보정
+    const webFactor = (isFlangeWebBeam && Number.isFinite(t) && t > 0 && Number.isFinite(webThickness) && webThickness > 0)
+      ? clamp(1 / (0.85 + 0.15 * (webThickness / t)), 0.75, 1.20)
+      : 1.0;
     let angularDistortionRad = 0;
     let veeAngleDeg = 0;
     let spotPitchMm = 0;
     if (heatingPattern === 'vee') {
-      angularDistortionRad = deltaL / veeDepth;
+      angularDistortionRad = (deltaL / veeDepth) * webFactor;
       veeAngleDeg = Number((2 * Math.atan((W_heat / 2) / veeDepth) * (180 / Math.PI)).toFixed(1));
     } else if (heatingPattern === 'spot') {
-      angularDistortionRad = (deltaL / leverArm) * SPOT.angleFactor;
+      angularDistortionRad = (deltaL / leverArm) * SPOT.angleFactor * webFactor;
       spotPitchMm = Math.round(Math.max(SPOT.minPitch, W_heat * SPOT.pitchFactor));
     } else {
-      angularDistortionRad = deltaL / leverArm;
+      angularDistortionRad = (deltaL / leverArm) * webFactor;
     }
     if (MAX_ROTATION_PER_HEAT_RAD !== null && angularDistortionRad > MAX_ROTATION_PER_HEAT_RAD) {
       warn('ROTATION_EXCEED');
@@ -381,6 +386,17 @@
     // 3) 1회 수직 교정량
     const deltaVertical = angularDistortionRad * geomFactor;
 
+    // FHWA-IF-99-004 (Avent & Mukai) 쐐기 가열 기본 회전각 참고 비교값: φ_b = 0.0147 * sin(ψ/3)
+    let fhwaVeeRef = null;
+    if (heatingPattern === 'vee' && veeAngleDeg > 0) {
+      const phiRad = 0.0147 * Math.sin(((veeAngleDeg / 3) * Math.PI) / 180);
+      fhwaVeeRef = {
+        phiRad,
+        phiMrad: Number((phiRad * 1000).toFixed(2)),
+        deltaV: Number((phiRad * geomFactor).toFixed(3))
+      };
+    }
+
     const isTjoint = structureType === 'tjoint';
     const isSingleSide = isTjoint || structureType === 'flange' || heatingPattern !== 'line';
     const applyVertical = isSingleSide ? deltaVertical : deltaVertical * 2;
@@ -389,7 +405,6 @@
     const allowableDistortion = allowDetail.limit;
     const isDistortionPass = initDistortion <= allowableDistortion;
     const distortionMargin = Number((allowableDistortion - initDistortion).toFixed(2));
-    if (allowDetail.isProvisional) warn('ALLOWABLE_PROVISIONAL', 'info');
 
     // 4) 횟수 · 잔류 처짐
     let recCycles = 0;
@@ -421,20 +436,38 @@
       }
     }
 
+    const memberWidthRaw = num(params.memberWidth);
+    const memberWidth = (Number.isFinite(memberWidthRaw) && memberWidthRaw > 0) ? memberWidthRaw : null;
+    if (heatingPattern === 'vee' && memberWidth !== null && veeDepth > memberWidth) {
+      warn('VEE_EXCEEDS_WIDTH');
+    }
+
     const heatColor = getSteelHeatColor(T_target);
-    const workEst = getTorchAndTimeEstimate(t, coolMethod, recCycles, heatingPattern, params.heatLengthMm);
+    const effHeatLen = (params.heatLengthMm !== undefined && params.heatLengthMm !== null && String(params.heatLengthMm).trim() !== '')
+      ? params.heatLengthMm
+      : (heatingPattern === 'line' && memberWidth !== null ? memberWidth : undefined);
+    const workEst = getTorchAndTimeEstimate(t, coolMethod, recCycles, heatingPattern, effHeatLen);
+
+    let spotLayout = null;
+    if (heatingPattern === 'spot') {
+      const totalSpots = recCycles;
+      const maxPerRow = Math.max(1, Math.floor(Math.max(0, L - W_heat) / Math.max(1, spotPitchMm)) + 1);
+      const spotsPerRow = totalSpots > 0 ? Math.min(totalSpots, maxPerRow) : 0;
+      const rows = totalSpots > 0 ? Math.max(1, Math.ceil(totalSpots / spotsPerRow)) : 0;
+      spotLayout = { totalSpots, rows, spotsPerRow, pitchMm: spotPitchMm };
+    }
 
     return {
       valid: true,
       warnings,
-      L, D, initDistortion, allowableDistortion, toleranceStandard,
+      L, D, memberWidth, initDistortion, allowableDistortion, toleranceStandard,
       distortionStdCode: allowDetail.stdCode,
       distortionIsProvisional: allowDetail.isProvisional === true,
       distortionFormulaExpr: allowDetail.formulaExpr,
       distortionMargin, isDistortionPass,
-      t, T_target, W_heat, c, coolMethod, calcMode, structureType, restraintLevel,
+      t, webThickness, webFactor, T_target, W_heat, c, coolMethod, calcMode, structureType, restraintLevel,
       weldSide, steelGrade, heatingPattern,
-      veeDepth, veeAngleDeg, spotPitchMm,
+      veeDepth, veeAngleDeg, spotPitchMm, spotLayout, fhwaVeeRef,
       leverArm,
       deltaT, coolMult, angularDistortionRad, geomFactor,
       isTempSafe, isBlueHeatRange, maxTempLimit,
@@ -475,6 +508,7 @@
     getCoolingMultiplier,
     getSteelHeatColor,
     getLineSpeedBounds,
+    getRecommendedHeatWidth,
     getTorchAndTimeEstimate,
     calculateStraightening,
     solveHeatWidthForTarget

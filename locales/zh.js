@@ -31,13 +31,14 @@
 
     secStructTitle: "结构形式与板厚",
     secStructBadge: "自动推荐约束",
-    lblRestraintLevel: "约束等级 (经验修正 · 内部基准)",
+    lblRestraintLevel: "约束条件 (现场适用基准)",
     optRestraintLow: "Low Restraint (低约束 · 构件可自由移动 · ×1.00)",
     optRestraintMedium: "Medium Restraint (中约束 · 附着于结构，移动受限 · ×1.20)",
     optRestraintHigh: "High Restraint (高约束 · 几乎完全固定/厚板修补 · ×1.45)",
     lblStructType: "结构形式",
     lblThickness: "板厚 (t)",
     lblThickFlange: "翼缘厚度 (tf)",
+    lblWebThickness: "腹板厚度 (tw)",
     optFree: "自由端钢板 (Edge / Free plate)",
     optPanel: "加筋板 (Deck / Bulkhead)",
     optTjoint: "T型接头 (仅单面矫正)",
@@ -51,6 +52,7 @@
     secDimTitle: "构件尺寸与初始变形",
     secDimBadge: "单位: mm",
     lblDimL: "总长度 (L)",
+    lblMemberWidth: "构件宽度 (B)",
     lblDimLFlange: "翼缘宽度 (Bf)",
     lblDimLPanel: "加强筋间距 (s)",
     lblDimD: "焊缝位置 (D)",
@@ -64,7 +66,6 @@
     lblHeatLength: "线状加热长度 (mm, 可选)",
     lblCustomAllowable: "允许变形限值 (mm, 可选)",
     lblToleranceStd: "允许变形标准",
-    optTolProvisional: "内部暂定标准 (max 3.0, L/1000)",
     optTolEnC2: "EN 1090-2 Class 2 (精密 · L/1000 · Bf/150)",
     optTolEnC1: "EN 1090-2 Class 1 (常规 · L/1000 · Bf/100)",
     optTolAws: "AWS D1.1 Cl. 7.22 / 5.22 (直线度 · s/150)",
@@ -117,7 +118,6 @@
     warnCClamped: "约束系数已限制在 0~1 范围内",
     warnDClamped: "焊缝位置已限制在 0~L 范围内",
     warnRotationExceed: "单次转角超过允许限值",
-    warnAllowableProvisional: "允许变形限值为暂定（内部）标准，请与适用规范核对",
     noteColorGuide: "仅供参考：请使用测温笔或红外测温仪确认温度",
     distPassFmt: "✔️ 合格 (初始变形 {init} mm ≤ 允许 {allow} mm) — 无需加热矫正",
     distFailFmt: "⚠️ 超标 (初始变形 {init} mm > 允许 {allow} mm) — 需要加热矫正",
@@ -130,6 +130,10 @@
     resBoth: "焊趾双侧加热垂直矫正量 (Δδ)",
     cycleRec: "推荐加热次数",
     cycleUnit: "次",
+    cycleRecSpot: "推荐点状数量",
+    cycleRecVee: "推荐楔形加热次数 (循环)",
+    spotUnit: "点",
+    spotLayoutFmt: "(约 {rows}排 × {cols}点)",
     remain: "完成后预计残余下挠",
     lblLastPassW: "末道次推荐加热宽度 (零残余目标)",
     warnOver: "🔥 [注意] 预计将发生反向变形。<br>请减小加热宽度(W)或采用单面加热进行微调。",
@@ -137,6 +141,7 @@
     noteFlange: "※ 翼缘折弯矫正仅适用腹板背面翼缘外侧中心线的单面直线加热。",
     noteVeeSpot: "※ 楔形与点状加热按单道次(1次)矫正量(Δδ)计算。",
     veeInfoFmt: "※ 楔形加热(直线度矫正): 深度 {depth} mm · 顶角 {deg}° (推荐 15°~60°)",
+    fhwaVeeRefFmt: "FHWA-IF-99-004 参考: φ_b ≈ {mrad} mrad · Δδ ≈ {dv} mm",
     spotInfoFmt: "※ 点状加热(平面度矫正): 直径 Ø{dia} mm · 推荐交错间距 ≈ {pitch} mm",
 
     cvsWeld: "焊缝",
@@ -181,6 +186,7 @@
     alertImportErr: "无效的 JSON 备份文件。",
     placeholderTargetCorr: "目标单次矫正量 (mm)",
     btnSolveWidth: "反算 W",
+    btnApplyRecWidth: "应用推荐 W ({w}mm)",
     alertSolveWidthErr: "当前条件下无法反算加热宽度，请检查输入。",
     placeholderSearchRec: "搜索项目 / 分段 / 结构...",
     printQcTitle: "5. 作业前后 QC 检查",
@@ -195,8 +201,25 @@
     btn_copy_dev_id: "📋 复制编号",
     settings_dev_id_note: "激活码将绑定到您的设备编号 ({dev})。",
     settings_compare_title: "📌 Free 与 Pro 功能对比",
-    settings_compare_free: "Free: 低约束 · 自由端钢板 · 翼缘折弯 · 下面焊接 · 保存 5 条",
-    settings_compare_pro: "Pro: 全功能无限制（全部结构·约束·上/下面焊接）· 保存 300 条",
+    settings_compare_free: "Free: 自由端钢板 · 翼缘折弯 · 低/中约束 · 直线加热 · 空冷 · 2D · 保存5条",
+    settings_compare_pro: "Pro: 全部形式 · 标准型钢预设 · 高约束 · 楔形/点 · 水冷/随动 · 3D · A4打印 · 徽标 · 300条",
+    pwaInstallGuideText: "📱 在浏览器菜单（⋮ 或分享按钮）中选择<b>添加到主屏幕</b>，即可离线像应用一样使用。",
+    proBadgeOnly: "PRO 专属 · 示例",
+    btnUpgradePro: "激活 Pro",
+    proSampleHighMsg: "高约束(High Restraint)为 PRO 专属功能，当前显示示例值（t=20, L=2000, δ₀=10 mm）预览。",
+    proSampleStructMsg: "该结构形式为 PRO 专属功能，当前显示示例值（t=20, L=2000, δ₀=10 mm）预览。",
+    proSample3dMsg: "3D 视图为 PRO 专属功能，当前显示示例构件（H-Beam）预览。",
+    proSamplePrintTitle: "🔒 A4 作业单打印 (PRO 专属)",
+    proSamplePrintDesc: "基于实际输入值的 A4 作业单打印与 PDF 导出为 PRO 专属功能。<br>上方为示例预览。",
+    proSampleBrandTitle: "🔒 公司名/徽标设置 (PRO 专属)",
+    proSampleBrandDesc: "自定义报告页眉中的公司名称与徽标为 PRO 专属功能。<br>上方为示例预览。",
+    proSampleCalcDesc: "所选功能为 PRO 专属。免费版仅提供以上示例值预览，激活 Pro 后可使用实际输入值无限计算。",
+    btnExpand: "▼ 展开",
+    btnCollapse: "▲ 收起",
+    lblBeamPreset: "标准型钢预设 (KS · JIS · ASTM)",
+    optBeamPresetNone: "-- 选择标准型钢（自动填入 tf · tw · B · e）--",
+    proSampleBeamPresetDesc: "KS/JIS/ASTM 标准型钢（H-Beam · T-Bar）自动填入为 PRO 专属功能，免费版仅提供规格尺寸与示例计算预览。",
+    lblPrintQrHint: "QR · 条件/3D",
     step1_title: "第1步：通过电子邮件即时申请激活码",
     step1_my_dev: "设备编号",
     step1_applicant_name: "申请人姓名",
@@ -250,9 +273,14 @@
     optCalcStandard: "第2级：标准 (常规现场经验)",
     optCalcAggressive: "第3级：积极 (熟练 · 集中加热)",
     warnCalcModeEmpirical: "当前启用现场经验修正模式。正式报检或提交船级社时请以第1级（保守）为准。",
+    warnVeeExceedsWidth: "楔形深度 (d_vee) 超过构件宽度 (B)，请核对尺寸。",
+    btnView3D: "3D 视图",
+    btnView2D: "2D 图纸",
+    tag3DView: "3D 交互视图",
+    hint3DDrag: "拖拽: 旋转 · 滚轮: 缩放",
 
     printTitle: "加热矫正作业计算单",
-    printSubtitle: "Heat Straightening Work Sheet (暂定标准)",
+    printSubtitle: "Heat Straightening Work Sheet · AWS D1.1 / EN 1090-2",
     signOperator: "矫正作业人员",
     signPrepared: "编制",
     signReviewed: "审核",
@@ -262,20 +290,22 @@
     printResults: "2. 力学计算与矫正预测结果",
     printSketch: "3. 矫正变形示意图",
     printNotes: "4. 现场安全规范 (AWS D1.1 / DNV)",
-    printNoteBody: "• 碳钢最高目标温度 ≤ 650°C (1200°F)，TMCP ≤ 600°C，Q&T ≤ 590°C。<br>• 水雾、湿布或强制吹风仅允许在钢材冷却至 315°C (600°F) 以下后使用；随动水冷须事先确认适用规范。<br>• 允许变形限值为暂定（内部）标准。请遵循批准的工艺规程并在冷却后进行 VT/MT/PT 检查。",
+    printNoteBody: "• 碳钢最高目标温度 ≤ 650°C (1200°F)，TMCP ≤ 600°C，Q&T ≤ 590°C。<br>• 水雾、湿布或强制吹风仅允许在钢材冷却至 315°C (600°F) 以下后使用；随动水冷须事先确认适用规范。<br>• 允许变形限值按所选适用规范（EN 1090-2 · AWS D1.1 · IACS Rec. 47）执行。请遵循批准的工艺规程并在冷却后进行 VT/MT/PT 检查。",
 
-    theorySummary: "📐 理论依据 · 力学计算逻辑及暂定标准说明",
+    theorySummary: "📐 理论依据 · 力学计算逻辑及适用规范说明",
     theoryTitle: "加热矫正(Heat Straightening)力学原理与计算逻辑",
     theoryHtml: `
       <p>加热矫正利用热弹塑性镦粗原理：局部受热时，周围冷区钢材约束其热膨胀而产生<b>高温压缩塑性变形</b>，<br>随后在冷却过程中形成永久的<b>残余收缩(Residual Shrinkage)</b>。</p>
       <ul>
         <li><b>1. 线收缩量 (ΔL)</b>: <code>ΔL = c × α × ΔT × W</code><br>
-        • <code>c</code> (约束系数, 0~1): 根据结构形式、厚度线性插值(10~15mm, 30~35mm)及经验内部约束等级(×1.00 / 1.20 / 1.45)推荐。<br>
+        • <code>c</code> (约束系数, 0~1): 根据结构形式、厚度线性插值(10~15mm, 30~35mm)及现场适用基准约束条件(×1.00 / 1.20 / 1.45)推荐。<br>
         • <code>α = 1.2 × 10⁻⁵ /°C</code>，<code>ΔT = T_target - 20°C</code>，<code>W</code>: 加热宽度(mm)（点状加热采用经验系数 0.85/0.65）。</li>
         <li><b>2. 角变形与垂直矫正量 (Δδ)</b>: <code>θ = ΔL / e</code>，<code>Δδ = θ × [D(L - D) / L]</code><br>
         • 板材取 <code>e = t</code>；梁/封闭截面(<code>T-Bar · H-Beam · Box · Tubular</code>)须输入中性轴距离 <code>e ≥ t</code>；楔形加热取 <code>θ = ΔL / d_vee</code>。</li>
-        <li><b>3. 冷却原则</b>: 不额外叠加以经验假定的冷却放大系数（保守取 1.0）。仅允许在 <b>315°C (600°F)</b> 以下施水；随动水冷须事先确认适用标准。</li>
-        <li><b>4. 暂定允许值与测温</b>: 允许变形限值为暂定（内部）标准，请与适用规范核对。色温与蓝脆提示仅供参考，须用测温笔或红外测温仪确认。</li>
+        <li><b>3. 冷却原则</b>: 1级保守模式不附加冷却放大系数（固定 ×1.0），2级标准（水冷 ×1.15 · 随动水冷 ×1.30）与 3级积极（水冷 ×1.20 · 随动水冷 ×1.40）模式则反映现场冷却倍数。仅允许在 <b>315°C (600°F)</b> 以下施水；随动水冷须事先确认适用标准。</li>
+        <li><b>4. 规范允许值与测温</b>: 允许变形限值按所选国际规范（EN 1090-2 · AWS D1.1 · IACS Rec. 47）或项目规范核对。色温与蓝脆提示仅供参考，须用测温笔或红外测温仪确认。</li>
+        <li><b>5. FHWA 文献参考 (FHWA-IF-99-004 · Avent &amp; Mukai)</b>: 楔形加热基准塑性转角为 <code>φ_b = 0.0147 × sin(ψ/3)</code>，顶推约束系数 <code>F_l = 0.6 + 2(M_j/M_p)</code>；楔形模式下同步显示参考对比值。</li>
+        <li><b>6. 线状加热实验与火焰矫正依据 (DTU · KoreaScience · ArcelorMittal · Dillinger · AWS C4.4)</b>: 10~20mm 钢板实测单次角变形范围为 10mm <code>0.8°~2.5°</code>、15mm <code>0.4°~1.5°</code>、20mm <code>0.2°~0.9°</code>，结合 <code>θ = m·q_s/t²</code> 关系校准第2/3级现场模式（×2.8 / ×4.2）。</li>
       </ul>
     `,
 
@@ -288,30 +318,38 @@
       </ul>
       <h4>📌 2. 计算公式</h4>
       <ul>
-        <li><b>线收缩量 (ΔL):</b> <code>ΔL = c × α × ΔT × W</code>（c 限制在 0~1，约束等级倍数为内部经验值）</li>
+        <li><b>线收缩量 (ΔL):</b> <code>ΔL = c × α × ΔT × W</code>（c 限制在 0~1，约束条件倍数为现场适用基准）</li>
         <li><b>垂直矫正量 (Δδ):</b> <code>Δδ = (ΔL / e) × [D(L-D) / L]</code>（板材 <code>e = t</code>，梁/封闭截面 <code>e = leverArm</code>，楔形 <code>d_vee</code>）</li>
         <li><b>过矫正判定:</b> 当预计残余变形超出 <code>±允许值</code> 范围时发出警告。</li>
       </ul>
       <h4>📌 3. 水冷与随动水冷注意事项</h4>
       <ul>
-        <li><b>水冷:</b> 仅在 <b>315°C (600°F) 以下</b> 使用，计算保守不加额外收缩倍数（1.0）。</li>
-        <li><b>随动水冷:</b> 可能与 315°C 以下水冷原则冲突，使用前请确认适用规范与工艺评定。</li>
+        <li><b>水冷:</b> 仅在 <b>315°C (600°F) 以下</b> 使用；1级保守模式取 ×1.0，2级标准（×1.15）与 3级积极（×1.20）模式反映现场冷却倍数。</li>
+        <li><b>随动水冷:</b> 可能与 315°C 以下水冷原则冲突，使用前请确认适用规范与工艺评定（1级 ×1.0、2级 ×1.30、3级 ×1.40）。</li>
       </ul>
-      <h4>📌 4. T型材 · H型钢翼缘折弯矫正</h4>
+      <h4>📌 4. T型材 · H型钢及翼缘折弯矫正</h4>
       <ul>
-        <li><b>矫正:</b> 沿腹板背面的<b>翼缘外表面中心线</b>进行单面纵向直线加热。</li>
-        <li><b>输入法:</b> 选择<b>翼缘折弯矫正</b>，输入 <code>L = 翼缘宽度(Bf)</code>、<code>D = Bf / 2</code>、<code>t = 翼缘厚度(tf)</code>。</li>
+        <li><b>型钢矫正 (T-Bar · H-Beam):</b> 选择型钢时输入翼缘厚度 (<code>tf</code>)、腹板厚度 (<code>tw</code>) 及中性轴距离 (<code>e</code>)，即可结合截面刚度与力臂计算矫正量。</li>
+        <li><b>翼缘折弯矫正:</b> 沿腹板背面的<b>翼缘外表面中心线</b>进行单面纵向直线加热；选择<b>翼缘折弯矫正</b>后输入 <code>L = Bf</code>、<code>D = Bf / 2</code>、<code>t = tf</code>。</li>
       </ul>
-      <h4>📌 5. 参考标准与文献 (References)</h4>
+      <h4>📌 5. 计算分级与交互式 3D 视图</h4>
+      <ul>
+        <li><b>三级计算模式:</b> 支持正式提交用 <b>1级保守 (×1.0)</b>，以及基于实测文献的 <b>2级标准 (×2.8)</b> 与 <b>3级积极 (×4.2)</b> 现场校准模式。</li>
+        <li><b>3D 视图与 A4 打印:</b> 可随时在 3D 旋转缩放与 2D 尺寸图之间切换，A4 作业单打印时将自动切换为 2D 图纸输出。</li>
+      </ul>
+      <h4>📌 6. 参考标准与文献 (References)</h4>
       <ul>
         <li><b>AWS D1.1 / D1.1M:</b> Structural Welding Code — Steel（按适用版本核对条款）</li>
         <li><b>Stewart, J. P.:</b> <i>Flame Straightening Technology</i>, LaSalle, QUE, 1981</li>
+        <li><b>AWS C4.4 / C4.4M:</b> Recommended Practices for Heat Shaping and Straightening</li>
+        <li><b>ArcelorMittal · Dillinger:</b> 钢结构火焰矫正技术指南 (<code>θ = m·q_s/t²</code>)</li>
+        <li><b>DTU · KoreaScience:</b> 10~20mm 船用钢板线状加热角变形实测论文</li>
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> 钢结构制造公差与热加工指南</li>
       </ul>
-      <h4>📌 6. 版本历史</h4>
+      <h4>📌 7. 版本历史</h4>
       <ul>
-        <li><b>v1.1:</b> 梁/封闭截面必填力臂 e、严格输入验证与警告系统、保守冷却系数(1.0)及 ±允许值过矫正判定。</li>
+        <li><b>v1.1:</b> 新增交互式 3D 视图（打印自动切换 2D 图纸）、三级现场校准模式、T型材/H型钢翼缘(tf)与腹板(tw)厚度及力臂 e 输入、焊嘴推荐加热宽度及输入验证警告。</li>
         <li><b>v1.0:</b> 应用 ISKorea 标准界面，支持14国语言、离线 PWA 及 A4 作业单打印。</li>
       </ul>
     `

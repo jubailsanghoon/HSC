@@ -11,6 +11,12 @@
 
   <title>가열 교정 계산기 (Heat Straightening Calculator) | AWS D1.1 · DNV</title>
   <meta name="description" content="강구조물 용접 변형 가열 교정(Heat Straightening) 선형 수축량, 수직 교정량, 권장 가열 횟수 및 안전 온도(≤650°C) 실시간 계산 및 A4 작업지시서 출력 웹앱." />
+  <link rel="canonical" href="https://hsc.iskorea.org/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hsc.iskorea.org/" />
+  <meta property="og:title" content="가열 교정 계산기 (Heat Straightening Calculator) | AWS D1.1 · DNV" />
+  <meta property="og:description" content="강구조물 용접 변형 가열 교정(Heat Straightening) 선형 수축량, 수직 교정량, 권장 가열 횟수 및 안전 온도(≤650°C) 실시간 계산 및 A4 작업지시서 출력 웹앱." />
+  <meta property="og:image" content="https://hsc.iskorea.org/icons/hsc-icon-512.png" />
   <link rel="icon" type="image/svg+xml" href="icons/hsc-favicon.svg?v=1.3" />
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.3" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/hsc-favicon-32.png?v=1.3" />
@@ -19,7 +25,7 @@
   <link rel="manifest" href="manifest.json" />
 
   <link rel="stylesheet" href="shared-header-kit/header-kit.css?v=20261210" />
-  <link rel="stylesheet" href="css/style.css?v=1.3.2" />
+  <link rel="stylesheet" href="css/style.css?v=1.3.13" />
 
   <script>
     (function () {
@@ -119,7 +125,13 @@
         <h2 data-i18n="printTitle">가열 교정 작업 계산서</h2>
         <div class="print-subtitle" data-i18n="printSubtitle">Heat Straightening Work Sheet</div>
       </div>
-      <div id="printCompanyBrand" class="print-brand-box"></div>
+      <div class="print-header-right">
+        <div id="printCompanyBrand" class="print-brand-box"></div>
+        <div id="printQrWrap" class="print-qr-wrap">
+          <div id="printQrBox" class="print-qr-box"></div>
+          <span id="printQrCaption" class="print-qr-caption" data-i18n="lblPrintQrHint">QR · 조건/3D</span>
+        </div>
+      </div>
     </div>
 
     <!-- A4 인쇄 전용 프로젝트·부재 메타 바 -->
@@ -167,7 +179,7 @@
             <span class="card-badge" data-i18n="secStructBadge">구속도 자동 추천</span>
           </div>
           <div class="form-field" style="margin-bottom: 12px;">
-            <label for="restraintLevel" data-i18n="lblRestraintLevel">구속도 등급 (경험적 보정 · 사내 기준)</label>
+            <label for="restraintLevel" data-i18n="lblRestraintLevel">구속 조건 (현장 적용 기준)</label>
             <select id="restraintLevel" class="form-select">
               <option value="low" data-i18n="optRestraintLow" selected>Low Restraint (저구속 · 부재 이동 자유로움 · ×1.00)</option>
               <option value="medium" data-i18n="optRestraintMedium">Medium Restraint (중구속 · 구조물 부착으로 이동 제한 · ×1.20)</option>
@@ -197,6 +209,19 @@
               </div>
             </div>
           </div>
+          <div id="webThicknessGroup" class="form-field hidden" style="margin-top: 12px;">
+            <label for="webThickness" id="lblWebThickness" data-i18n="lblWebThickness">웨브 두께 (tw)</label>
+            <div class="input-box">
+              <input type="number" id="webThickness" min="4" step="1" value="10" />
+              <span class="input-unit">mm</span>
+            </div>
+          </div>
+          <div id="beamPresetGroup" class="form-field no-print" style="margin-top: 12px;">
+            <label for="beamPresetSelect" id="lblBeamPreset" data-i18n="lblBeamPreset">표준 형강 프리셋 (KS · JIS · ASTM)</label>
+            <select id="beamPresetSelect" class="form-select">
+              <option value="" data-i18n="optBeamPresetNone">-- 표준 형강 선택 (tf · tw · B · e 자동 입력) --</option>
+            </select>
+          </div>
         </section>
 
         <!-- 2. 부재 치수 및 초기 변형 -->
@@ -205,7 +230,7 @@
             <h2 class="card-title">📏 <span data-i18n="secDimTitle">부재 치수 및 초기 변형</span></h2>
             <span class="card-badge" data-i18n="secDimBadge">mm 기준</span>
           </div>
-          <div class="form-grid-3">
+          <div class="form-grid-equal" style="margin-bottom: 12px;">
             <div class="form-field">
               <label for="totalLength" id="lblDimL" data-i18n="lblDimL">전체 길이 (L)</label>
               <div class="input-box">
@@ -213,6 +238,15 @@
                 <span class="input-unit">mm</span>
               </div>
             </div>
+            <div class="form-field">
+              <label for="memberWidth" data-i18n="lblMemberWidth">부재 폭 (B)</label>
+              <div class="input-box">
+                <input type="number" id="memberWidth" value="1000" step="50" min="50" />
+                <span class="input-unit">mm</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-grid-equal">
             <div class="form-field">
               <div class="label-with-action">
                 <label for="weldPosition" data-i18n="lblDimD">용접부 위치 (D)</label>
@@ -259,8 +293,7 @@
             <div class="form-field">
               <label for="toleranceStandard" data-i18n="lblToleranceStd">허용 변형 규격 기준</label>
               <select id="toleranceStandard" class="form-select">
-                <option value="provisional" data-i18n="optTolProvisional" selected>사내 잠정 기준 (max 3.0, L/1000)</option>
-                <option value="en1090_c2" data-i18n="optTolEnC2">EN 1090-2 Class 2 (정밀 · L/1000 · Bf/150)</option>
+                <option value="en1090_c2" data-i18n="optTolEnC2" selected>EN 1090-2 Class 2 (정밀 · L/1000 · Bf/150)</option>
                 <option value="en1090_c1" data-i18n="optTolEnC1">EN 1090-2 Class 1 (일반 · L/1000 · Bf/100)</option>
                 <option value="aws_d11" data-i18n="optTolAws">AWS D1.1 Cl. 7.22 / 5.22 (보 직진도)</option>
                 <option value="iacs_47" data-i18n="optTolIacs">IACS Rec. 47 (조선 · 보강판 4 mm)</option>
@@ -270,7 +303,7 @@
             <div id="customAllowableGroup" class="form-field hidden">
               <label for="customAllowable" data-i18n="lblCustomAllowable">허용 변형 한계 (mm)</label>
               <div class="input-box">
-                <input type="number" id="customAllowable" step="0.5" min="0.5" placeholder="mm" />
+                <input type="number" id="customAllowable" step="0.5" min="0.5" placeholder="3.0" />
                 <span class="input-unit">mm</span>
               </div>
             </div>
@@ -309,21 +342,7 @@
               </select>
             </div>
           </div>
-          <div id="heatLengthGroup" class="form-field" style="margin-bottom: 12px;">
-            <label for="heatLength" data-i18n="lblHeatLength">선상 가열 길이 (mm, 선택)</label>
-            <div class="input-box">
-              <input type="number" id="heatLength" step="50" min="1" placeholder="Optional" />
-              <span class="input-unit">mm</span>
-            </div>
-          </div>
-          <div class="form-field hidden" id="veeGroup" style="margin-bottom: 12px;">
-            <label for="veeDepth" data-i18n="lblVeeDepth">쐐기 깊이 (d_vee)</label>
-            <div class="input-box">
-              <input type="number" id="veeDepth" value="150" step="10" min="20" />
-              <span class="input-unit">mm</span>
-            </div>
-          </div>
-          <div class="form-grid-3">
+          <div class="form-grid-equal" style="margin-bottom: 12px;">
             <div class="form-field">
               <label for="restraintFactor" data-i18n="lblRestraint">구속도 계수 (c)</label>
               <div class="input-box">
@@ -337,6 +356,22 @@
                 <span class="input-unit">°C</span>
               </div>
             </div>
+          </div>
+          <div id="widthAndVeeRow" class="form-grid-equal">
+            <div id="heatLengthGroup" class="form-field">
+              <label for="heatLength" data-i18n="lblHeatLength">선상 가열 길이 (mm, 선택)</label>
+              <div class="input-box">
+                <input type="number" id="heatLength" step="50" min="1" placeholder="Optional" />
+                <span class="input-unit">mm</span>
+              </div>
+            </div>
+            <div class="form-field hidden" id="veeGroup">
+              <label for="veeDepth" data-i18n="lblVeeDepth">쐐기 깊이 (d_vee)</label>
+              <div class="input-box">
+                <input type="number" id="veeDepth" value="150" step="10" min="20" />
+                <span class="input-unit">mm</span>
+              </div>
+            </div>
             <div class="form-field">
               <label for="heatWidth" id="lblWidth" data-i18n="lblWidth">가열 폭 (W, mm)</label>
               <div class="input-box">
@@ -346,9 +381,10 @@
             </div>
           </div>
 
-          <div class="lever-helper-row no-print" style="margin-top: 8px;">
-            <input type="number" id="targetCorrHelper" class="lever-helper-input" style="width: 175px;" step="0.5" min="0.5" placeholder="목표 1회 교정량 (mm)" data-i18n-placeholder="placeholderTargetCorr" />
+          <div class="lever-helper-row no-print" style="margin-top: 8px; flex-wrap: wrap;">
+            <input type="number" id="targetCorrHelper" class="lever-helper-input" step="0.5" min="0.5" placeholder="목표 1회 교정량 (mm)" data-i18n-placeholder="placeholderTargetCorr" />
             <button type="button" id="btnSolveWidth" class="rec-mini-btn" data-i18n="btnSolveWidth">W 역산 적용</button>
+            <button type="button" id="btnApplyRecWidth" class="rec-mini-btn">권장 W 적용 (50mm)</button>
           </div>
 
           <div class="form-field" style="margin-top: 12px;">
@@ -388,11 +424,15 @@
         <section class="outline-card">
           <div class="card-header-row">
             <h2 class="card-title">🎨 <span data-i18n="secSketchTitle">교정 거동 시각화 스케치</span></h2>
-            <span class="card-badge" data-i18n="secSketchBadge">실시간 도면</span>
+            <div class="sketch-3d-tools no-print">
+              <button type="button" id="btnToggle3D" class="rec-mini-btn active" data-i18n="btnView2D">2D 도면</button>
+              <button type="button" id="btnReset3D" class="rec-mini-btn" title="Reset 3D">↺</button>
+            </div>
           </div>
           <div class="sketch-wrap">
             <canvas id="straighteningSketch" width="700" height="280"></canvas>
           </div>
+          <div id="pro3dSampleBanner" class="pro-sample-banner hidden no-print"></div>
         </section>
 
         <!-- 5. 실시간 예측 결과 -->
@@ -401,6 +441,7 @@
             <h2 class="card-title">📊 <span data-i18n="secResultTitle">실시간 예측 결과</span></h2>
             <span class="card-badge" data-i18n="secResultBadge">열탄소성 해석</span>
           </div>
+          <div id="proHighSampleBanner" class="pro-sample-banner hidden no-print"></div>
 
           <div id="tempSafetyBanner" class="status-banner pass"></div>
           <div id="steelColorGuide" class="steel-color-guide">
@@ -435,7 +476,7 @@
 
           <div id="cycleResultBox" class="cycle-box hidden">
             <div class="cycle-row">
-              <strong data-i18n="cycleRec">권장 가열 횟수</strong>
+              <strong id="lblCycleRec" data-i18n="cycleRec">권장 가열 횟수</strong>
               <span class="cycle-num" id="recCyclesVal">0</span>
             </div>
             <div class="cycle-row">
@@ -476,12 +517,13 @@
     </div>
 
     <!-- 저장된 이력 아코디언 (기본 접힘) -->
-    <details class="records-accordion no-print">
+    <details id="recordsAccordion" class="records-accordion no-print">
       <summary class="records-summary">
         <div class="records-title-wrap">
           <span>📋</span>
           <span data-i18n="recordsTitle">저장된 가열 교정 이력</span>
           <span id="recordsCountBadge" class="count-badge">0</span>
+          <span id="recordsToggleBtn" class="rec-mini-btn records-toggle-pill" data-i18n="btnExpand">▼ 펼치기</span>
         </div>
         <div class="records-tools" onclick="event.stopPropagation()">
           <button type="button" class="rec-mini-btn" id="btnExportCSV" data-i18n="btnExportCSV">📊 CSV 내보내기</button>
@@ -526,6 +568,7 @@
     </details>
 
     <!-- A4 인쇄 전용 현장 안전 수칙 -->
+    <div id="printProWatermark" class="print-only print-pro-watermark hidden">SAMPLE · PRO ONLY</div>
     <div class="print-only print-only-notes">
       <h3 data-i18n="printNotes">4. 현장 작업 안전 수칙 (AWS D1.1 / DNV 기준)</h3>
       <div data-i18n-html="printNoteBody"></div>
@@ -578,7 +621,7 @@
   <footer class="app-footer isk-footer-bar">
     <a href="https://iskorea.org/" target="_blank" rel="noopener" class="isk-home-link" title="ISKorea Solutions">
       <img src="shared-header-kit/icons/iskorea-logo.png" alt="ISKorea" />
-      <span>ISKorea</span>
+      <span>ISKorea Solutions</span>
     </a>
     <div class="isk-footer-right">
       <div>Heat Straightening Calculator v1.1 · ISKorea Solutions</div>
@@ -589,16 +632,19 @@
   <!-- 모듈 스크립트 -->
   <script src="shared-header-kit/header-kit.js?v=20261203"></script>
   <script src="shared-header-kit/company-brand.js?v=1.2.1"></script>
-  <script src="locales/ko.js?v=1.1.0"></script>
-  <script src="locales/en.js?v=1.1.0"></script>
-  <script src="js/i18n.js?v=1.1.0"></script>
-  <script src="js/calculator.js?v=1.1.0"></script>
-  <script src="js/sketch.js?v=1.1.0"></script>
-  <script src="js/data_store.js?v=1.1.0"></script>
-  <script src="js/records_ui.js?v=1.1.0"></script>
-  <script src="js/help_manual.js?v=1.1.0"></script>
-  <script src="js/auth_license.js?v=1.1.0"></script>
-  <script src="js/main.js?v=1.2.0"></script>
+  <script src="locales/ko.js?v=1.2.16"></script>
+  <script src="locales/en.js?v=1.2.16"></script>
+  <script src="js/i18n.js?v=1.2.11"></script>
+  <script src="js/calculator.js?v=1.2.8"></script>
+  <script src="js/beam_presets.js?v=1.0.0"></script>
+  <script src="js/qr_code.js?v=1.0.3"></script>
+  <script src="js/sketch.js?v=1.2.8"></script>
+  <script src="js/sketch_3d.js?v=1.0.7"></script>
+  <script src="js/data_store.js?v=1.2.7"></script>
+  <script src="js/records_ui.js?v=1.2.9"></script>
+  <script src="js/help_manual.js?v=1.2.6"></script>
+  <script src="js/auth_license.js?v=1.2.7"></script>
+  <script src="js/main.js?v=1.3.14"></script>
 
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

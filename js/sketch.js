@@ -162,8 +162,9 @@
 
       const cx = padX + drawWidth + 46;
       const cy = midY - 2;
+      const twVis = Math.max(4, Math.min(10, Math.round((params.webThickness || params.t || 10) * 0.4)));
       ctx.fillStyle = structStroke;
-      ctx.fillRect(cx - 3, cy - 11, 6, 26);
+      ctx.fillRect(cx - twVis / 2, cy - 11, twVis, 26);
 
       // 플랜지 꺾임(Cupping) 단면 표현
       ctx.strokeStyle = structStroke;
@@ -211,8 +212,9 @@
 
       const cx = padX + drawWidth + 46;
       const cy = midY - 2;
+      const twVis = Math.max(4, Math.min(10, Math.round((params.webThickness || params.t || 10) * 0.4)));
       ctx.fillStyle = structStroke;
-      ctx.fillRect(cx - 3, cy - 11, 6, 22);
+      ctx.fillRect(cx - twVis / 2, cy - 11, twVis, 22);
 
       // 상·하 플랜지 꺾임(Cupping) 단면 표현
       ctx.strokeStyle = structStroke;
@@ -634,19 +636,52 @@
       ctx.setLineDash([]);
     });
 
-    // 지그재그 원형 스폿 가열 패턴
-    const spots = [
-      [pCx, pCy],
-      [pCx - 52, pCy], [pCx + 52, pCy],
-      [pCx - 26, pCy - 34], [pCx + 26, pCy - 34],
-      [pCx - 26, pCy + 34], [pCx + 26, pCy + 34]
-    ];
+    // 계산된 권장 스폿 개수 기반 지그재그 원형 스폿 가열 패턴
+    const totalSpots = (result.spotLayout && result.spotLayout.totalSpots > 0)
+      ? result.spotLayout.totalSpots
+      : Math.max(0, result.recCycles || 0);
+    const drawCount = Math.min(totalSpots, 24);
+    const spots = [];
+    if (drawCount === 1) {
+      spots.push([pCx, pCy]);
+    } else if (drawCount === 2) {
+      spots.push([pCx - 38, pCy], [pCx + 38, pCy]);
+    } else if (drawCount === 3) {
+      spots.push([pCx, pCy - 22], [pCx - 40, pCy + 18], [pCx + 40, pCy + 18]);
+    } else if (drawCount === 4) {
+      spots.push(
+        [pCx - 36, pCy - 20], [pCx + 36, pCy - 20],
+        [pCx - 18, pCy + 20], [pCx + 54, pCy + 20]
+      );
+      // 중앙 정렬 보정
+      spots.forEach((pt) => { pt[0] -= 9; });
+    } else if (drawCount > 4) {
+      const rows = Math.min(4, Math.max(2, Math.round(Math.sqrt(drawCount / 1.6))));
+      const baseCols = Math.ceil(drawCount / rows);
+      const xSpan = Math.min(180, (baseCols - 1) * 44);
+      const ySpan = Math.min(104, (rows - 1) * 34);
+      const dx = baseCols > 1 ? xSpan / (baseCols - 1) : 0;
+      const dy = rows > 1 ? ySpan / (rows - 1) : 0;
+      let left = drawCount;
+      for (let r = 0; r < rows && left > 0; r++) {
+        const cnt = Math.min(left, Math.ceil(left / (rows - r)));
+        const rowW = (cnt - 1) * dx;
+        const stagger = (r % 2 === 1 && cnt < baseCols) ? 0 : (r % 2 === 1 ? dx * 0.22 : -dx * 0.11);
+        const startX = pCx - rowW / 2 + stagger;
+        const sy = pCy - ySpan / 2 + r * dy;
+        for (let c = 0; c < cnt; c++) {
+          spots.push([startX + c * dx, sy]);
+        }
+        left -= cnt;
+      }
+    }
+    const spotR = drawCount > 12 ? 7 : 9.5;
     spots.forEach(([sx, sy]) => {
       ctx.beginPath();
       ctx.fillStyle = heatFill;
       ctx.strokeStyle = heatColor;
       ctx.lineWidth = 2;
-      ctx.arc(sx, sy, 9.5, 0, Math.PI * 2);
+      ctx.arc(sx, sy, spotR, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
     });
@@ -657,7 +692,8 @@
     ctx.fillStyle = colorText;
     ctx.fillText(labels.cvsTopView || '평면도 (스폿 배열)', pCx, 30);
 
-    const pitchLbl = `Ø${W} mm · ${labels.cvsSpotPitch || '피치'} ≈ ${pitch} mm`;
+    const cntTxt = totalSpots > 0 ? ` · ${totalSpots}${labels.spotUnit ? ' ' + labels.spotUnit : ''}` : '';
+    const pitchLbl = `Ø${W} mm · ${labels.cvsSpotPitch || '피치'} ≈ ${pitch} mm${cntTxt}`;
     const pitchW = ctx.measureText(pitchLbl).width + 16;
     ctx.fillStyle = bgLabel;
     ctx.strokeStyle = heatColor;
@@ -829,7 +865,8 @@
     // 3. 구조물 형상별 오버레이 & 가열 방향 화살표
     drawStructureOverlay(ctx, structType, {
       padX, drawWidth, midY, weldX, peakY,
-      weldSide, dirSign, isDark, colorWeld
+      weldSide, dirSign, isDark, colorWeld,
+      webThickness: result.webThickness, t: result.t
     });
 
     // 4. 용접부 포인트 마커 (연속 용접선 구조물인 tbar/hbeam/box는 점 대신 가열 밴드 라인으로 표시)

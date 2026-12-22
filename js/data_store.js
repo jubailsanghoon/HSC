@@ -77,7 +77,7 @@
     if (!rows || rows.length === 0) return false;
 
     const headers = [
-      'savedAt', 'projectName', 'blockNo', 'drawingNo', 'restraintLevel', 'structureType', 'steelGrade', 'calcMode', 'weldSide', 'heatingPattern', 'leverArm_mm', 'heatLength_mm', 'toleranceStandard', 'customAllowable_mm', 'veeDepth_mm', 'thickness_mm', 'totalLength_mm',
+      'savedAt', 'projectName', 'blockNo', 'drawingNo', 'restraintLevel', 'structureType', 'steelGrade', 'calcMode', 'weldSide', 'heatingPattern', 'leverArm_mm', 'heatLength_mm', 'toleranceStandard', 'customAllowable_mm', 'veeDepth_mm', 'thickness_mm', 'webThickness_mm', 'totalLength_mm', 'memberWidth_mm',
       'weldPosition_mm', 'initialDistortion_mm', 'restraintFactor',
       'targetTemp_C', 'heatWidth_mm', 'coolingMethod',
       'deltaL_mm', 'deltaVerticalSingle_mm', 'deltaVerticalBoth_mm',

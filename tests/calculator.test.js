@@ -174,11 +174,13 @@ assert.strictEqual(cBig.c, 1);
 assert.ok(has(cBig, 'C_CLAMPED'));
 assert.ok(near(cBig.deltaVertical, run({ restraintFactor: 1 }).deltaVertical), 'c=2.5 behaves as c=1 (no 29mm blow-up)');
 
-// 6. 허용 변형 (수식 유지 · 잠정 표기)
+// 6. 허용 변형 (기본 규격: EN 1090-2 Class 2)
 assert.strictEqual(calc.getAllowableDistortion('free', 2000), 3.0);
-assert.strictEqual(calc.getAllowableDistortion('flange', 400), 4.0);
-assert.strictEqual(calc.getAllowableDetail('free', 2000).isProvisional, true);
-assert.ok(has(run({}), 'ALLOWABLE_PROVISIONAL'));
+assert.strictEqual(calc.getAllowableDistortion('flange', 450), 3.0);
+assert.strictEqual(calc.getAllowableDetail('free', 2000).isProvisional, false);
+assert.strictEqual(calc.getAllowableDetail('free', 2000).stdCode, 'EN 1090-2 (Class 2)');
+assert.ok(!has(run({}), 'ALLOWABLE_PROVISIONAL'));
+assert.strictEqual(run({ toleranceStandard: 'provisional' }).toleranceStandard, 'en1090_c2');
 
 const resPass = run({ currentDistortion: 2.5 });
 assert.strictEqual(resPass.isDistortionPass, true);
@@ -230,8 +232,137 @@ assert.ok(has(mAgg, 'CALC_MODE_EMPIRICAL'));
 assert.ok(mAgg.deltaVertical > mStd.deltaVertical && mStd.deltaVertical > mCon.deltaVertical);
 assert.ok(mAgg.recCycles <= mStd.recCycles && mStd.recCycles <= mCon.recCycles);
 
+// 6-g. 쐐기 가열 FHWA-IF-99-004 참고 비교값 (φ_b = 0.0147 * sin(ψ/3))
+const veeRef = run({ structureType: 'hbeam', heatingPattern: 'vee', veeDepth: 150, heatWidth: 80, restraintFactor: 0.40 });
+assert.ok(veeRef.fhwaVeeRef && veeRef.fhwaVeeRef.phiMrad > 0 && veeRef.fhwaVeeRef.deltaV > 0);
+assert.strictEqual(run({}).fhwaVeeRef, null);
+
+// 6-h. 점 가열(spot) 권장 스폿 개수 및 지그재그 배열(spotLayout)
+const spotRes = run({ heatingPattern: 'spot', thickness: 10, currentDistortion: 8, heatWidth: 40 });
+assert.ok(spotRes.spotLayout && spotRes.spotLayout.totalSpots === spotRes.recCycles);
+assert.ok(spotRes.spotLayout.rows >= 1 && spotRes.spotLayout.spotsPerRow >= 1);
+assert.strictEqual(run({}).spotLayout, null);
+
+// 6-i. 부재 폭(memberWidth): 선상 가열 시간 연동 및 쐐기 깊이 초과 경고
+const mwLine = run({ memberWidth: 1600 });
+assert.strictEqual(mwLine.memberWidth, 1600);
+assert.strictEqual(mwLine.workEst.heatTimeBasis, 'length');
+assert.strictEqual(mwLine.workEst.heatMin, Math.ceil(1600 / 160));
+const mwVeeWarn = run({ heatingPattern: 'vee', veeDepth: 200, memberWidth: 150 });
+assert.ok(has(mwVeeWarn, 'VEE_EXCEEDS_WIDTH'));
+
+// 6-j. 두께·토치 팁 기준 권장 가열폭(W) 자동 제안
+assert.strictEqual(calc.getRecommendedHeatWidth(8, 'line').rec, 30);
+assert.strictEqual(calc.getRecommendedHeatWidth(15, 'line').rec, 50);
+assert.strictEqual(calc.getRecommendedHeatWidth(25, 'line').rec, 75);
+assert.strictEqual(calc.getRecommendedHeatWidth(40, 'line').rec, 110);
+assert.strictEqual(calc.getRecommendedHeatWidth(15, 'spot').rec, 45);
+
 const resLastW = run({}); // D=1000: 1회 3.48mm, 3회 후 잔류 -0.44mm → 3회차 잔류 0 목표 가열폭 역산
 assert.ok(resLastW.lastPassWidthMm > 0 && resLastW.lastPassWidthMm < 50);
+
+// 6-k. T-Bar / H-Beam 플랜지(tf) 및 웨브 두께(tw) 입력 영향 검증
+const beamThinWeb = run({ structureType: 'hbeam', thickness: 20, webThickness: 10, leverArm: 100, restraintFactor: 0.40 });
+const beamEqualWeb = run({ structureType: 'hbeam', thickness: 20, webThickness: 20, leverArm: 100, restraintFactor: 0.40 });
+const beamThickWeb = run({ structureType: 'hbeam', thickness: 20, webThickness: 30, leverArm: 100, restraintFactor: 0.40 });
+assert.ok(beamThinWeb.valid && beamEqualWeb.valid && beamThickWeb.valid);
+assert.strictEqual(beamEqualWeb.webFactor, 1.0);
+assert.ok(beamThinWeb.deltaVertical > beamEqualWeb.deltaVertical && beamEqualWeb.deltaVertical > beamThickWeb.deltaVertical);
+assert.strictEqual(run({ structureType: 'tbar', thickness: 15, webThickness: 3, leverArm: 80 }).valid, false);
+assert.ok(calc.getRecommendedRestraint('hbeam', 20, 'low', 10) <= calc.getRecommendedRestraint('hbeam', 20, 'low', 30));
+
+// 6-l. 표준 형강 프리셋 (KS / JIS / ASTM H-Beam · T-Bar) 단위 테스트
+const beamPresets = require('../js/beam_presets.js');
+assert.strictEqual(beamPresets.computeNeutralAxis('hbeam', 400, 200, 8, 13), 200);
+const tbarE = beamPresets.computeNeutralAxis('tbar', 300, 150, 10, 16);
+assert.ok(tbarE > 150 && tbarE < 300 && tbarE >= 16, `unexpected tbar lever arm: ${tbarE}`);
+assert.strictEqual(beamPresets.computeNeutralAxis('hbeam', 0, 200, 8, 13), null);
+assert.strictEqual(beamPresets.computeNeutralAxis('tbar', 16, 150, 10, 16), null);
+assert.strictEqual(beamPresets.computeNeutralAxis('hbeam', NaN, 200, 8, 13), null);
+assert.ok(beamPresets.getPresets('hbeam').length >= 10);
+assert.ok(beamPresets.getPresets('tbar').length >= 6);
+const pH400 = beamPresets.findById('ks_h400');
+const pW12 = beamPresets.findById('astm_w12x50');
+const pT300 = beamPresets.findById('ship_t300');
+assert.ok(pH400 && pW12 && pT300);
+const resPreset = run({
+  structureType: pH400.type,
+  thickness: pH400.tf,
+  webThickness: pH400.tw,
+  memberWidth: pH400.B,
+  leverArm: pH400.e
+});
+assert.ok(resPreset.valid && resPreset.leverArm === 200);
+
+// 6-m. 오프라인 QR 코드 생성기 & 공유 URL 인코딩/디코딩 검증
+const qrCode = require('../js/qr_code.js');
+const shareInput = {
+  projectName: '선체 블록 테스트',
+  blockNo: 'B-104',
+  drawingNo: 'DWG-01',
+  structureType: 'hbeam',
+  thickness: '13',
+  webThickness: '8',
+  leverArm: '200',
+  totalLength: '2000',
+  memberWidth: '200',
+  weldPosition: '1000',
+  currentDistortion: '10',
+  targetTemp: '600',
+  heatWidth: '50'
+};
+const token = qrCode.encodeShareParams(shareInput);
+assert.ok(token && !token.includes('+') && !token.includes('/') && !token.includes('='));
+const decoded = qrCode.decodeShareParams(token);
+assert.strictEqual(decoded.projectName, '선체 블록 테스트');
+assert.strictEqual(decoded.structureType, 'hbeam');
+assert.strictEqual(decoded.leverArm, '200');
+assert.strictEqual(qrCode.decodeShareParams('invalid!!!'), null);
+assert.strictEqual(qrCode.decodeShareParams(''), null);
+
+const shareUrl = qrCode.buildShareUrl(shareInput, 'https://hsc.iskorea.org/');
+assert.ok(shareUrl.startsWith('https://hsc.iskorea.org/?s='));
+const qrMat = qrCode.generateMatrix(shareUrl);
+assert.ok(qrMat && qrMat.version >= 1 && qrMat.version <= 10);
+assert.strictEqual(qrMat.size, qrMat.version * 4 + 17);
+// 좌상/우상/좌하 파인더 모서리 검증
+[[0, 0], [0, qrMat.size - 7], [qrMat.size - 7, 0]].forEach(([tr, lc]) => {
+  assert.strictEqual(qrMat.modules[tr][lc], 1);
+  assert.strictEqual(qrMat.modules[tr + 3][lc + 3], 1);
+  assert.strictEqual(qrMat.modules[tr + 1][lc + 1], 0);
+});
+// 타이밍 패턴 교번 검증
+for (let i = 8; i < qrMat.size - 8; i++) {
+  assert.strictEqual(qrMat.modules[6][i], i % 2 === 0 ? 1 : 0);
+  assert.strictEqual(qrMat.modules[i][6], i % 2 === 0 ? 1 : 0);
+}
+const qrSvg = qrCode.toSvg(shareUrl, 44);
+assert.ok(qrSvg.startsWith('<svg') && qrSvg.includes('<path'));
+const fallbackUrl = qrCode.buildShareUrl({}, 'https://hsc.iskorea.org/');
+assert.strictEqual(fallbackUrl, 'https://hsc.iskorea.org/');
+assert.ok(qrCode.toSvg(fallbackUrl, 52).startsWith('<svg'));
+const fullShareInput = {
+  projectName: 'HULL-2026-001', blockNo: 'BLOCK-104-A', drawingNo: 'DWG-2026-001',
+  restraintLevel: 'high', structureType: 'hbeam', steelGrade: 'tmcp', calcMode: 'standard',
+  thickness: '15', webThickness: '10', totalLength: '2000', memberWidth: '1000',
+  weldPosition: '1000', currentDistortion: '10.0', weldSide: 'top', heatingPattern: 'vee',
+  leverArm: '200', heatLengthMm: '1000', toleranceStandard: 'en1090_c2',
+  veeDepth: '180', restraintFactor: '0.40', targetTemp: '600', heatWidth: '50',
+  coolingMethod: 'trailingWater', travelSpeed: '180', delayTime: '0.8'
+};
+const fullToken = qrCode.encodeShareParams(fullShareInput, false);
+const fullDecoded = qrCode.decodeShareParams(fullToken);
+assert.strictEqual(fullDecoded.structureType, 'hbeam');
+assert.strictEqual(fullDecoded.restraintLevel, 'high');
+assert.strictEqual(fullDecoded.heatingPattern, 'vee');
+assert.strictEqual(fullDecoded.veeDepth, '180');
+assert.strictEqual(fullDecoded.coolingMethod, 'trailingWater');
+assert.strictEqual(fullDecoded.travelSpeed, '180');
+assert.strictEqual(fullDecoded.delayTime, '0.8');
+const fullProUrl = qrCode.buildShareUrl(fullShareInput, 'https://hsc.iskorea.org/');
+assert.ok(qrCode.toSvg(fullProUrl, 44).startsWith('<svg'), 'full Pro params QR should fit in V10');
+assert.strictEqual(qrCode.generateMatrix(''), null);
+assert.strictEqual(qrCode.toSvg('x'.repeat(500), 44), '');
 
 // 7. 14개 로케일 키 누락 검증 (신규 키 포함)
 const langs = ['ko', 'en', 'zh', 'ja', 'es', 'vi', 'id', 'th', 'hi', 'bn', 'pt', 'tr', 'de', 'pl'];

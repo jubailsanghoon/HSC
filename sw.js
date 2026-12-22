@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hsc-pro-v1.1.17';
+const CACHE_NAME = 'hsc-pro-v1.1.56';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -45,7 +45,10 @@ const CORE_ASSETS = [
   './locales/pl.js',
   './js/i18n.js',
   './js/calculator.js',
+  './js/beam_presets.js',
+  './js/qr_code.js',
   './js/sketch.js',
+  './js/sketch_3d.js',
   './js/data_store.js',
   './js/records_ui.js',
   './js/help_manual.js',
