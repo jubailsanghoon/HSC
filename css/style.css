@@ -327,6 +327,35 @@ html.dark #proBadge.hdr-btn-pro.is-pro {
   border-left-color: var(--brand-primary);
 }
 
+.duplex-advisory {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1.5px solid #dc2626;
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-size: 12px;
+  line-height: 1.52;
+}
+html.dark .duplex-advisory {
+  background: rgba(127, 29, 29, 0.25);
+  border-color: #f87171;
+  color: #fecaca;
+}
+.duplex-advisory strong {
+  color: #b91c1c;
+}
+html.dark .duplex-advisory strong {
+  color: #fca5a5;
+}
+.duplex-advisory ul {
+  margin: 5px 0 0 18px;
+  padding: 0;
+}
+.duplex-advisory li {
+  margin: 2px 0;
+}
+
 .act-btn:disabled {
   opacity: 0.48;
   cursor: not-allowed;
@@ -1366,6 +1395,25 @@ html.dark .act-btn.primary:hover {
     line-height: 1.22;
     border-radius: 4px;
   }
+  .duplex-advisory {
+    margin-top: 4px !important;
+    padding: 4px 7px !important;
+    font-size: 8px !important;
+    line-height: 1.24 !important;
+    border-radius: 4px !important;
+    border: 1px solid #dc2626 !important;
+    background: #fef2f2 !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    break-inside: avoid;
+  }
+  .duplex-advisory ul {
+    margin: 2px 0 0 14px !important;
+  }
+  .duplex-advisory li {
+    margin: 1px 0 !important;
+  }
   .field-hint {
     font-size: 8.5px;
   }
@@ -1413,6 +1461,13 @@ html.dark .act-btn.primary:hover {
     justify-content: space-between;
     gap: 8px;
     flex-wrap: wrap;
+  }
+  .print-qc-grid.print-qc-duplex {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px 8px;
+    font-size: 8.2px;
+    line-height: 1.22;
   }
   .print-sign-table {
     display: table !important;

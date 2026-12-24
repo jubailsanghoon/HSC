@@ -364,6 +364,33 @@ assert.ok(qrCode.toSvg(fullProUrl, 44).startsWith('<svg'), 'full Pro params QR s
 assert.strictEqual(qrCode.generateMatrix(''), null);
 assert.strictEqual(qrCode.toSvg('x'.repeat(500), 44), '');
 
+// 6-b. 듀플렉스 / 슈퍼듀플렉스 스테인리스강 강종 및 야금학적 경고 로직 검증
+const dup250 = run({ steelGrade: 'duplex', targetTemp: 250 });
+assert.strictEqual(dup250.isDuplex, true);
+assert.strictEqual(dup250.isThermalCalcHeld, true);
+assert.strictEqual(dup250.maxTempLimit, 300);
+assert.strictEqual(dup250.isTempSafe, true);
+assert.ok(has(dup250, 'DUPLEX_FLAME_PROHIBITED'));
+assert.ok(has(dup250, 'DUPLEX_ELASTIC_NO_EFFECT'));
+assert.ok(!has(dup250, 'DUPLEX_475_RISK'));
+assert.ok(!has(dup250, 'DUPLEX_SIGMA_RISK'));
+assert.strictEqual(calc.STEEL_GRADES.duplex.alpha, 0.000013);
+assert.strictEqual(run({}).isThermalCalcHeld, false);
+
+const dup475 = run({ steelGrade: 'duplex', targetTemp: 475 });
+assert.strictEqual(dup475.isTempSafe, false);
+assert.ok(has(dup475, 'DUPLEX_FLAME_PROHIBITED'));
+assert.ok(!has(dup475, 'DUPLEX_ELASTIC_NO_EFFECT'));
+assert.ok(has(dup475, 'DUPLEX_475_RISK'));
+assert.ok(has(dup475, 'TEMP_OVER_LIMIT'));
+assert.ok(!has(dup475, 'BLUE_HEAT_RANGE'));
+
+const dup650 = run({ steelGrade: 'duplex', targetTemp: 650 });
+assert.strictEqual(dup650.isTempSafe, false);
+assert.ok(has(dup650, 'DUPLEX_FLAME_PROHIBITED'));
+assert.ok(has(dup650, 'DUPLEX_SIGMA_RISK'));
+assert.ok(has(dup650, 'TEMP_OVER_LIMIT'));
+
 // 7. 14개 로케일 키 누락 검증 (신규 키 포함)
 const langs = ['ko', 'en', 'zh', 'ja', 'es', 'vi', 'id', 'th', 'hi', 'bn', 'pt', 'tr', 'de', 'pl'];
 langs.forEach((l) => require(`../locales/${l}.js`));

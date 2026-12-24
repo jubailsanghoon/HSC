@@ -8,12 +8,14 @@
   const FREE_ALLOWED = {
     restraintLevel: ['low', 'medium'],
     structureType: ['free', 'flange'],
+    steelGrade: ['carbon', 'tmcp', 'qt'],
     heatingPattern: ['line'],
     coolingMethod: ['air']
   };
   const FREE_DEFAULTS = {
     restraintLevel: 'low',
     structureType: 'free',
+    steelGrade: 'carbon',
     heatingPattern: 'line',
     coolingMethod: 'air'
   };
@@ -316,6 +318,33 @@
           </div>
           <p style="font-size:12.5px; color:var(--text-muted); line-height:1.55; margin:0 0 14px 0;">${this.t('proSampleBeamPresetDesc')}</p>
         `;
+      } else if (kind === 'steelGrade' && chosenVal === 'duplex') {
+        const cleanLabel = String(chosenLabel || 'Duplex / Super Duplex SS').replace(/^🔒\s*/, '').replace(/\s*\(PRO\)$/, '');
+        title.textContent = `🔒 ${cleanLabel} (PRO)`;
+        const qcItems = [
+          this.t('printQcDuplexApproval'),
+          this.t('printQcDuplexTemp'),
+          this.t('printQcDuplexClean'),
+          this.t('printQcDuplexDim'),
+          this.t('printQcDuplexNdt'),
+          this.t('printQcDuplexMeta')
+        ].filter(Boolean).map((txt) => `<div>☐ ${this.escapeHtmlAttr(txt)}</div>`).join('');
+        previewHtml = `
+          <div class="pro-sample-modal-card">
+            <span class="pro-sample-stamp">${stamp}</span>
+            <div style="font-size:13.5px; font-weight:900; color:#b91c1c; margin-bottom:6px;">${this.t('warnDuplexBanner')}</div>
+            <div class="pro-sample-sheet-grid" style="margin-bottom:8px;">
+              <div><strong>Max Temp:</strong> 300 °C (α = 13×10⁻⁶/°C)</div>
+              <div><strong>${this.t('cycleRec')}:</strong> ${this.t('duplexCycleHeld')}</div>
+              <div><strong>${this.t('remain')}:</strong> ${this.t('duplexRemainHeld')}</div>
+              <div><strong>Risk:</strong> σ/χ (600–1,000°C) · 475°C α′</div>
+            </div>
+            <div style="font-size:11.5px; line-height:1.45; color:var(--text-primary); border-top:1px dashed #cbd5e1; padding-top:6px;">
+              ${qcItems}
+            </div>
+          </div>
+          <p style="font-size:12.5px; color:var(--text-muted); line-height:1.55; margin:0 0 14px 0;">${this.t('proSampleCalcDesc')}</p>
+        `;
       } else {
         const cleanLabel = String(chosenLabel || chosenVal || 'PRO').replace(/^🔒\s*/, '').replace(/\s*\(PRO\)$/, '');
         title.textContent = `🔒 ${cleanLabel} (PRO)`;
@@ -356,6 +385,7 @@
       const p = params || this.readFormValues();
       return !FREE_ALLOWED.restraintLevel.includes(p.restraintLevel)
         || !FREE_ALLOWED.structureType.includes(p.structureType)
+        || !FREE_ALLOWED.steelGrade.includes(p.steelGrade)
         || !FREE_ALLOWED.heatingPattern.includes(p.heatingPattern)
         || !FREE_ALLOWED.coolingMethod.includes(p.coolingMethod);
     },
@@ -363,7 +393,7 @@
     applyProRestrictions(opts) {
       const isPro = Boolean(this.isPro);
       const skipReset = Boolean(opts && opts.skipReset);
-      ['restraintLevel', 'structureType', 'heatingPattern', 'coolingMethod'].forEach((id) => {
+      ['restraintLevel', 'structureType', 'steelGrade', 'heatingPattern', 'coolingMethod'].forEach((id) => {
         const sel = document.getElementById(id);
         if (!sel) return;
         const allowed = FREE_ALLOWED[id] || [];
@@ -492,7 +522,7 @@
       // 4. HeaderKit 연동
       if (typeof HeaderKit !== 'undefined') {
         HeaderKit.init({
-          version: 'v1.2',
+          version: 'v1.3',
           isPro: Boolean(this.isPro),
           defaultLang: this.state.lang,
           onThemeChange: (theme) => {
@@ -699,7 +729,17 @@
 
       const steelEl = document.getElementById('steelGrade');
       if (steelEl) {
-        steelEl.addEventListener('change', () => this.updateAll());
+        steelEl.addEventListener('change', () => {
+          if (!this.isPro && !FREE_ALLOWED.steelGrade.includes(steelEl.value)) {
+            const chosenVal = steelEl.value;
+            const chosenLabel = (steelEl.selectedOptions[0]?.dataset.origLabel || steelEl.selectedOptions[0]?.textContent || chosenVal);
+            steelEl.value = this._lastAllowed.steelGrade || FREE_DEFAULTS.steelGrade;
+            this.openProSamplePreview('steelGrade', chosenVal, chosenLabel);
+            return;
+          }
+          this._lastAllowed.steelGrade = steelEl.value;
+          this.updateAll();
+        });
       }
 
       const patternEl = document.getElementById('heatingPattern');
@@ -1329,7 +1369,11 @@
         D_CLAMPED: 'warnDClamped',
         ROTATION_EXCEED: 'warnRotationExceed',
         CALC_MODE_EMPIRICAL: 'warnCalcModeEmpirical',
-        VEE_EXCEEDS_WIDTH: 'warnVeeExceedsWidth'
+        VEE_EXCEEDS_WIDTH: 'warnVeeExceedsWidth',
+        DUPLEX_FLAME_PROHIBITED: 'warnDuplexFlameProhibited',
+        DUPLEX_SIGMA_RISK: 'warnDuplexSigmaRisk',
+        DUPLEX_475_RISK: 'warnDuplex475Risk',
+        DUPLEX_ELASTIC_NO_EFFECT: 'warnDuplexElasticNoEffect'
       };
       const items = (res.warnings || []).filter((w) => map[w.code]);
       if (items.length === 0) {
@@ -1487,10 +1531,13 @@
     renderResults(res) {
       const d = this.getDict();
 
-      // 온도 안전 배너 (강종별 허용 온도 및 ISO 청열 취성 구간 동적 반영)
+      // 온도 안전 배너 (강종별 허용 온도 · 듀플렉스 금지 경고 · 청열 취성 구간 동적 반영)
       const bannerEl = document.getElementById('tempSafetyBanner');
       if (bannerEl) {
-        if (!res.isTempSafe) {
+        if (res.isDuplex) {
+          bannerEl.className = 'status-banner fail';
+          bannerEl.textContent = d.warnDuplexBanner || (d.warnTemp || '').replace(/650/g, String(res.maxTempLimit || 300));
+        } else if (!res.isTempSafe) {
           bannerEl.className = 'status-banner fail';
           bannerEl.textContent = (d.warnTemp || '').replace(/650/g, String(res.maxTempLimit || 650));
         } else if (res.isBlueHeatRange) {
@@ -1499,6 +1546,36 @@
         } else {
           bannerEl.className = 'status-banner pass';
           bannerEl.textContent = (d.safeTemp || '').replace(/650/g, String(res.maxTempLimit || 650));
+        }
+      }
+
+      // 듀플렉스 전용 교정 우선순위·야금학적 주의 안내 카드
+      const duplexCard = document.getElementById('duplexAdvisoryCard');
+      if (duplexCard) {
+        duplexCard.classList.toggle('hidden', !res.isDuplex);
+        duplexCard.innerHTML = res.isDuplex ? (d.duplexAdvisoryHtml || '') : '';
+      }
+
+      // A4 출력물 안전 수칙 및 작업 전/후 QC 체크리스트 강종별 동적 전환
+      const printNoteBody = document.getElementById('printNoteBody');
+      if (printNoteBody) {
+        printNoteBody.innerHTML = res.isDuplex ? (d.printNoteBodyDuplex || d.printNoteBody || '') : (d.printNoteBody || '');
+      }
+      const printQcGrid = document.getElementById('printQcGrid');
+      if (printQcGrid) {
+        printQcGrid.classList.toggle('print-qc-duplex', Boolean(res.isDuplex));
+        if (res.isDuplex) {
+          printQcGrid.innerHTML = [
+            d.printQcDuplexApproval,
+            d.printQcDuplexTemp,
+            d.printQcDuplexClean,
+            d.printQcDuplexDim,
+            d.printQcDuplexNdt,
+            d.printQcDuplexMeta
+          ].filter(Boolean).map((txt) => `<span>☐ ${txt}</span>`).join('');
+        } else {
+          printQcGrid.innerHTML = [d.printQcTemp, d.printQcCool, d.printQcNdt]
+            .filter(Boolean).map((txt) => `<span>☐ ${txt}</span>`).join('');
         }
       }
 
@@ -1515,8 +1592,18 @@
           dullRed: d.colorDullRed || 'Dull Red · Upper Limit (600~650°C)',
           overheat: d.colorOverheat || 'Bright Red · Overheat (> 650°C)'
         };
-        if (chip) chip.style.backgroundColor = res.heatColor.hex;
-        if (txt) txt.textContent = `${res.T_target}°C — ${colorLabelMap[res.heatColor.key] || ''}`;
+        if (res.isDuplex) {
+          const dupColor = res.T_target >= 600
+            ? { hex: '#dc2626', label: d.colorDuplexSigma || colorLabelMap.overheat }
+            : res.T_target > 300
+              ? { hex: '#ea580c', label: d.colorDuplex475 || colorLabelMap.overheat }
+              : { hex: '#475569', label: d.colorDuplexSafe || colorLabelMap.black };
+          if (chip) chip.style.backgroundColor = dupColor.hex;
+          if (txt) txt.textContent = `${res.T_target}°C — ${dupColor.label}`;
+        } else {
+          if (chip) chip.style.backgroundColor = res.heatColor.hex;
+          if (txt) txt.textContent = `${res.T_target}°C — ${colorLabelMap[res.heatColor.key] || ''}`;
+        }
         if (marker) marker.style.left = `${res.heatColor.pct}%`;
         const spectrumEl = document.getElementById('steelColorSpectrum');
         if (spectrumEl) spectrumEl.setAttribute('aria-valuenow', String(Math.round(res.T_target)));
@@ -1526,7 +1613,9 @@
       const judgeEl = document.getElementById('distortionJudgmentBanner');
       if (judgeEl) {
         judgeEl.className = 'status-banner ' + (res.isDistortionPass ? 'pass' : 'fail');
-        const tpl = res.isDistortionPass ? (d.distPassFmt || '') : (d.distFailFmt || '');
+        const tpl = res.isDistortionPass
+          ? (d.distPassFmt || '')
+          : (res.isDuplex ? (d.distFailDuplexFmt || d.distFailFmt || '') : (d.distFailFmt || ''));
         const mainMsg = tpl
           .replace('{init}', res.initDistortion.toFixed(1))
           .replace('{allow}', res.allowableDistortion.toFixed(1));
@@ -1587,32 +1676,42 @@
       if (cycleBox) {
         if (!res.isDistortionPass && res.applyVertical > 0 && res.initDistortion > 0) {
           cycleBox.classList.remove('hidden');
-          if (res.heatingPattern === 'spot' && res.spotLayout) {
-            setTxt('lblCycleRec', d.cycleRecSpot || d.cycleRec || 'Recommended Spots');
-            const layoutNote = (d.spotLayoutFmt || '({rows}x{cols})')
-              .replace('{rows}', String(res.spotLayout.rows))
-              .replace('{cols}', String(res.spotLayout.spotsPerRow));
-            setTxt('recCyclesVal', `${res.spotLayout.totalSpots} ${d.spotUnit || ''} ${layoutNote}`);
-          } else if (res.heatingPattern === 'vee') {
-            setTxt('lblCycleRec', d.cycleRecVee || d.cycleRec || 'Recommended Vee Cycles');
-            setTxt('recCyclesVal', `${res.recCycles} ${d.cycleUnit || ''}`);
-          } else {
+          if (res.isDuplex) {
             setTxt('lblCycleRec', d.cycleRec || 'Recommended Cycles');
-            setTxt('recCyclesVal', `${res.recCycles} ${d.cycleUnit || ''}`);
-          }
-          setTxt('remainDistVal', `${res.remainDistortion.toFixed(3)} mm`);
-          const lastWRow = document.getElementById('lastPassWidthRow');
-          if (lastWRow) {
-            const showLastW = res.lastPassWidthMm !== null && res.lastPassWidthMm !== undefined;
-            lastWRow.classList.toggle('hidden', !showLastW);
-            if (showLastW) {
-              setTxt('lastPassWidthVal', `${res.lastPassWidthMm} mm`);
+            setTxt('recCyclesVal', d.duplexCycleHeld || '보류 (기계적 교정 우선)');
+            setTxt('remainDistVal', d.duplexRemainHeld || '기계적 교정 후 재측정');
+            const lastWRow = document.getElementById('lastPassWidthRow');
+            if (lastWRow) lastWRow.classList.add('hidden');
+            const warnEl = document.getElementById('overCorrectWarn');
+            if (warnEl) warnEl.classList.add('hidden');
+          } else {
+            if (res.heatingPattern === 'spot' && res.spotLayout) {
+              setTxt('lblCycleRec', d.cycleRecSpot || d.cycleRec || 'Recommended Spots');
+              const layoutNote = (d.spotLayoutFmt || '({rows}x{cols})')
+                .replace('{rows}', String(res.spotLayout.rows))
+                .replace('{cols}', String(res.spotLayout.spotsPerRow));
+              setTxt('recCyclesVal', `${res.spotLayout.totalSpots} ${d.spotUnit || ''} ${layoutNote}`);
+            } else if (res.heatingPattern === 'vee') {
+              setTxt('lblCycleRec', d.cycleRecVee || d.cycleRec || 'Recommended Vee Cycles');
+              setTxt('recCyclesVal', `${res.recCycles} ${d.cycleUnit || ''}`);
+            } else {
+              setTxt('lblCycleRec', d.cycleRec || 'Recommended Cycles');
+              setTxt('recCyclesVal', `${res.recCycles} ${d.cycleUnit || ''}`);
             }
-          }
-          const warnEl = document.getElementById('overCorrectWarn');
-          if (warnEl) {
-            warnEl.classList.toggle('hidden', !res.isOverCorrection);
-            warnEl.innerHTML = d.warnOver || '';
+            setTxt('remainDistVal', `${res.remainDistortion.toFixed(3)} mm`);
+            const lastWRow = document.getElementById('lastPassWidthRow');
+            if (lastWRow) {
+              const showLastW = res.lastPassWidthMm !== null && res.lastPassWidthMm !== undefined;
+              lastWRow.classList.toggle('hidden', !showLastW);
+              if (showLastW) {
+                setTxt('lastPassWidthVal', `${res.lastPassWidthMm} mm`);
+              }
+            }
+            const warnEl = document.getElementById('overCorrectWarn');
+            if (warnEl) {
+              warnEl.classList.toggle('hidden', !res.isOverCorrection);
+              warnEl.innerHTML = d.warnOver || '';
+            }
           }
         } else {
           cycleBox.classList.add('hidden');

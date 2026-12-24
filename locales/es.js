@@ -22,6 +22,9 @@
     colorDarkRed: "Rojo Oscuro · Óptimo (520~600°C)",
     colorDullRed: "Rojo Apagado · Límite (600~650°C)",
     colorOverheat: "Rojo Brillante · Sobrecalent. (> 650°C)",
+    colorDuplexSafe: "Dentro de límite Dúplex (≤ 300°C · Mecánico 1.°)",
+    colorDuplex475: "Riesgo fragilización Dúplex 475°C (> 300°C · Evitar)",
+    colorDuplexSigma: "Alto riesgo σ/χ Dúplex (≥ 600°C · Prohibido)",
     lblTorchTip: "🔥 Boquilla Recomendada",
     lblLineSpeed: "🚀 Velocidad Rec. (Lineal)",
     lblWorkTime: "⏱️ Tiempo Estimado",
@@ -82,6 +85,7 @@
     optSteelCarbon: "Acero al Carbono (≤ 650°C · AWS D1.1)",
     optSteelTmcp: "Acero Marino TMCP (≤ 600°C · DNV)",
     optSteelQt: "Acero Alta Resist. Q&T (≤ 590°C)",
+    optSteelDuplex: "Inox Dúplex / Súper Dúplex",
     lblHeatPattern: "Patrón de Calentamiento",
     optHeatLine: "Calentamiento Lineal (Distorsión Angular)",
     optHeatVee: "Calentamiento en V / Cuña (Flexión)",
@@ -121,6 +125,7 @@
     noteColorGuide: "Solo referencia: confirme la temperatura con crayones térmicos o pirómetro IR",
     distPassFmt: "✔️ APTO (Deformación {init} mm ≤ Límite {allow} mm) — No requiere enderezado",
     distFailFmt: "⚠️ NO APTO (Deformación {init} mm > Límite {allow} mm) — Requiere enderezado",
+    distFailDuplexFmt: "⚠️ NO APTO (Deformación {init} mm > Límite {allow} mm) — Enderezado Mecánico Primero (Solo Térmico Aprobado)",
     distPassBasisFmt: "Base: {std} límite {expr} = {allow} mm (Margen: +{margin} mm)",
     distFailBasisFmt: "Base: {std} límite {expr} = {allow} mm (Exceso: {margin} mm)",
     resShrink: "Contracción Lineal (ΔL)",
@@ -288,6 +293,21 @@
     optCalcAggressive: "Nivel 3: Agresivo (Avanzado / Concentrado)",
     warnCalcModeEmpirical: "Modo calibrado de campo activo. Verifique con Nivel 1 (Conservador) para presentaciones formales.",
     warnVeeExceedsWidth: "La profundidad V (d_vee) excede el ancho del miembro (B). Verifique las dimensiones.",
+    warnDuplexBanner: "⛔ [Inox Dúplex] ¡Prohibido calentamiento a llama libre! Mecánico primero · Solo térmico aprobado",
+    warnDuplexFlameProhibited: "No aplique enderezado a llama libre en acero inoxidable Dúplex/Súper Dúplex. Priorice el enderezado mecánico y use térmico solo con procedimiento aprobado y visto bueno del cliente/TPI.",
+    warnDuplexSigmaRisk: "¡Zona de precipitación σ/χ (600–1,000°C)! Caída severa de tenacidad y corrosión (especialmente en Súper Dúplex 25Cr).",
+    warnDuplex475Risk: "¡Riesgo de fragilización a 475°C (α′) y carburos/nitruros (300–600°C)! Mayor sensibilidad a corrosión intergranular.",
+    warnDuplexElasticNoEffect: "Por debajo de 300°C, el Inox Dúplex (2205/2507) mantiene alto límite elástico y se recupera elásticamente; el enderezado a llama es casi nulo. Use enderezado mecánico.",
+    duplexCycleHeld: "En espera (Mecánico 1.°)",
+    duplexRemainHeld: "Re-medir tras mecánico",
+    duplexAdvisoryHtml: `<strong>⛔ Reglas para Inox Dúplex / Súper Dúplex (Enderezado Mecánico Primero)</strong><ul><li><b>Riesgos Metalúrgicos:</b> precipitación σ/χ (600–1,000°C), fragilización α′ a 475°C, pérdida del balance Ferrita/Austenita y contaminación por C/Fe (CAC-A o herramientas de acero al carbono).</li><li><b>Prioridad:</b> Prevención (plantillas, pre-deformación, control térmico) → <b>1.° Mecánico</b> (prensa, gato, rodillo) → <b>2.° Térmico Limitado</b> (procedimiento y aprobación cliente/TPI obligatorios).</li><li><b>QA/QC:</b> Control de temperatura/tiempo (IR/termopar/tempstick), limpieza exclusiva inox, PT/VT (UT si aplica), re-medición dimensional, ferrita/ASTM A923/CVN según espec. y registro NCR/historial térmico.</li></ul>`,
+    printNoteBodyDuplex: "• <b>Prohibido llama sin control:</b> Riesgo de precipitación σ/χ (600–1,000°C), fragilización 475°C, pérdida de balance de fases y contaminación por hierro.<br>• <b>Prioridad:</b> Prevención → 1.° Mecánico (prensa/gato/rodillo) → 2.° Térmico limitado con WPS/procedimiento y aprobación cliente/TPI.<br>• <b>Control:</b> Monitorear temperatura/tiempo con IR/termopar/tempstick; prohibido CAC-A y herramientas de acero al carbono; limpiar con cepillos/discos dedicados para inox.",
+    printQcDuplexApproval: "Aprobación procedimiento y cliente/TPI",
+    printQcDuplexTemp: "Control temp. y tiempo (IR/TC)",
+    printQcDuplexClean: "Limpieza dedicada inox (sin Fe)",
+    printQcDuplexDim: "Re-medición planitud/rectitud",
+    printQcDuplexNdt: "PT/VT posterior (UT si aplica)",
+    printQcDuplexMeta: "Ferrita/A923/CVN y registro NCR",
     btnView3D: "Vista 3D",
     btnView2D: "Esquema 2D",
     tag3DView: "3D Interactivo",
@@ -361,7 +381,7 @@
       <h4>📌 6. Comparación Free / Pro</h4>
       <ul>
         <li><b>Free:</b> Placa libre y plegado de ala, restricción baja/media, lineal, aire, esquema 2D y hasta 5 registros (vistas de muestra para funciones Pro).</li>
-        <li><b>Pro:</b> Las 9 formas, perfiles estándar KS/JIS/ASTM, alta restricción, V/punto, agua/arrastre, vista 3D interactiva, impresión A4 con restauración QR, empresa/logo y hasta 300 registros.</li>
+        <li><b>Pro:</b> Las 9 formas, control Dúplex/Súper Dúplex y lista QA/QC, perfiles estándar KS/JIS/ASTM, alta restricción, V/punto, agua/arrastre, vista 3D interactiva, impresión A4 con restauración QR, empresa/logo y hasta 300 registros.</li>
       </ul>
       <h4>📌 7. Referencias Técnicas</h4>
       <ul>
@@ -373,13 +393,20 @@
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> Tolerancias de fabricación y pautas térmicas en acero estructural</li>
       </ul>
-      <h4>📌 8. Historial de Versiones</h4>
+      <h4>📌 8. Guía de Enderezado Dúplex / Súper Dúplex</h4>
       <ul>
+        <li><b>1) Riesgos Metalúrgicos:</b> precipitación <b>σ/χ (600–1,000°C)</b>, fragilización <b>475°C (α′)</b> y carburos/nitruros, pérdida de balance F/A (PWHT convencional no apto) y contaminación por C/Fe con CAC-A o herramientas comunes.</li>
+        <li><b>2) Prioridad Recomendada:</b> Prevención (plantillas, pre-deformación, control de aporte térmico) → <b>1.° Mecánico</b> (prensa/gato/rodillo) → <b>2.° Térmico Limitado</b> (procedimiento y aprobación cliente/TPI, control estricto de temperatura/tiempo) + limpieza exclusiva inox.</li>
+        <li><b>3) Verificación QA/QC Posterior:</b> re-medición dimensional y zonas adyacentes, PT/VT (UT si aplica), revisión de ferrita/ASTM A923/CVN si se exige, y archivo de NCR/historial térmico/equipos/aprobaciones.</li>
+      </ul>
+      <h4>📌 9. Historial de Versiones</h4>
+      <ul>
+        <li><b>v1.3:</b> Se añadió la opción Dúplex/Súper Dúplex (PRO), alertas de prohibición de llama y fragilización σ/475°C/elástica con retención de ciclos, tarjeta guía mecánica, lista QA/QC de 6 ítems en A4 y sección en el manual.</li>
         <li><b>v1.2:</b> Perfiles estándar KS/JIS/ASTM (H-Beam·T-Bar, PRO), código QR offline en hoja A4 y botón [Compartir QR] con enlace/PNG/móvil y vista 3D (PRO), espesores ala/alma (tf/tw) y mejoras 3D de soldadura/patrones, normas internacionales por defecto (EN 1090-2 Class 2 · AWS D1.1 · IACS Rec. 47) y etiquetas de práctica de campo, multiplicadores de agua/arrastre en niveles 2–3, botón abrir/cerrar historial y niveles Free/Pro con vista de muestra.</li>
         <li><b>v1.1:</b> Vista 3D interactiva (cambio automático a 2D al imprimir), modos de calibración en 3 niveles, brazo (e) en perfiles y cajones, sugerencia de ancho W por boquilla y validación con alertas.</li>
         <li><b>v1.0:</b> Diseño estándar ISKorea, soporte de 14 idiomas, PWA offline e impresión A4.</li>
       </ul>
-      <h4>📌 9. Aviso Legal (Legal Notice)</h4>
+      <h4>📌 10. Aviso Legal (Legal Notice)</h4>
       <ul>
         <li>1. La lógica de cálculo de enderezado por calor se basa en principios de ingeniería y literatura como AWS D1.1, DNV, EN 1090-2, IACS Rec. 47 y FHWA, únicamente como referencia de campo.<br>El trabajo real debe contar con procedimiento aprobado, revisión de ingeniero responsable, control térmico (crayón/IR) y END posterior (VT·MT/PT); el desarrollador no asume responsabilidad legal por el uso directo de los resultados.</li>
         <li>2. La versión Free se ofrece gratuitamente para uso básico no comercial, y las funciones PRO se activan mediante licencia sin caducidad (dentro de la versión principal actual y ciclo de vida del dispositivo).<br>Se exime la obligación de continuidad del servicio en línea ante cambios en la nube o alojamiento.</li>

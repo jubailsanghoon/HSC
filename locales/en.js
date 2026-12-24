@@ -22,6 +22,9 @@
     colorDarkRed: "Dark Red · Optimal (520~600°C)",
     colorDullRed: "Dull Red · Upper Limit (600~650°C)",
     colorOverheat: "Bright Red · Overheat (> 650°C)",
+    colorDuplexSafe: "Within Duplex Limit (≤ 300°C · Mechanical First)",
+    colorDuplex475: "Duplex 475°C α′ Embrittlement Risk (> 300°C · Avoid)",
+    colorDuplexSigma: "Duplex σ/χ Precipitation High Risk (≥ 600°C · Prohibited)",
     lblTorchTip: "🔥 Recommended Torch Tip",
     lblLineSpeed: "🚀 Rec. Line Heating Speed",
     lblWorkTime: "⏱️ Est. Work Time",
@@ -82,6 +85,7 @@
     optSteelCarbon: "Carbon Steel (≤ 650°C · AWS D1.1)",
     optSteelTmcp: "TMCP Marine Steel (≤ 600°C · DNV)",
     optSteelQt: "Q&T High-Strength (≤ 590°C · AWS D1.1)",
+    optSteelDuplex: "Duplex / Super Duplex SS",
     lblHeatPattern: "Heating Pattern",
     optHeatLine: "Line Heating (Angular Distortion)",
     optHeatVee: "Vee / Wedge Heating (Bending / Beams)",
@@ -121,6 +125,7 @@
     noteColorGuide: "For reference only: verify temperature with temperature-indicating crayons or IR",
     distPassFmt: "✔️ PASS (Distortion {init} mm ≤ Limit {allow} mm) — No Straightening Required",
     distFailFmt: "⚠️ FAIL (Distortion {init} mm > Limit {allow} mm) — Straightening Required",
+    distFailDuplexFmt: "⚠️ FAIL (Distortion {init} mm > Limit {allow} mm) — Mechanical Straightening First (Approved Limited Thermal Only)",
     distPassBasisFmt: "Basis: {std} limit {expr} = {allow} mm (Margin: +{margin} mm)",
     distFailBasisFmt: "Basis: {std} limit {expr} = {allow} mm (Excess: {margin} mm)",
     resShrink: "Linear Shrinkage (ΔL)",
@@ -288,6 +293,21 @@
     optCalcAggressive: "Tier 3: Aggressive (Experienced / Concentrated)",
     warnCalcModeEmpirical: "Field-calibrated calculation mode is active. Verify with Tier 1 (Conservative) for formal submissions.",
     warnVeeExceedsWidth: "Vee depth (d_vee) exceeds member width (B). Check dimensions.",
+    warnDuplexBanner: "⛔ [Duplex SS] Uncontrolled flame heating prohibited! Mechanical straightening first · Approved limited thermal only",
+    warnDuplexFlameProhibited: "Do not apply uncontrolled carbon-steel flame straightening to Duplex/Super Duplex SS. Prioritize mechanical straightening and perform thermal straightening only with approved procedures and client/TPI sign-off.",
+    warnDuplexSigmaRisk: "Sigma (σ) / Chi (χ) precipitation risk zone (600–1,000°C)! Toughness and corrosion resistance drop sharply, especially in 25Cr Super Duplex.",
+    warnDuplex475Risk: "475°C embrittlement (α′ precipitation) & carbide/nitride risk zone (300–600°C)! Increases ferrite embrittlement and intergranular corrosion risk.",
+    warnDuplexElasticNoEffect: "Below 300°C, Duplex SS (2205/2507) retains high yield strength and stays mostly elastic, so flame straightening has negligible effect. Use mechanical straightening.",
+    duplexCycleHeld: "Held (Mechanical First)",
+    duplexRemainHeld: "Re-measure after mechanical",
+    duplexAdvisoryHtml: `<strong>⛔ Duplex / Super Duplex SS Straightening Rules (Mechanical First)</strong><ul><li><b>Metallurgical Risks:</b> σ/χ precipitation at 600–1,000°C (severe toughness &amp; corrosion drop), 475°C α′ embrittlement &amp; carbides/nitrides, Ferrite/Austenite balance loss under local heating, and carbon/iron contamination from CAC-A or carbon-steel tools.</li><li><b>Priority:</b> Prevention (jigs, presetting, balanced passes, HI/interpass control) → <b>1st Mechanical</b> (hydraulic press, jack, roller) → <b>2nd Limited Thermal</b> (approved procedure &amp; client/TPI approval required).</li><li><b>QA/QC:</b> Monitor local peak temp &amp; dwell time (IR/thermocouple/tempstick), clean with dedicated SS brushes/discs only, verify PT/VT (UT if required), dimensions, ferrite content, ASTM A923/CVN if specified, and archive NCR &amp; thermal records.</li></ul>`,
+    printNoteBodyDuplex: "• <b>No Uncontrolled Flame Heating:</b> Duplex/Super Duplex SS risks σ/χ precipitation (600–1,000°C), 475°C α′ embrittlement, phase balance loss, and iron contamination.<br>• <b>Priority:</b> Prevention (jigs/presetting/HI control) → 1st Mechanical (press/jack/roller) → 2nd Limited Thermal (separate WPS/procedure &amp; client/TPI approval required).<br>• <b>Field Control:</b> Monitor temperature/dwell time with IR/thermocouple/tempstick; ban CAC-A and carbon-steel tools; clean before/after with dedicated SS brushes/discs.",
+    printQcDuplexApproval: "Procedure & Client/TPI approval",
+    printQcDuplexTemp: "Temp & dwell monitoring (IR/TC)",
+    printQcDuplexClean: "Dedicated SS cleaning (no Fe contam.)",
+    printQcDuplexDim: "Flatness/straightness/adjacent check",
+    printQcDuplexNdt: "Post-straightening PT/VT (UT if req.)",
+    printQcDuplexMeta: "Ferrite/A923/CVN review & NCR log",
     btnView3D: "3D View",
     btnView2D: "2D Sketch",
     tag3DView: "3D Interactive",
@@ -361,7 +381,7 @@
       <h4>📌 6. Free vs Pro Overview</h4>
       <ul>
         <li><b>Free:</b> Free Plate &amp; Flange Cupping, Low/Med restraint, Line heating, Air cooling, 2D sketch, up to 5 saved records (sample previews for Pro features).</li>
-        <li><b>Pro:</b> All 9 shapes, KS/JIS/ASTM beam presets, High restraint, Vee/Spot heating, Water/Trailing cooling, interactive 3D view, A4 print &amp; QR code restoration, company name/logo, up to 300 records.</li>
+        <li><b>Pro:</b> All 9 shapes, Duplex/Super Duplex SS controls &amp; QA/QC checklist, KS/JIS/ASTM beam presets, High restraint, Vee/Spot heating, Water/Trailing cooling, interactive 3D view, A4 print &amp; QR code restoration, company name/logo, up to 300 records.</li>
       </ul>
       <h4>📌 7. References</h4>
       <ul>
@@ -373,13 +393,20 @@
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> Structural steel fabrication tolerances and thermal guidelines</li>
       </ul>
-      <h4>📌 8. Version History</h4>
+      <h4>📌 8. Duplex / Super Duplex SS Straightening Guide</h4>
       <ul>
+        <li><b>1) Metallurgical Risks:</b><br>• <b>σ/χ Phase Precipitation (600–1,000°C):</b> Sharp drop in impact toughness and corrosion resistance (25Cr Super Duplex is especially sensitive).<br>• <b>475°C Embrittlement (α′) &amp; Carbides/Nitrides:</b> Increases ferrite embrittlement and intergranular corrosion susceptibility.<br>• <b>Phase Balance Loss:</b> Conventional PWHT is unsuitable; local heating cannot restore solution-annealed microstructure.<br>• <b>Contamination:</b> CAC-A or carbon-steel tools cause carbon pickup and iron contamination initiating pitting/SCC.</li>
+        <li><b>2) Recommended Priority &amp; Procedure:</b><br>• <b>Prevention:</b> Strongbacks/jigs, presetting, balanced weld sequence, interpass &amp; heat input control.<br>• <b>1st — Mechanical Straightening:</b> Gradual correction with approved press, jack, or roller; inspect for cracks/residual stress.<br>• <b>2nd — Limited Thermal:</b> Only with separate procedure and client/TPI approval; strictly monitor peak temp and dwell time.<br>• <b>Cleaning:</b> Use dedicated stainless brushes/discs before and after work.</li>
+        <li><b>3) Post-Straightening QA/QC Checklist:</b><div style="overflow-x:auto; margin-top:4px;"><table style="width:100%; border-collapse:collapse; font-size:11.5px;"><thead><tr style="background:var(--bg-soft);"><th style="border:1px solid var(--border-light); padding:4px 6px;">Item</th><th style="border:1px solid var(--border-light); padding:4px 6px;">Verification Point</th></tr></thead><tbody><tr><td style="border:1px solid var(--border-light); padding:4px 6px; font-weight:700;">Dimensions</td><td style="border:1px solid var(--border-light); padding:4px 6px;">Re-measure flatness, straightness, angular distortion &amp; adjacent welds</td></tr><tr><td style="border:1px solid var(--border-light); padding:4px 6px; font-weight:700;">NDT</td><td style="border:1px solid var(--border-light); padding:4px 6px;">PT/VT (UT if required) for micro-cracks &amp; surface defects</td></tr><tr><td style="border:1px solid var(--border-light); padding:4px 6px; font-weight:700;">Microstructure</td><td style="border:1px solid var(--border-light); padding:4px 6px;">Ferrite content, metallography/corrosion (ASTM A923), CVN if specified</td></tr><tr><td style="border:1px solid var(--border-light); padding:4px 6px; font-weight:700;">Records</td><td style="border:1px solid var(--border-light); padding:4px 6px;">NCR/Deviation, thermal log, equipment &amp; approval archive</td></tr></tbody></table></div></li>
+      </ul>
+      <h4>📌 9. Version History</h4>
+      <ul>
+        <li><b>v1.3:</b> Added Duplex/Super Duplex SS grade option (PRO exclusive), flame-heating prohibition &amp; σ/475°C/elastic warnings with cycle hold, mechanical-first advisory card, dedicated 6-item A4 QA/QC checklist, and manual guide.</li>
         <li><b>v1.2:</b> KS/JIS/ASTM standard beam presets (H-Beam·T-Bar, PRO), A4 work-sheet offline QR code &amp; bottom [Share QR] live link/PNG/mobile sharing with 3D view restoration (PRO), T-Bar/H-Beam flange (tf) &amp; web (tw) stiffness and upgraded 3D weld/heating visuals, EN 1090-2 Class 2 default international tolerance standards &amp; field-practice restraint labels, Tier 2/3 water &amp; trailing cooling multipliers, history expand/collapse button, and Free/Pro feature gating with sample previews.</li>
         <li><b>v1.1:</b> Interactive 3D orbit view (auto-2D for A4 printing), 3-tier field calibration modes, lever arm (e) input for beam/closed sections, torch-tip heat width suggestion, and input validation/warnings.</li>
         <li><b>v1.0:</b> Unified ISKorea standard UI, 14-language support, offline PWA, and A4 work sheet printing.</li>
       </ul>
-      <h4>📌 9. Legal Notice</h4>
+      <h4>📌 10. Legal Notice</h4>
       <ul>
         <li>1. Heat straightening calculations are designed for field reference based on engineering principles and literature including AWS D1.1, DNV, EN 1090-2, IACS Rec. 47, and FHWA.<br>Actual work must follow an approved procedure, responsible engineer review, temperature monitoring (crayon/IR), and post-work NDT (VT·MT/PT); the developer assumes no legal liability for outcomes arising from direct reliance on calculated results.</li>
         <li>2. The Free version is provided at no charge for basic non-commercial use, while PRO features are activated with a non-expiring license (provided within the current major version and device lifecycle).<br>Obligations to maintain continuous online services despite cloud or hosting environment changes are disclaimed.</li>

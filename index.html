@@ -61,7 +61,7 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="proBadge" class="hdr-btn hdr-btn-pro pro-badge-compact is-free" title="HSC Free / Pro v1.2" data-i18n-title="proBadgeTitle">Free</button>
+        <button type="button" id="proBadge" class="hdr-btn hdr-btn-pro pro-badge-compact is-free" title="HSC Free / Pro v1.3" data-i18n-title="proBadgeTitle">Free</button>
         <div id="netStatusBadge" class="hdr-btn hdr-btn-net net-badge-compact online" title="Offline Ready" data-i18n-title="offlineSupported">
           <svg class="wifi-svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
             <path d="M12 18.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm-4.3-3.2a6.1 6.1 0 0 1 8.6 0 .9.9 0 0 0 1.3-1.3 7.9 7.9 0 0 0-11.2 0 .9.9 0 0 0 1.3 1.3zm-2.9-2.9a10.2 10.2 0 0 1 14.4 0 .9.9 0 0 0 1.3-1.3 12 12 0 0 0-17 0 .9.9 0 0 0 1.3 1.3zm-2.9-2.9a14.3 14.3 0 0 1 20.2 0 .9.9 0 0 0 1.3-1.3 16.1 16.1 0 0 0-22.8 0 .9.9 0 0 0 1.3 1.3z"/>
@@ -333,6 +333,7 @@
                 <option value="carbon" data-i18n="optSteelCarbon" selected>일반 탄소강 (≤ 650°C · AWS D1.1)</option>
                 <option value="tmcp" data-i18n="optSteelTmcp">TMCP 조선·해양강 (≤ 600°C · DNV)</option>
                 <option value="qt" data-i18n="optSteelQt">Q&amp;T 고장력강 (≤ 590°C · AWS D1.1)</option>
+                <option value="duplex" data-i18n="optSteelDuplex">듀플렉스 / 슈퍼듀플렉스 STS</option>
               </select>
             </div>
             <div class="form-field">
@@ -458,6 +459,7 @@
           </div>
           <div id="distortionJudgmentBanner" class="status-banner pass"></div>
           <div id="warningsList" class="warnings-list hidden"></div>
+          <div id="duplexAdvisoryCard" class="duplex-advisory hidden"></div>
 
           <div class="kpi-grid">
             <div class="kpi-box">
@@ -574,13 +576,13 @@
     <div id="printProWatermark" class="print-only print-pro-watermark hidden">SAMPLE · PRO ONLY</div>
     <div class="print-only print-only-notes">
       <h3 data-i18n="printNotes">4. 현장 작업 안전 수칙 (AWS D1.1 / DNV 기준)</h3>
-      <div data-i18n-html="printNoteBody"></div>
+      <div id="printNoteBody" data-i18n-html="printNoteBody"></div>
     </div>
 
     <!-- A4 인쇄 전용 작업 전/후 QC 체크리스트 -->
     <div class="print-only print-qc-box">
       <strong class="print-qc-title" data-i18n="printQcTitle">5. 작업 전/후 QC 점검</strong>
-      <div class="print-qc-grid">
+      <div id="printQcGrid" class="print-qc-grid">
         <span>☐ <span data-i18n="printQcTemp">온도 계측 (크레용 / IR)</span></span>
         <span>☐ <span data-i18n="printQcCool">315°C 미만 냉각 후 수랭</span></span>
         <span>☐ <span data-i18n="printQcNdt">교정 후 VT · MT/PT 점검</span></span>
@@ -609,7 +611,7 @@
 
     <!-- A4 인쇄 전용 하단 정보 (앱명 · 출력 일시) -->
     <div class="print-only print-only-footer">
-      <span><span data-i18n="appTitleFull">가열 교정 계산기 (Heat Straightening Calculator)</span> · AWS D1.1 · v1.2</span>
+      <span><span data-i18n="appTitleFull">가열 교정 계산기 (Heat Straightening Calculator)</span> · AWS D1.1 · v1.3</span>
       <span><span data-i18n="printDate">출력 일시</span>: <span id="printDateVal"></span></span>
     </div>
 
@@ -627,7 +629,7 @@
       <span>ISKorea Solutions</span>
     </a>
     <div class="isk-footer-right">
-      <div>Heat Straightening Calculator v1.2 · ISKorea Solutions</div>
+      <div>Heat Straightening Calculator v1.3 · ISKorea Solutions</div>
       <span>Copyright © 2026 ISKorea Solutions. All rights reserved.</span>
     </div>
   </footer>
@@ -635,10 +637,10 @@
   <!-- 모듈 스크립트 -->
   <script src="shared-header-kit/header-kit.js?v=20261203"></script>
   <script src="shared-header-kit/company-brand.js?v=1.2.1"></script>
-  <script src="locales/ko.js?v=1.2.20"></script>
-  <script src="locales/en.js?v=1.2.20"></script>
+  <script src="locales/ko.js?v=1.3.4"></script>
+  <script src="locales/en.js?v=1.3.4"></script>
   <script src="js/i18n.js?v=1.2.15"></script>
-  <script src="js/calculator.js?v=1.2.8"></script>
+  <script src="js/calculator.js?v=1.3.2"></script>
   <script src="js/beam_presets.js?v=1.0.0"></script>
   <script src="js/qr_code.js?v=1.0.3"></script>
   <script src="js/sketch.js?v=1.2.8"></script>
@@ -647,7 +649,7 @@
   <script src="js/records_ui.js?v=1.2.9"></script>
   <script src="js/help_manual.js?v=1.2.7"></script>
   <script src="js/auth_license.js?v=1.2.8"></script>
-  <script src="js/main.js?v=1.3.16"></script>
+  <script src="js/main.js?v=1.3.20"></script>
 
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

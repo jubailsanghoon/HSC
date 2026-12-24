@@ -22,6 +22,9 @@
     colorDarkRed: "암적색 · 적정 교정 온도 (520~600°C)",
     colorDullRed: "진암적색 · 상한 근접 (600~650°C)",
     colorOverheat: "명적색/주황 · 과열 위험 (> 650°C)",
+    colorDuplexSafe: "듀플렉스 상한 이내 (≤ 300°C · 기계교정 우선)",
+    colorDuplex475: "듀플렉스 475°C α′ 취성 위험 (> 300°C · 가열 금지)",
+    colorDuplexSigma: "듀플렉스 σ·χ 석출 고위험 (≥ 600°C · 화염가열 금지)",
     lblTorchTip: "🔥 권장 토치 화구",
     lblLineSpeed: "🚀 선상 가열 권장 속도",
     lblWorkTime: "⏱️ 예상 소요 시간",
@@ -82,6 +85,7 @@
     optSteelCarbon: "일반 탄소강 (≤ 650°C · AWS D1.1)",
     optSteelTmcp: "TMCP 조선·해양강 (≤ 600°C · DNV)",
     optSteelQt: "Q&T 고장력강 (≤ 590°C · AWS D1.1)",
+    optSteelDuplex: "듀플렉스 / 슈퍼듀플렉스 STS",
     lblHeatPattern: "가열 패턴 (Heating Pattern)",
     optHeatLine: "선상 가열 (Line Heating · 각변형)",
     optHeatVee: "쐐기형 가열 (Vee Heating · 굽힘/형강)",
@@ -121,6 +125,7 @@
     noteColorGuide: "참고용: 온도 확인은 온도 지시 크레용·적외선 온도계로 수행하세요",
     distPassFmt: "✔️ 규격 합격 (초기 변형 {init} mm ≤ 허용 {allow} mm) — 가열 교정 불필요",
     distFailFmt: "⚠️ 규격 초과 (초기 변형 {init} mm > 허용 {allow} mm) — 가열 교정 필요",
+    distFailDuplexFmt: "⚠️ 규격 초과 (초기 변형 {init} mm > 허용 {allow} mm) — 기계적 교정 우선 (승인된 제한적 열간교정만 허용)",
     distPassBasisFmt: "근거: {std} 기준 허용치 {expr} = {allow} mm (여유치 +{margin} mm 확보)",
     distFailBasisFmt: "근거: {std} 기준 허용치 {expr} = {allow} mm (초과량 {margin} mm)",
     resShrink: "선형 수축량 (ΔL)",
@@ -288,6 +293,21 @@
     optCalcAggressive: "3단계: 적극적 (숙련 · 집중 가열)",
     warnCalcModeEmpirical: "현장 경험 보정 모드가 적용되었습니다. 공식 검사·선급 제출 시 1단계(보수적) 기준으로 확인하세요.",
     warnVeeExceedsWidth: "쐐기 깊이(d_vee)가 부재 폭(B)을 초과합니다. 치수를 확인하세요.",
+    warnDuplexBanner: "⛔ [듀플렉스 STS] 일반 화염가열 금지! 기계적 교정 우선 · 승인된 제한적 열간교정만 허용",
+    warnDuplexFlameProhibited: "듀플렉스/슈퍼듀플렉스 스테인리스강은 탄소강처럼 무분별한 화염가열을 적용하면 안 됩니다. 기계적 교정을 우선 적용하고, 열간교정은 절차서·발주처 승인 후 제한적으로만 수행하십시오.",
+    warnDuplexSigmaRisk: "시그마(σ)·치(χ) 상 석출 위험 구간(600~1,000°C)! 충격인성과 내식성이 급락하며 특히 25Cr 슈퍼듀플렉스는 극도로 민감합니다.",
+    warnDuplex475Risk: "475°C 취성(α′ 석출) 및 탄·질화물 석출 위험 구간(300~600°C)! 페라이트 취화·입계 부식 감수성이 증가합니다.",
+    warnDuplexElasticNoEffect: "듀플렉스(2205·2507)는 300°C 이하에서 항복강도가 높아 대부분 탄성 복원되므로 실제 화염교정 효과가 극미합니다. 기계적 교정을 적용하세요.",
+    duplexCycleHeld: "보류 (기계적 교정 우선)",
+    duplexRemainHeld: "기계적 교정 후 재측정",
+    duplexAdvisoryHtml: `<strong>⛔ 듀플렉스 / 슈퍼듀플렉스 STS 교정 수칙 (기계적 교정 우선)</strong><ul><li><b>야금학적 리스크:</b> 600~1,000°C σ·χ 상 석출(인성·내식성 급락), 475°C α′ 취성·탄/질화물, 현장 국부가열에 의한 상비(F/A) 붕괴 및 CAC-A·일반 철계 공구에 의한 탄소 픽업·철분 오염.</li><li><b>교정 우선순위:</b> 예방(구속 지그·역변형·균형 패스·입열/층간온도 관리) → <b>1순위 기계적 교정</b>(유압 프레스·잭·롤러 등 점진 교정) → <b>2순위 제한적 열간교정</b>(별도 절차서·발주처/제3자 승인 필수).</li><li><b>현장·사후 QA/QC:</b> 비접촉 온도계·열전대·템피스틱으로 국부 과열/체류시간 감시, STS 전용 브러시/디스크 세정(철분 교차오염 차단), 교정 후 PT/VT(필요 시 UT)·치수 재측정·페라이트 함량·ASTM A923/CVN 연계 및 NCR·열이력 문서화.</li></ul>`,
+    printNoteBodyDuplex: "• <b>일반 화염가열 금지:</b> 듀플렉스/슈퍼듀플렉스 STS는 600~1,000°C σ·χ 상 석출, 475°C α′ 취성, 상비(F/A) 붕괴 및 철분 오염 위험으로 무분별한 화염교정을 금지합니다.<br>• <b>우선순위:</b> 예방(지그·역변형·입열 관리) → 1순위 기계적 교정(프레스/잭/롤러) → 2순위 승인된 제한적 열간교정(별도 WPS/절차서 및 발주처·제3자 승인 필수).<br>• <b>작업 통제:</b> 비접촉 온도계·열전대·템피스틱으로 국부 과열 및 체류시간을 감시하고, CAC-A·철계 공구 사용을 금지하며 STS 전용 브러시/디스크로 전·후 세정하십시오.",
+    printQcDuplexApproval: "절차서·발주처/제3자 사전 승인",
+    printQcDuplexTemp: "국부 온도·체류시간 감시 (IR/열전대)",
+    printQcDuplexClean: "STS 전용 세정 · 철분 오염 차단",
+    printQcDuplexDim: "평탄도·직진도·인접부 재측정",
+    printQcDuplexNdt: "교정 후 PT/VT (필요 시 UT)",
+    printQcDuplexMeta: "페라이트·A923/CVN 검토 및 NCR 기록",
     btnView3D: "3D 뷰",
     btnView2D: "2D 도면",
     tag3DView: "3D 인터랙티브",
@@ -362,7 +382,7 @@
       <h4>📌 6. Free / Pro 버전 기능 안내</h4>
       <ul>
         <li><b>Free:</b> 자유단 철판 · 플랜지 꺾임, 저/중구속, 선상 가열, 공랭, 2D 스케치, 이력 저장 최대 5건 (Pro 기능 선택 시 샘플 미리보기 제공).</li>
-        <li><b>Pro:</b> 전체 9종 형상, KS/JIS/ASTM 표준 형강 프리셋, 고구속, 쐐기/점 가열, 수랭/직후행 수랭, 인터랙티브 3D 뷰, A4 작업지시서 인쇄 및 QR 코드 복원, 회사명/로고 설정, 이력 저장 최대 300건.</li>
+        <li><b>Pro:</b> 전체 9종 형상, 듀플렉스/슈퍼듀플렉스 STS 교정 제어·QA/QC 체크리스트, KS/JIS/ASTM 표준 형강 프리셋, 고구속, 쐐기/점 가열, 수랭/직후행 수랭, 인터랙티브 3D 뷰, A4 작업지시서 인쇄 및 QR 코드 복원, 회사명/로고 설정, 이력 저장 최대 300건.</li>
       </ul>
       <h4>📌 7. 참고 규격 및 문헌 (References)</h4>
       <ul>
@@ -374,13 +394,20 @@
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> 강구조물 제작 공차 및 열간가공 기준</li>
       </ul>
-      <h4>📌 8. 버전 히스토리</h4>
+      <h4>📌 8. 듀플렉스 / 슈퍼듀플렉스 STS 교정 가이드</h4>
       <ul>
+        <li><b>1) 야금학적 리스크 (탄소강 방식 금지 사유):</b><br>• <b>σ(시그마)·χ(치) 상 석출:</b> 600~1,000°C 체류·서냉 시 취성 금속간화합물 석출로 충격인성·내식성 급락(25Cr 슈퍼듀플렉스는 특히 민감).<br>• <b>475°C 취성(α′) 및 탄·질화물 석출:</b> 중·저온 열이력 누적 시 페라이트 취화·입계 부식 감수성 증가.<br>• <b>상비(F/A) 붕괴:</b> 일반 PWHT는 부적합하며 현장 국부가열로는 고용화열처리 수준 복구 불가.<br>• <b>오염 리스크:</b> CAC-A·일반 철계 공구 사용 시 탄소 픽업·철분 오염으로 공식/SCC 기점 발생.</li>
+        <li><b>2) 권장 교정 우선순위 및 현장 절차:</b><br>• <b>예방 우선:</b> 구속 지그·스트롱백, 역변형, 균형 패스, 층간온도·입열 관리.<br>• <b>1순위 — 기계적 교정:</b> 유압 프레스·잭·롤러 등 승인 장비로 점진 교정 후 균열·잔류응력 확인.<br>• <b>2순위 — 제한적 열간교정:</b> 기계 교정 불가 시 별도 절차서·발주처/제3자 승인 후 비접촉 온도계·열전대·템피스틱으로 국부 과열·체류시간 엄격 감시.<br>• <b>교차오염 차단:</b> STS 전용 브러시/디스크로 전·후 세정.</li>
+        <li><b>3) 교정 후 QA/QC 확인 표:</b><div style="overflow-x:auto; margin-top:4px;"><table style="width:100%; border-collapse:collapse; font-size:11.5px;"><thead><tr style="background:var(--bg-soft);"><th style="border:1px solid var(--border-light); padding:4px 6px;">항목</th><th style="border:1px solid var(--border-light); padding:4px 6px;">확인 포인트</th></tr></thead><tbody><tr><td style="border:1px solid var(--border-light); padding:4px 6px; font-weight:700;">치수·형상</td><td style="border:1px solid var(--border-light); padding:4px 6px;">평탄도·직진도·각변형 및 인접 용접부 2차 변형 재측정</td></tr><tr><td style="border:1px solid var(--border-light); padding:4px 6px; font-weight:700;">비파괴검사(NDT)</td><td style="border:1px solid var(--border-light); padding:4px 6px;">PT/VT(필요 시 UT)로 미세균열·표면 결함 확인</td></tr><tr><td style="border:1px solid var(--border-light); padding:4px 6px; font-weight:700;">조직·상비·인성</td><td style="border:1px solid var(--border-light); padding:4px 6px;">사양 요구 시 페라이트 함량, 금속현미경/부식시험(ASTM A923 등), CVN 검토</td></tr><tr><td style="border:1px solid var(--border-light); padding:4px 6px; font-weight:700;">문서화</td><td style="border:1px solid var(--border-light); padding:4px 6px;">NCR/Deviation 기록, 열이력·사용 장비·승인자 이력 보관</td></tr></tbody></table></div></li>
+      </ul>
+      <h4>📌 9. 버전 히스토리</h4>
+      <ul>
+        <li><b>v1.3:</b> 듀플렉스/슈퍼듀플렉스 스테인리스강 강종 옵션(PRO 전용) 추가, 화염교정 금지·시그마(σ)/475°C 취성·탄성 복원 경고 및 권장 횟수 보류 처리, 기계적 교정 우선 가이드 카드, A4 전용 QA/QC 6항목 체크리스트 및 도움말 매뉴얼 보강.</li>
         <li><b>v1.2:</b> KS/JIS/ASTM 표준 형강(H-Beam·T-Bar) 프리셋 자동 입력(PRO), A4 작업지시서 오프라인 QR 코드 삽입 및 하단 [QR 공유] 실시간 QR·링크 공유(PNG 저장·모바일 공유·3D 뷰 복원, PRO), T-Bar·H-Beam 플랜지(tf)·웨브(tw) 두께 반영 및 3D 용접부·가열 패턴 고도화, 국제 허용 변형 규격(EN 1090-2 Class 2 기본·AWS D1.1·IACS Rec. 47) 정비 및 구속 조건(현장 적용 기준) 표기 개선, 2·3단계 수랭·직후행 수랭 현장 배수 반영, 저장 이력 펼치기/닫기 버튼 및 Free/Pro 기능 구분·샘플 미리보기 제공.</li>
         <li><b>v1.1:</b> 인터랙티브 3D 회전 뷰(인쇄 시 2D 자동 전환), 3단계 현장 보정 모드, 보/폐쇄단면 레버암(e) 입력, 토치 팁 기반 가열폭 자동 제안, 입력 검증·경고 시스템 추가.</li>
         <li><b>v1.0:</b> ISKorea 표준 UI 적용, 14개국 다국어 지원, 오프라인 PWA 및 A4 작업지시서 인쇄 기능 추가.</li>
       </ul>
-      <h4>📌 9. 법적 고지 (Legal Notice)</h4>
+      <h4>📌 10. 법적 고지 (Legal Notice)</h4>
       <ul>
         <li>1. 본 프로그램의 가열 교정 계산 로직은 AWS D1.1, DNV, EN 1090-2, IACS Rec. 47, FHWA 등 공학 원리와 문헌을 기반으로 설계된 현장 참고용입니다.<br>실제 작업 시 반드시 승인된 절차서와 책임 엔지니어 검토, 온도 계측(크레용/IR) 및 사후 비파괴검사(VT·MT/PT)를 거쳐야 하며, 계산 결과의 단순 적용으로 발생한 결과에 대해 개발자는 법적 책임을 지지 않습니다.</li>
         <li>2. 본 프로그램의 Free 버전은 비상업적인(기본) 용도에 한해 무료로 제공되며, PRO 기능은 만료일 없는 라이선스(해당 메이저 버전 및 기기 수명 주기 내 제공)로 활성화됩니다.<br>단, 클라우드·호스팅 환경 변화에 따른 온라인 서비스 지속 의무는 면책됩니다.</li>

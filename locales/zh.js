@@ -22,6 +22,9 @@
     colorDarkRed: "暗红色 · 最佳矫正 (520~600°C)",
     colorDullRed: "深暗红 · 接近上限 (600~650°C)",
     colorOverheat: "亮红/橙色 · 过热风险 (> 650°C)",
+    colorDuplexSafe: "双相钢上限内 (≤ 300°C · 机械矫直优先)",
+    colorDuplex475: "双相钢 475°C α′ 脆化风险 (> 300°C · 禁止加热)",
+    colorDuplexSigma: "双相钢 σ·χ 析出高危 (≥ 600°C · 严禁加热)",
     lblTorchTip: "🔥 推荐割嘴/火口",
     lblLineSpeed: "🚀 线状加热推荐速度",
     lblWorkTime: "⏱️ 预计耗时",
@@ -82,6 +85,7 @@
     optSteelCarbon: "普通碳钢 (≤ 650°C · AWS D1.1)",
     optSteelTmcp: "TMCP 船海钢 (≤ 600°C · DNV)",
     optSteelQt: "Q&T 高强钢 (≤ 590°C · AWS D1.1)",
+    optSteelDuplex: "双相 / 超级双相不锈钢",
     lblHeatPattern: "加热模式 (Heating Pattern)",
     optHeatLine: "线状加热 (Line Heating · 角变形)",
     optHeatVee: "楔形加热 (Vee Heating · 弯曲/型钢)",
@@ -121,6 +125,7 @@
     noteColorGuide: "仅供参考：请使用测温笔或红外测温仪确认温度",
     distPassFmt: "✔️ 合格 (初始变形 {init} mm ≤ 允许 {allow} mm) — 无需加热矫正",
     distFailFmt: "⚠️ 超标 (初始变形 {init} mm > 允许 {allow} mm) — 需要加热矫正",
+    distFailDuplexFmt: "⚠️ 超标 (初始变形 {init} mm > 允许 {allow} mm) — 机械矫直优先 (仅允许经审批的受限热矫直)",
     distPassBasisFmt: "依据: {std} 允许值 {expr} = {allow} mm (余量 +{margin} mm)",
     distFailBasisFmt: "依据: {std} 允许值 {expr} = {allow} mm (超出 {margin} mm)",
     resShrink: "线收缩量 (ΔL)",
@@ -288,6 +293,21 @@
     optCalcAggressive: "第3级：积极 (熟练 · 集中加热)",
     warnCalcModeEmpirical: "当前启用现场经验修正模式。正式报检或提交船级社时请以第1级（保守）为准。",
     warnVeeExceedsWidth: "楔形深度 (d_vee) 超过构件宽度 (B)，请核对尺寸。",
+    warnDuplexBanner: "⛔ [双相不锈钢] 严禁普通火焰加热！机械矫直优先 · 仅允许经审批的受限热矫直",
+    warnDuplexFlameProhibited: "双相/超级双相不锈钢严禁像碳钢一样无控制火焰矫直。请优先采用机械矫直，仅在单独规程及业主/第三方批准后方可实施受限热矫直。",
+    warnDuplexSigmaRisk: "σ(西格玛)/χ相析出高危区间(600~1,000°C)！冲击韧性与耐蚀性骤降，25Cr 超级双相钢尤为敏感。",
+    warnDuplex475Risk: "475°C 脆化(α′析出)及碳/氮化物析出风险区间(300~600°C)！增加铁素体脆化与晶间腐蚀风险。",
+    warnDuplexElasticNoEffect: "双相钢(2205·2507)在 300°C 以下仍具高屈服强度，基本处于弹性恢复区间，火焰矫直几乎无效。请采用机械矫直。",
+    duplexCycleHeld: "暂缓（机械矫直优先）",
+    duplexRemainHeld: "机械矫直后复测",
+    duplexAdvisoryHtml: `<strong>⛔ 双相 / 超级双相不锈钢矫直守则（机械矫直优先）</strong><ul><li><b>冶金风险：</b>600~1,000°C σ·χ相析出、475°C α′脆化与碳/氮化物、局部加热导致铁素体/奥氏体相比例失衡、CAC-A/碳钢工具引起的增碳与铁污染。</li><li><b>矫直优先级：</b>预防（工装/反变形/平衡焊道/热输入控制）→ <b>第1位 机械矫直</b>（液压机/千斤顶/滚轮）→ <b>第2位 受限热矫直</b>（必须单独规程并经业主/第三方审批）。</li><li><b>现场与QA/QC：</b>IR/热电偶/测温笔监控局部温度与停留时间，仅用不锈钢专用刷/砂轮清洁；矫直后执行 PT/VT(必要时 UT)、尺寸复测、铁素体含量/ASTM A923/CVN 核查并归档 NCR 及热历史记录。</li></ul>`,
+    printNoteBodyDuplex: "• <b>严禁无控制火焰加热：</b>双相/超级双相不锈钢存在 σ·χ 相析出(600~1,000°C)、475°C α′ 脆化、相比例失衡与铁污染风险。<br>• <b>优先级：</b>预防（工装/反变形/热输入控制）→ 第1位 机械矫直（液压机/千斤顶/滚轮）→ 第2位 经审批的受限热矫直。<br>• <b>过程控制：</b>使用 IR/热电偶/测温笔监控局部温度与停留时间；禁用 CAC-A 及普通铁系工具，前后使用不锈钢专用工具清洁。",
+    printQcDuplexApproval: "规程及业主/第三方事前审批",
+    printQcDuplexTemp: "局部温度·停留时间监控 (IR/TC)",
+    printQcDuplexClean: "不锈钢专用清洁 · 防铁污染",
+    printQcDuplexDim: "平整度·直线度·邻近焊缝复测",
+    printQcDuplexNdt: "矫直后 PT/VT（必要时 UT）",
+    printQcDuplexMeta: "铁素体·A923/CVN 审核及 NCR",
     btnView3D: "3D 视图",
     btnView2D: "2D 图纸",
     tag3DView: "3D 交互视图",
@@ -361,7 +381,7 @@
       <h4>📌 6. Free / Pro 功能对比</h4>
       <ul>
         <li><b>Free:</b> 自由端钢板 · 翼缘折弯、低/中约束、直线加热、空冷、2D 草图、最多保存 5 条（Pro 功能提供示例预览）。</li>
-        <li><b>Pro:</b> 全部 9 种结构、KS/JIS/ASTM 标准型钢预设、高约束、楔形/点加热、水冷/随动水冷、交互式 3D 视图、A4 打印及 QR 二维码恢复、公司名/徽标设置、最多保存 300 条。</li>
+        <li><b>Pro:</b> 全部 9 种结构、双相/超级双相不锈钢控制与 QA/QC 检查表、KS/JIS/ASTM 标准型钢预设、高约束、楔形/点加热、水冷/随动水冷、交互式 3D 视图、A4 打印及 QR 二维码恢复、公司名/徽标设置、最多保存 300 条。</li>
       </ul>
       <h4>📌 7. 参考标准与文献 (References)</h4>
       <ul>
@@ -373,13 +393,20 @@
         <li><b>FHWA:</b> <i>Heat-Straightening Repairs of Damaged Steel Bridges</i></li>
         <li><b>EN 1090-2 / ASTM A6 / ISO 10721-2:</b> 钢结构制造公差与热加工指南</li>
       </ul>
-      <h4>📌 8. 版本历史</h4>
+      <h4>📌 8. 双相 / 超级双相不锈钢矫直指南</h4>
       <ul>
+        <li><b>1) 冶金风险：</b>600~1,000°C <b>σ·χ相析出</b>（韧性与耐蚀性急降）、<b>475°C α′脆化</b>及碳/氮化物析出、<b>相比例失衡</b>（常规 PWHT 不适用）、CAC-A 及铁系工具导致的<b>碳/铁污染</b>。</li>
+        <li><b>2) 推荐优先级：</b>预防（夹具/反变形/热输入控制）→ <b>第1位 机械矫直</b>（液压机/千斤顶/滚轮）→ <b>第2位 受限热矫直</b>（独立规程及业主/第三方审批，严格控温控时）+ 不锈钢专用工具前后清洁。</li>
+        <li><b>3) 矫直后 QA/QC 核查：</b>尺寸与邻近变形复测、PT/VT（必要时 UT）、按规范评估铁素体含量/ASTM A923/CVN、保管 NCR/热历史/设备/审批记录。</li>
+      </ul>
+      <h4>📌 9. 版本历史</h4>
+      <ul>
+        <li><b>v1.3:</b> 新增双相/超级双相不锈钢选项（PRO 专享）、禁止火焰矫直及 σ/475°C/弹性警示与次数暂缓、机械矫直优先提示卡、A4 专用 6 项 QA/QC 检查表及手册指南。</li>
         <li><b>v1.2:</b> 新增 KS/JIS/ASTM 标准型钢(H-Beam·T-Bar)预设自动填入(PRO)、A4 作业单离线 QR 二维码及底部 [QR 分享] 实时链接/PNG/手机分享与 3D 恢复(PRO)、T-Bar·H-Beam 翼缘(tf)/腹板(tw)厚度修正及 3D 焊缝/加热效果升级、国际允许变形标准(默认 EN 1090-2 Class 2·AWS D1.1·IACS Rec. 47)与约束条件(现场适用基准)标注优化、第2/3级水冷及随动水冷现场倍数、历史记录展开/收起按钮以及 Free/Pro 功能分级与示例预览。</li>
         <li><b>v1.1:</b> 新增交互式 3D 视图（打印自动切换 2D 图纸）、三级现场校准模式、梁/封闭截面力臂 e 输入、焊嘴推荐加热宽度及输入验证警告。</li>
         <li><b>v1.0:</b> 应用 ISKorea 标准界面，支持14国语言、离线 PWA 及 A4 作业单打印。</li>
       </ul>
-      <h4>📌 9. 法律声明 (Legal Notice)</h4>
+      <h4>📌 10. 法律声明 (Legal Notice)</h4>
       <ul>
         <li>1. 本程序的加热矫正计算逻辑基于 AWS D1.1、DNV、EN 1090-2、IACS Rec. 47 及 FHWA 等工程原理与文献设计，仅供现场参考。<br>实际施工须经批准的工艺规程、责任工程师审核、温度监测（测温笔/红外）及事后无损检测（VT·MT/PT）；对于直接套用计算结果所产生的后果，开发者不承担法律责任。</li>
         <li>2. 本程序 Free 版本仅限非商业性基础用途免费提供，PRO 功能通过无到期日许可证激活（在当前主版本及设备生命周期内提供）。<br>因云端或托管环境变更导致的在线服务持续义务予以免责。</li>

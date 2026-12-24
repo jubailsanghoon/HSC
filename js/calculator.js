@@ -16,7 +16,8 @@
   const STEEL_GRADES = {
     carbon: { maxTemp: 650, alpha: 0.000012 },
     tmcp:   { maxTemp: 600, alpha: 0.000012 },
-    qt:     { maxTemp: 590, alpha: 0.000012 }
+    qt:     { maxTemp: 590, alpha: 0.000012 },
+    duplex: { maxTemp: 300, alpha: 0.000013, flameProhibited: true }
   };
 
   const RESTRAINT_MATRIX = {
@@ -344,6 +345,7 @@
     const gradeSpec = STEEL_GRADES[steelGrade];
     const maxTempLimit = gradeSpec.maxTemp;
     const alpha = gradeSpec.alpha;
+    const isDuplex = Boolean(gradeSpec.flameProhibited);
     const travelSpeed = parseFloat(params.travelSpeed);
     const delayTime = parseFloat(params.delayTime);
 
@@ -352,8 +354,14 @@
     const deltaT = Math.max(0, T_target - AMBIENT_TEMP);
     const coolMult = getCoolingMultiplier(coolMethod, travelSpeed, delayTime, calcMode);
 
+    if (isDuplex) {
+      warn('DUPLEX_FLAME_PROHIBITED');
+      if (T_target >= 600) warn('DUPLEX_SIGMA_RISK');
+      else if (T_target > 300) warn('DUPLEX_475_RISK');
+      else warn('DUPLEX_ELASTIC_NO_EFFECT');
+    }
     if (!isTempSafe) warn('TEMP_OVER_LIMIT');
-    if (isBlueHeatRange) warn('BLUE_HEAT_RANGE');
+    if (isBlueHeatRange && !isDuplex) warn('BLUE_HEAT_RANGE');
     if (coolMethod === 'trailingWater') warn('TRAILING_WATER_315');
     else if (coolMethod === 'water') warn('WATER_COOL_315', 'info');
     if (calcMode !== 'conservative') warn('CALC_MODE_EMPIRICAL', 'info');
@@ -466,7 +474,7 @@
       distortionFormulaExpr: allowDetail.formulaExpr,
       distortionMargin, isDistortionPass,
       t, webThickness, webFactor, T_target, W_heat, c, coolMethod, calcMode, structureType, restraintLevel,
-      weldSide, steelGrade, heatingPattern,
+      weldSide, steelGrade, isDuplex, isThermalCalcHeld: isDuplex, heatingPattern,
       veeDepth, veeAngleDeg, spotPitchMm, spotLayout, fhwaVeeRef,
       leverArm,
       deltaT, coolMult, angularDistortionRad, geomFactor,
